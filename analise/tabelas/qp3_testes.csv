@@ -1,0 +1,4 @@
+desfecho,papel,n_pares,melhoraram,pioraram,empataram,n_efetivo,n_empates_em_modulo,W,W_mais,W_menos,p_valor,p_conferencia_scipy,r_rank_biserial,mediana_P0,mediana_P1,mediana_diferenca,p_holm,p_decisao,p_abaixo_de_alfa
+Total de violações,principal,12,8,1,3,9,8,5.0,5.0,40.0,0.0390625,0.0390625,-0.7777777777777778,1.0,0.0,-1.0,,0.0390625,True
+Violações críticas + sérias,secundário,12,8,1,3,9,8,5.0,5.0,40.0,0.0390625,0.0390625,-0.7777777777777778,1.0,0.0,-1.0,0.0390625,0.0390625,True
+Pontuação do Lighthouse,secundário,12,8,1,3,9,3,2.5,42.5,2.5,0.015625,0.015625,0.8888888888888888,95.0,100.0,4.5,0.03125,0.03125,True

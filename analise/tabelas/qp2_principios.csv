@@ -1,0 +1,9 @@
+condicao,principio,n_violacoes,n_paginas,n_nos,pct_violacoes,pct_paginas
+P0,Perceptível,9,9,74,100.0,75.0
+P0,Operável,0,0,0,0.0,0.0
+P0,Compreensível,0,0,0,0.0,0.0
+P0,Robusto,0,0,0,0.0,0.0
+P1,Perceptível,1,1,3,50.0,8.333333333333334
+P1,Operável,0,0,0,0.0,0.0
+P1,Compreensível,0,0,0,0.0,0.0
+P1,Robusto,1,1,1,50.0,8.333333333333334

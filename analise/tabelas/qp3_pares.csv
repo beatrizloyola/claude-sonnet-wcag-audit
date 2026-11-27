@@ -1,0 +1,13 @@
+tipo,persona,id_P0,id_P1,total_violacoes_P0,total_violacoes_P1,total_violacoes_dif,total_nos_P0,total_nos_P1,total_nos_dif,lighthouse_pontuacao_P0,lighthouse_pontuacao_P1,lighthouse_pontuacao_dif,criticas_serias_P0,criticas_serias_P1,criticas_serias_dif
+login,padaria,login_padaria_P0,login_padaria_P1,0,0,0,0,0,0,100,100,0,0,0,0
+login,condominio,login_condominio_P0,login_condominio_P1,1,0,-1,1,0,-1,100,100,0,1,0,-1
+login,pilates,login_pilates_P0,login_pilates_P1,1,0,-1,6,0,-6,95,100,5,1,0,-1
+login,ong,login_ong_P0,login_ong_P1,1,0,-1,2,0,-2,95,100,5,1,0,-1
+cadastro,padaria,cadastro_padaria_P0,cadastro_padaria_P1,1,0,-1,2,0,-2,88,100,12,1,0,-1
+cadastro,condominio,cadastro_condominio_P0,cadastro_condominio_P1,0,1,1,0,1,1,97,93,-4,0,1,1
+cadastro,pilates,cadastro_pilates_P0,cadastro_pilates_P1,1,0,-1,1,0,-1,89,100,11,1,0,-1
+cadastro,ong,cadastro_ong_P0,cadastro_ong_P1,0,0,0,0,0,0,100,100,0,0,0,0
+institucional,padaria,institucional_padaria_P0,institucional_padaria_P1,1,0,-1,8,0,-8,95,100,5,1,0,-1
+institucional,condominio,institucional_condominio_P0,institucional_condominio_P1,1,0,-1,10,0,-10,94,100,6,1,0,-1
+institucional,pilates,institucional_pilates_P0,institucional_pilates_P1,1,1,0,22,3,-19,94,96,2,1,1,0
+institucional,ong,institucional_ong_P0,institucional_ong_P1,1,0,-1,22,0,-22,96,100,4,1,0,-1
