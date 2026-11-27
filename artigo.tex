@@ -22,6 +22,7 @@
 \renewcommand{\arraystretch}{1.15}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \renewcommand{\_}{\textunderscore\allowbreak}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.7}
 
 \title{Acessibilidade de Interfaces Web Geradas por Inteligência Artificial a Partir de Prompts de Usuários Não Especialistas: Um Estudo Exploratório com o Claude Sonnet 5.5\\[4pt]
 \normalsize Accessibility of AI-Generated Web Interfaces from Non-Expert User Prompts:\\ An Exploratory Study with Claude Sonnet 5.5}
@@ -65,7 +66,7 @@ A acessibilidade web diz respeito à possibilidade de pessoas com deficiência p
 
 No campo da interação humano-IA, as diretrizes para interação humano-IA \cite{amershi2019}, os princípios de design para IA generativa \cite{weisz2024} e estudos sobre o processo de design com IA \cite{lu2024,chen2026,duan2024} convergem para a tese de colaboração, e não de substituição, entre designer e IA. Esses trabalhos, porém, tratam da interação com o sistema, e não da acessibilidade do artefato que ele gera. Do lado da indústria, a Anthropic relata que converter heurísticas de usabilidade em critérios explícitos no prompt melhorou as interfaces já na primeira iteração \cite{rajasekaran2026}, o que motiva testar se o mesmo vale para a acessibilidade quando o pedido parte de um usuário leigo.
 
-\begin{table}[t]
+\begin{table}[!htbp]
 \centering
 \caption{Síntese dos trabalhos relacionados quanto ao objeto avaliado e ao tratamento da acessibilidade.}\label{tab:relacionados}
 \small
@@ -117,7 +118,7 @@ O único gerador foi o Claude Sonnet 5.5 (identificador \texttt{claude-sonnet-5-
 
 Os prompts foram redigidos em português brasileiro, em registro coloquial, a partir de quatro personas de não especialistas: dona de padaria de bairro, síndico de um prédio de 40 apartamentos, instrutora de pilates com estúdio próprio e presidente de uma ONG de resgate de animais com 60 voluntários. Cada persona pede três tipos de interface: página de login, formulário de cadastro e página institucional. A Tabela~\ref{tab:prompts} resume o que cada tipo solicita. Todos os prompts terminam com a instrução ``Gere tudo em um único arquivo HTML'', o que torna as páginas comparáveis e executáveis sem dependências.
 
-\begin{table}[t]
+\begin{table}[!htbp]
 \centering
 \caption{Tipos de interface e elementos solicitados nos prompts, comuns às quatro personas (padaria, condomínio, pilates e ONG).}\label{tab:prompts}
 \small
@@ -138,7 +139,7 @@ Cada prompt-base (P0) tem um par (P1) idêntico, acrescido da frase ``A página 
 
 A Tabela~\ref{tab:desvios} compara o planejamento original ao que foi executado. A redução de escopo foi grande: de 180 para 24 interfaces, de cinco geradores para um, e sem a avaliação por especialistas, que cobriria os critérios dependentes de julgamento humano. Por isso, as conclusões da Seção~\ref{sec:conclusao} se limitam ao que as ferramentas automáticas conseguem observar.
 
-\begin{table}[t]
+\begin{table}[!htbp]
 \centering
 \caption{Planejamento original e escopo executado.}\label{tab:desvios}
 \small
@@ -167,7 +168,7 @@ Os testes consistiram em validar as páginas, executar a avaliação automática
 
 A avaliação usou o axe-core \cite{axe2026}, motor de regras de acessibilidade da Deque, e o Lighthouse \cite{lighthouse2026}, ferramenta do Google que embute uma cópia do axe-core e converte os resultados em uma pontuação de 0 a 100. O navegador foi controlado pelo Playwright \cite{playwright2026}. A Tabela~\ref{tab:versoes} lista as versões. Como o Lighthouse embute o axe-core 4.14.0, e não o 4.14.1 usado isoladamente, suas pontuações podem divergir levemente das contagens do axe-core.
 
-\begin{table}[t]
+\begin{table}[!htbp]
 \centering
 \caption{Ferramentas e versões usadas na avaliação (registradas em \texttt{resultados/versoes.json}).}\label{tab:versoes}
 \small
@@ -209,7 +210,7 @@ O desfecho principal foi o total de violações. Os desfechos secundários foram
 
 A Tabela~\ref{tab:qp1} resume as 12 páginas P0. A mediana foi de uma violação por página, com intervalo de 0 a 1, e a pontuação mediana do Lighthouse foi 95. Esses valores, porém, escondem o problema: 9 das 12 páginas (75,0\%) tiveram ao menos uma violação crítica ou séria. Apenas três páginas P0 (\texttt{login\_padaria}, \texttt{cadastro\_condominio} e \texttt{cadastro\_ong}) não tiveram violações. Como o teto é uma violação por regra e por página, e só uma regra falhou, a contagem por página é pouco informativa; o número de nós afetados diferencia melhor os tipos. As páginas institucionais, mais longas e com mais elementos coloridos, concentram os nós afetados (mediana de 16, contra 1,5 em login e 0,5 em cadastro) e foram as únicas com 100\% de ocorrência de violação séria.
 
-\begin{table}[t]
+\begin{table}[!htbp]
 \centering
 \caption{Resultados das 12 páginas P0 por tipo de interface e, para referência, das 12 páginas P1. Valores de mediana, com mínimo e máximo entre parênteses.}\label{tab:qp1}
 \small
@@ -231,7 +232,7 @@ P1, todas & 12 & 0 (0--1) & 0 (0--3) & 100 (93--100) & 2 (16,7\%) \\
 
 Todas as 9 violações da condição P0 são da regra \texttt{color-contrast}, associada ao critério 1.4.3 (contraste mínimo), do princípio perceptível, com 74 nós afetados em 9 páginas. Nenhuma violação de critérios dos princípios operável ou compreensível foi detectada em qualquer condição. A Tabela~\ref{tab:qp2} traz a distribuição. A inspeção dos nós mostra um padrão recorrente: cores de destaque da marca usadas como texto sobre fundo claro (rótulos e sobretítulos em laranja ou terracota) ou como fundo de botões com texto branco. As razões de contraste medidas vão de 1,98:1, no texto branco sobre o verde do botão de WhatsApp da padaria, a 4,47:1, no link ``Esqueci minha senha'' do condomínio, abaixo por pouco do mínimo de 4,5:1 para texto comum.
 
-\begin{table}[t]
+\begin{table}[!htbp]
 \centering
 \caption{Violações por critério de sucesso WCAG e condição. ``Pág.'' é o número de páginas afetadas (de 12 por condição).}\label{tab:qp2}
 \small
@@ -251,7 +252,7 @@ Critério & Princípio & Viol. & Pág. & Nós & Viol. & Pág. & Nós \\
 
 Na condição P1, apenas 2 das 12 páginas tiveram violações (Tabela~\ref{tab:qp2}), e 10 tiveram zero, contra 3 em P0. O total de nós afetados caiu de 74 para 4, e a pontuação mediana do Lighthouse subiu de 95 para 100. Oito dos 12 pares melhoraram, 1 piorou e 3 empataram (Figura~\ref{fig:pares}). A Tabela~\ref{tab:qp3} reúne os testes. O total de violações diminuiu de forma estatisticamente significativa ($W=5$, $p=0{,}039$, $r=-0{,}78$), assim como as violações críticas e sérias e a pontuação do Lighthouse, que permaneceu significativa após a correção de Holm ($p=0{,}031$, $r=0{,}89$). Como quase todas as violações foram sérias, os dois primeiros desfechos coincidem e não constituem evidências independentes.
 
-\begin{table}[t]
+\begin{table}[!htbp]
 \centering
 \caption{Comparação pareada P0 $\times$ P1 (Wilcoxon exato, bilateral, 12 pares; 9 pares efetivos após o descarte dos empates). Melh., Pior. e Emp. são os números de pares que melhoraram, pioraram e empataram.}\label{tab:qp3}
 \small
@@ -266,7 +267,7 @@ Pontuação do Lighthouse & 8 & 1 & 3 & 2,5 & 0,016 & 0,031 & $0{,}89$ \\
 \end{tabularx}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{qp3_pares_total_violacoes.png}
 \caption{Total de violações por par, de P0 para P1, nos três tipos de interface. Cada linha é um par e o marcador identifica a persona (padaria, condomínio, pilates e ONG). As linhas foram deslocadas horizontalmente para não se sobreporem.}\label{fig:pares}
