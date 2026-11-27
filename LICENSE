@@ -46,6 +46,9 @@ houve alterações e forneça um link para a licença.
 Texto legal completo: https://creativecommons.org/licenses/by/4.0/legalcode.pt
 Resumo: https://creativecommons.org/licenses/by/4.0/deed.pt-br
 
+Exceção: sbc-template.sty e sbc.bst são da Sociedade Brasileira de Computação
+(https://www.sbc.org.br) e não estão cobertos por nenhuma das licenças acima.
+
 Observação: as páginas em paginas/ são saídas do Claude Sonnet 5.5 geradas a
 partir dos prompts do estudo. A licença acima vale, no que couber, para a
 coleção, para os prompts e para a seleção e organização dos dados.

@@ -138,7 +138,10 @@ python3 -m venv .venv
 
 ## Estrutura
 ```
-artigo.tex          artigo (compilar com pdflatex ou tectonic; usa analise/graficos/)
+artigo.tex          artigo no template da SBC (usa analise/graficos/ e referencias.bib)
+referencias.bib     bibliografia do artigo (BibTeX, estilo sbc.bst)
+sbc-template.sty    template da SBC (https://www.sbc.org.br), sem alterações
+sbc.bst             estilo bibliográfico da SBC, sem alterações
 Unidade1.pdf        planejamento original do estudo
 paginas/            24 HTML (entrada, somente leitura)
 prompts.csv         prompts e IDs
@@ -152,4 +155,14 @@ Variáveis opcionais: `PAGINAS_DIR` e `RESULTADOS_DIR` apontam para outras pasta
 ## Licença
 
 Código (`scripts/`, `analise/analisar.py`): MIT. Páginas geradas, prompts, resultados, tabelas, gráficos e
-texto do artigo: CC BY 4.0. Detalhes em `LICENSE`.
+texto do artigo: CC BY 4.0. Detalhes em `LICENSE`. `sbc-template.sty` e `sbc.bst` são da Sociedade
+Brasileira de Computação e não estão cobertos por essa licença.
+
+## Compilar o artigo
+
+```bash
+pdflatex artigo && bibtex artigo && pdflatex artigo && pdflatex artigo
+# ou, com tectonic:
+tectonic artigo.tex
+```
+
