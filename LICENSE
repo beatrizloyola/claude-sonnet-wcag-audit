@@ -1,0 +1,51 @@
+Este repositório usa duas licenças, conforme o tipo de conteúdo.
+
+======================================================================
+1. Código-fonte: licença MIT
+   Abrange: scripts/ e analise/analisar.py
+======================================================================
+
+MIT License
+
+Copyright (c) 2026 João Euclides Mártires Silva, Beatriz Loyola Gomes de
+Vasconcelos, Pedro Vitor Chagas Bedor
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+======================================================================
+2. Dados e texto: Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)
+   Abrange: paginas/, prompts.csv, resultados/, analise/tabelas/,
+   analise/graficos/, analise/relatorio.md, README.md, artigo.tex e
+   Unidade1.pdf
+======================================================================
+
+Copyright (c) 2026 João Euclides Mártires Silva, Beatriz Loyola Gomes de
+Vasconcelos, Pedro Vitor Chagas Bedor
+
+Este conteúdo é licenciado sob a Creative Commons Atribuição 4.0
+Internacional. Você pode copiar, redistribuir, adaptar e usar o material,
+inclusive para fins comerciais, desde que dê o crédito apropriado, indique se
+houve alterações e forneça um link para a licença.
+
+Texto legal completo: https://creativecommons.org/licenses/by/4.0/legalcode.pt
+Resumo: https://creativecommons.org/licenses/by/4.0/deed.pt-br
+
+Observação: as páginas em paginas/ são saídas do Claude Sonnet 5.5 geradas a
+partir dos prompts do estudo. A licença acima vale, no que couber, para a
+coleção, para os prompts e para a seleção e organização dos dados.
