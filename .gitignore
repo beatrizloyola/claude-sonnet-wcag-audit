@@ -1,0 +1,25 @@
+# Dependências (reinstaláveis com npm install / pip install)
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# Saídas de compilação LaTeX
+build/
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+artigo.pdf
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
