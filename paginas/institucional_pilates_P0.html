@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Equilíbrio Pilates · Aulas de Pilates</title>
+<meta name="description" content="Estúdio de Pilates com aulas individuais, em dupla e em pequenos grupos. Agende sua aula experimental.">
+<!--
+  ===================== COMO PERSONALIZAR =====================
+  1. Troque "Studio Equilíbrio", "Ana Costa", endereço e textos pelos seus.
+  2. WhatsApp: troque o número em WHATSAPP_NUMERO (lá no final do arquivo),
+     só dígitos, com DDI 55 + DDD. Ex.: 5581999998888
+  3. Fotos: cada bloco com class="foto" é um espaço reservado.
+     Para usar sua foto, troque o <div class="foto ..."> ... </div> por:
+       <img class="foto" src="minha-foto.jpg" alt="Descrição da foto">
+  =============================================================
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --creme:#f7f2ec;
+    --areia:#ebe1d5;
+    --terra:#b8765a;
+    --terra-escura:#8f5640;
+    --salvia:#7d8f78;
+    --salvia-clara:#dfe5da;
+    --tinta:#2e2a27;
+    --cinza:#6b635d;
+    --branco:#fffdfa;
+    --raio:18px;
+    --sombra:0 10px 30px rgba(46,42,39,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"DM Sans",system-ui,sans-serif;color:var(--tinta);background:var(--creme);line-height:1.65;font-size:17px}
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;line-height:1.15}
+  h2{font-size:clamp(1.9rem,4vw,2.6rem);margin-bottom:.6rem}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .container{width:min(1120px,92%);margin:0 auto}
+  section{padding:88px 0}
+  .rotulo{display:inline-block;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);font-weight:700;margin-bottom:.8rem}
+  .intro{color:var(--cinza);max-width:620px;margin-bottom:2.6rem}
+  .centro{text-align:center}.centro .intro{margin-left:auto;margin-right:auto}
+
+  /* Botões */
+  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:15px 28px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:1rem;font-family:inherit;transition:transform .15s,background .2s,color .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primario{background:var(--terra);color:#fff}
+  .btn-primario:hover{background:var(--terra-escura)}
+  .btn-contorno{border-color:var(--tinta);color:var(--tinta);background:transparent}
+  .btn-contorno:hover{background:var(--tinta);color:var(--creme)}
+
+  /* Fotos de exemplo (substitua por <img class="foto" ...>) */
+  .foto{width:100%;height:100%;object-fit:cover;border-radius:var(--raio);position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:flex-start}
+  div.foto{padding:16px;color:rgba(255,255,255,.95);font-size:.85rem;font-weight:500}
+  div.foto::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 75% 25%,rgba(255,255,255,.35),transparent 45%)}
+  div.foto svg{position:absolute;top:50%;left:50%;transform:translate(-50%,-55%);width:64px;height:64px;opacity:.55}
+  div.foto span{position:relative;background:rgba(0,0,0,.22);padding:4px 10px;border-radius:999px;backdrop-filter:blur(4px)}
+  .g1{background:linear-gradient(135deg,#c99a80,#8f5640)}
+  .g2{background:linear-gradient(135deg,#a3b19d,#5f705a)}
+  .g3{background:linear-gradient(135deg,#e0c9b1,#b8765a)}
+  .g4{background:linear-gradient(135deg,#b9b0a6,#6b635d)}
+  .g5{background:linear-gradient(135deg,#d9c6a5,#9a8460)}
+  .g6{background:linear-gradient(135deg,#c4cfbf,#7d8f78)}
+
+  /* Cabeçalho */
+  header{position:sticky;top:0;z-index:50;background:rgba(247,242,236,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--areia)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{font-family:"Fraunces",serif;font-size:1.35rem;font-weight:600;text-decoration:none}
+  .logo small{color:var(--terra);font-family:"DM Sans";font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;display:block;margin-top:-4px}
+  .menu{display:flex;gap:28px;list-style:none;align-items:center}
+  .menu a{text-decoration:none;font-weight:500;font-size:.95rem}
+  .menu a:not(.btn):hover{color:var(--terra)}
+  .menu .btn{padding:10px 20px;font-size:.9rem}
+  .menu-toggle{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--tinta)}
+
+  /* Hero */
+  .hero{padding:64px 0 88px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(2.5rem,5.6vw,4.2rem);margin-bottom:1.2rem}
+  .hero h1 em{font-style:italic;color:var(--terra);font-weight:400}
+  .hero p{color:var(--cinza);font-size:1.12rem;max-width:520px;margin-bottom:2rem}
+  .hero-acoes{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-numeros{display:flex;gap:36px;margin-top:2.6rem;flex-wrap:wrap}
+  .hero-numeros strong{font-family:"Fraunces",serif;font-size:2rem;display:block;line-height:1}
+  .hero-numeros span{font-size:.88rem;color:var(--cinza)}
+  .hero-foto{height:540px;position:relative}
+  .selo{position:absolute;left:-28px;bottom:36px;background:var(--branco);padding:16px 20px;border-radius:14px;box-shadow:var(--sombra);display:flex;gap:12px;align-items:center;font-size:.9rem}
+  .selo b{display:block;font-size:1rem}
+  .selo-icone{width:42px;height:42px;border-radius:50%;background:var(--salvia-clara);display:grid;place-items:center;font-size:1.2rem}
+
+  /* Sobre */
+  .sobre{background:var(--branco)}
+  .sobre-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:center}
+  .sobre-foto{height:520px}
+  .sobre p{color:var(--cinza);margin-bottom:1rem}
+  .credenciais{list-style:none;margin-top:1.6rem;display:grid;gap:12px}
+  .credenciais li{display:flex;gap:12px;align-items:flex-start}
+  .credenciais li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:var(--salvia-clara);color:var(--salvia);display:grid;place-items:center;font-weight:700;font-size:.8rem;margin-top:2px}
+  .assinatura{font-family:"Fraunces",serif;font-style:italic;font-size:1.4rem;color:var(--terra);margin-top:1.6rem}
+
+  /* Aulas */
+  .aulas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+  .aula{background:var(--branco);border-radius:var(--raio);padding:30px 26px;box-shadow:var(--sombra);border:1px solid var(--areia);transition:transform .2s}
+  .aula:hover{transform:translateY(-4px)}
+  .aula-icone{width:54px;height:54px;border-radius:14px;background:var(--salvia-clara);display:grid;place-items:center;font-size:1.6rem;margin-bottom:18px}
+  .aula h3{font-size:1.35rem;margin-bottom:.5rem}
+  .aula p{color:var(--cinza);font-size:.96rem}
+  .aula .tag{display:inline-block;margin-top:14px;font-size:.8rem;font-weight:700;color:var(--terra);background:#f4e6de;padding:4px 12px;border-radius:999px}
+
+  /* Espaço / galeria */
+  .espaco{background:var(--areia)}
+  .galeria{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:16px}
+  .galeria>*:nth-child(1){grid-column:span 2;grid-row:span 2}
+  .galeria>*:nth-child(4){grid-row:span 2}
+
+  /* Planos */
+  .tabela-wrap{overflow-x:auto;border-radius:var(--raio);box-shadow:var(--sombra);background:var(--branco);border:1px solid var(--areia)}
+  table{width:100%;border-collapse:collapse;min-width:640px}
+  th,td{padding:18px 22px;text-align:center;border-bottom:1px solid var(--areia)}
+  th:first-child,td:first-child{text-align:left}
+  thead th{background:var(--tinta);color:var(--creme);font-family:"Fraunces",serif;font-weight:600;font-size:1.1rem}
+  thead th small{display:block;font-family:"DM Sans";font-weight:400;font-size:.78rem;opacity:.7}
+  thead th.destaque{background:var(--terra)}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:#fbf7f2}
+  td.preco{font-family:"Fraunces",serif;font-size:1.25rem;font-weight:600}
+  td.preco small{font-family:"DM Sans";font-size:.78rem;color:var(--cinza);font-weight:400}
+  td.destaque{background:#fbf1ea}
+  .obs-planos{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;margin-top:22px;color:var(--cinza);font-size:.92rem}
+  .obs-planos span::before{content:"• ";color:var(--terra)}
+
+  /* Depoimentos */
+  .depoimentos{background:var(--branco)}
+  .dep-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+  .dep{background:var(--creme);border-radius:var(--raio);padding:30px;position:relative}
+  .dep::before{content:"“";font-family:"Fraunces",serif;font-size:5rem;color:var(--terra);opacity:.25;position:absolute;top:-6px;right:22px;line-height:1}
+  .estrelas{color:#d39b3a;letter-spacing:2px;margin-bottom:12px}
+  .dep p{margin-bottom:20px}
+  .autora{display:flex;align-items:center;gap:12px}
+  .avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700}
+  .autora b{display:block}
+  .autora small{color:var(--cinza)}
+
+  /* Agendar */
+  .agendar{background:var(--salvia);color:#fff}
+  .agendar-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .agendar .rotulo{color:#f2e7da}
+  .agendar p{opacity:.92;margin-bottom:1.2rem}
+  .agendar ul{list-style:none;display:grid;gap:10px}
+  .agendar ul li::before{content:"✓  ";font-weight:700}
+  form{background:var(--branco);color:var(--tinta);border-radius:var(--raio);padding:34px;box-shadow:0 20px 50px rgba(0,0,0,.15)}
+  form h3{font-size:1.5rem;margin-bottom:1.2rem}
+  label{display:block;font-weight:500;font-size:.9rem;margin-bottom:6px}
+  input,select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--areia);border-radius:12px;font:inherit;font-size:.96rem;background:var(--creme);margin-bottom:16px;color:var(--tinta)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--terra);background:#fff}
+  .duas-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  form .btn{width:100%;justify-content:center}
+  .form-nota{font-size:.8rem;color:var(--cinza);text-align:center;margin-top:12px}
+
+  /* Rodapé */
+  footer{background:var(--tinta);color:#d8cfc6;padding:56px 0 28px;font-size:.94rem}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:36px}
+  footer h4{color:#fff;font-family:"Fraunces",serif;font-size:1.1rem;margin-bottom:12px;font-weight:600}
+  footer a{text-decoration:none}footer a:hover{color:#fff}
+  footer .logo{color:#fff}
+  .copy{border-top:1px solid #4a443f;padding-top:22px;text-align:center;font-size:.85rem;opacity:.7}
+
+  /* Botão flutuante WhatsApp */
+  .whats-flutuante{position:fixed;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:60;transition:transform .2s}
+  .whats-flutuante:hover{transform:scale(1.08)}
+  .whats-flutuante svg{width:32px;height:32px;fill:#fff}
+
+  /* Responsivo */
+  @media (max-width:900px){
+    section{padding:64px 0}
+    .hero-grid,.sobre-grid,.agendar-grid,.footer-grid{grid-template-columns:1fr}
+    .hero-foto{height:380px;order:-1}
+    .selo{left:16px;bottom:16px}
+    .sobre-foto{height:380px}
+    .galeria{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}
+    .galeria>*:nth-child(4){grid-row:span 1}
+    .menu{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:var(--creme);padding:20px;border-bottom:1px solid var(--areia);gap:18px}
+    .menu.aberto{display:flex}
+    .menu-toggle{display:block}
+  }
+  @media (max-width:520px){.duas-col{grid-template-columns:1fr}.hero-numeros{gap:24px}}
+</style>
+</head>
+<body>
+
+<!-- Ícone reutilizado nas fotos de exemplo -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="ico-foto" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/>
+  </symbol>
+</svg>
+
+<header>
+  <div class="container nav">
+    <a href="#inicio" class="logo">Studio Equilíbrio<small>Pilates</small></a>
+    <button class="menu-toggle" aria-label="Abrir menu" onclick="document.querySelector('.menu').classList.toggle('aberto')">☰</button>
+    <ul class="menu" onclick="this.classList.remove('aberto')">
+      <li><a href="#sobre">Sobre mim</a></li>
+      <li><a href="#aulas">Aulas</a></li>
+      <li><a href="#espaco">O espaço</a></li>
+      <li><a href="#planos">Planos</a></li>
+      <li><a href="#depoimentos">Depoimentos</a></li>
+      <li><a href="#agendar" class="btn btn-primario">Aula experimental</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="container hero-grid">
+    <div>
+      <span class="rotulo">Pilates em Recife · Turmas reduzidas</span>
+      <h1>Movimento com <em>consciência</em>, corpo em equilíbrio.</h1>
+      <p>Aulas de Pilates com atenção individual, num espaço acolhedor pensado para você ganhar força, flexibilidade e qualidade de vida — no seu ritmo.</p>
+      <div class="hero-acoes">
+        <a href="#agendar" class="btn btn-primario">Agendar aula experimental →</a>
+        <a href="#planos" class="btn btn-contorno">Ver planos</a>
+      </div>
+      <div class="hero-numeros">
+        <div><strong>10+</strong><span>anos de experiência</span></div>
+        <div><strong>3</strong><span>alunas por turma, no máximo</span></div>
+        <div><strong>400+</strong><span>alunas atendidas</span></div>
+      </div>
+    </div>
+    <div class="hero-foto">
+      <div class="foto g1"><svg><use href="#ico-foto"/></svg><span>Foto principal: você dando aula no estúdio</span></div>
+      <div class="selo">
+        <div class="selo-icone">🌿</div>
+        <div><b>Primeira aula grátis</b>Sem compromisso</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="sobre" id="sobre">
+  <div class="container sobre-grid">
+    <div class="sobre-foto">
+      <div class="foto g3"><svg><use href="#ico-foto"/></svg><span>Seu retrato</span></div>
+    </div>
+    <div>
+      <span class="rotulo">Sobre mim</span>
+      <h2>Olá, eu sou a Ana Costa</h2>
+      <p>Sou fisioterapeuta e instrutora de Pilates há mais de 10 anos. Descobri o método durante a recuperação de uma lesão e me apaixonei pela forma como ele transforma a relação que temos com o próprio corpo.</p>
+      <p>Abri o Studio Equilíbrio para oferecer o que eu mesma buscava: aulas com atenção de verdade, turmas pequenas e um ambiente tranquilo, onde cada aluna é acompanhada de perto e evolui com segurança.</p>
+      <ul class="credenciais">
+        <li>Fisioterapeuta formada, com especialização em reabilitação</li>
+        <li>Formação completa em Pilates (solo, aparelhos e bola)</li>
+        <li>Experiência com gestantes, idosas e pós-lesão</li>
+      </ul>
+      <p class="assinatura">— Ana</p>
+    </div>
+  </div>
+</section>
+
+<!-- AULAS -->
+<section id="aulas">
+  <div class="container">
+    <div class="centro">
+      <span class="rotulo">Tipos de aula</span>
+      <h2>Uma aula para cada momento</h2>
+      <p class="intro">Todas as aulas começam com uma avaliação postural, para que o treino seja planejado de acordo com seus objetivos e necessidades.</p>
+    </div>
+    <div class="aulas-grid">
+      <article class="aula">
+        <div class="aula-icone">🧘‍♀️</div>
+        <h3>Pilates Aparelhos</h3>
+        <p>Reformer, Cadillac, Chair e Barrel para fortalecer, alongar e melhorar a postura com o apoio das molas.</p>
+        <span class="tag">Até 3 alunas</span>
+      </article>
+      <article class="aula">
+        <div class="aula-icone">🤸‍♀️</div>
+        <h3>Pilates Solo</h3>
+        <p>Exercícios no tapete com bola, faixas e arcos. Ótimo para consciência corporal e força do centro.</p>
+        <span class="tag">Até 5 alunas</span>
+      </article>
+      <article class="aula">
+        <div class="aula-icone">🤰</div>
+        <h3>Pilates para Gestantes</h3>
+        <p>Aulas adaptadas para cada trimestre, aliviando dores e preparando o corpo para o parto e o pós-parto.</p>
+        <span class="tag">Individual ou dupla</span>
+      </article>
+      <article class="aula">
+        <div class="aula-icone">💆‍♀️</div>
+        <h3>Pilates Terapêutico</h3>
+        <p>Foco em reabilitação de lesões, dores na coluna e articulações, com acompanhamento fisioterapêutico.</p>
+        <span class="tag">Individual</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ESPAÇO -->
+<section class="espaco" id="espaco">
+  <div class="container">
+    <span class="rotulo">O espaço</span>
+    <h2>Um refúgio para o seu corpo</h2>
+    <p class="intro">Ambiente iluminado, climatizado e silencioso, com aparelhos de qualidade e tudo pensado para você se sentir em casa.</p>
+    <div class="galeria">
+      <div class="foto g2"><svg><use href="#ico-foto"/></svg><span>Sala principal com aparelhos</span></div>
+      <div class="foto g5"><svg><use href="#ico-foto"/></svg><span>Reformer</span></div>
+      <div class="foto g4"><svg><use href="#ico-foto"/></svg><span>Recepção</span></div>
+      <div class="foto g1"><svg><use href="#ico-foto"/></svg><span>Cadillac</span></div>
+      <div class="foto g6"><svg><use href="#ico-foto"/></svg><span>Área de solo</span></div>
+      <div class="foto g3"><svg><use href="#ico-foto"/></svg><span>Detalhes do espaço</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section id="planos">
+  <div class="container">
+    <div class="centro">
+      <span class="rotulo">Planos e valores</span>
+      <h2>Escolha o plano ideal</h2>
+      <p class="intro">Valores mensais por aluna. Quanto maior o período de contrato, menor o valor da mensalidade.</p>
+    </div>
+    <div class="tabela-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Frequência</th>
+            <th>Mensal<small>sem fidelidade</small></th>
+            <th class="destaque">Trimestral<small>mais escolhido</small></th>
+            <th>Semestral<small>melhor valor</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>1x por semana</b><br><small>4 aulas/mês</small></td>
+            <td class="preco">R$ 220<small>/mês</small></td>
+            <td class="preco destaque">R$ 200<small>/mês</small></td>
+            <td class="preco">R$ 180<small>/mês</small></td>
+          </tr>
+          <tr>
+            <td><b>2x por semana</b><br><small>8 aulas/mês</small></td>
+            <td class="preco">R$ 340<small>/mês</small></td>
+            <td class="preco destaque">R$ 310<small>/mês</small></td>
+            <td class="preco">R$ 280<small>/mês</small></td>
+          </tr>
+          <tr>
+            <td><b>3x por semana</b><br><small>12 aulas/mês</small></td>
+            <td class="preco">R$ 440<small>/mês</small></td>
+            <td class="preco destaque">R$ 400<small>/mês</small></td>
+            <td class="preco">R$ 360<small>/mês</small></td>
+          </tr>
+          <tr>
+            <td><b>Aula avulsa</b><br><small>sem plano</small></td>
+            <td class="preco" colspan="3">R$ 75<small> por aula</small></td>
+          </tr>
+          <tr>
+            <td><b>Individual / terapêutico</b><br><small>atendimento exclusivo</small></td>
+            <td class="preco" colspan="3">R$ 130<small> por aula</small></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="obs-planos">
+      <span>Avaliação postural inclusa</span>
+      <span>Reposição de aulas com aviso de 24h</span>
+      <span>Pix, cartão ou débito</span>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="depoimentos" id="depoimentos">
+  <div class="container">
+    <div class="centro">
+      <span class="rotulo">Depoimentos</span>
+      <h2>O que dizem as alunas</h2>
+      <p class="intro">Textos de exemplo: troque pelos depoimentos reais das suas alunas (com a autorização delas).</p>
+    </div>
+    <div class="dep-grid">
+      <article class="dep">
+        <div class="estrelas">★★★★★</div>
+        <p>Cheguei com dor nas costas que me acompanhava há anos. Depois de três meses de aulas, voltei a dormir bem e a fazer tudo sem dor. A atenção da Ana faz toda a diferença.</p>
+        <div class="autora"><div class="avatar" style="background:var(--terra)">M</div><div><b>Mariana S.</b><small>Aluna há 2 anos</small></div></div>
+      </article>
+      <article class="dep">
+        <div class="estrelas">★★★★★</div>
+        <p>Fiz Pilates durante toda a gestação e foi o melhor presente que me dei. Me senti forte, segura e muito bem cuidada em cada aula.</p>
+        <div class="autora"><div class="avatar" style="background:var(--salvia)">J</div><div><b>Juliana R.</b><small>Pilates para Gestantes</small></div></div>
+      </article>
+      <article class="dep">
+        <div class="estrelas">★★★★★</div>
+        <p>O estúdio é lindo e muito acolhedor. As turmas pequenas fazem com que a gente se sinta numa aula particular. Já indiquei para várias amigas!</p>
+        <div class="autora"><div class="avatar" style="background:#9a8460">C</div><div><b>Carla M.</b><small>Aluna há 8 meses</small></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDAR -->
+<section class="agendar" id="agendar">
+  <div class="container agendar-grid">
+    <div>
+      <span class="rotulo">Aula experimental</span>
+      <h2>Venha conhecer o estúdio</h2>
+      <p>A primeira aula é por nossa conta. Preencha seus dados e fale direto comigo pelo WhatsApp para escolher o melhor horário.</p>
+      <ul>
+        <li>Aula experimental gratuita</li>
+        <li>Conversa sobre seus objetivos</li>
+        <li>Sem compromisso de contratar</li>
+      </ul>
+    </div>
+    <form id="form-agendar">
+      <h3>Agende sua aula experimental</h3>
+      <label for="nome">Seu nome</label>
+      <input id="nome" name="nome" type="text" placeholder="Como você se chama?" required>
+      <div class="duas-col">
+        <div>
+          <label for="modalidade">Modalidade</label>
+          <select id="modalidade" name="modalidade">
+            <option>Pilates Aparelhos</option>
+            <option>Pilates Solo</option>
+            <option>Pilates para Gestantes</option>
+            <option>Pilates Terapêutico</option>
+            <option>Ainda não sei</option>
+          </select>
+        </div>
+        <div>
+          <label for="periodo">Melhor período</label>
+          <select id="periodo" name="periodo">
+            <option>Manhã</option>
+            <option>Tarde</option>
+            <option>Noite</option>
+          </select>
+        </div>
+      </div>
+      <label for="obs">Algo que eu deva saber? <small>(opcional)</small></label>
+      <textarea id="obs" name="obs" rows="3" placeholder="Ex.: tenho dor no joelho, estou grávida de 5 meses..."></textarea>
+      <button type="submit" class="btn btn-primario">Agendar pelo WhatsApp →</button>
+      <p class="form-nota">Você será direcionada ao WhatsApp com a mensagem pronta.</p>
+    </form>
+  </div>
+</section>
+
+<!-- RODAPÉ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#inicio" class="logo">Studio Equilíbrio<small>Pilates</small></a>
+        <p style="margin-top:14px;max-width:320px">Pilates com atenção individual, em turmas reduzidas e num ambiente acolhedor.</p>
+      </div>
+      <div>
+        <h4>Endereço</h4>
+        <p>Rua Exemplo, 123 — Sala 4<br>Boa Viagem, Recife — PE</p>
+      </div>
+      <div>
+        <h4>Contato e horários</h4>
+        <p>Seg a sex: 6h às 21h<br>Sábado: 7h às 12h</p>
+        <p style="margin-top:8px"><a href="#" class="link-whats">WhatsApp</a> · <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></p>
+      </div>
+    </div>
+    <p class="copy">© <span id="ano"></span> Studio Equilíbrio Pilates. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<a href="#" class="whats-flutuante link-whats" aria-label="Falar no WhatsApp" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.03c-.24.68-1.43 1.32-1.97 1.37-.5.05-.98.24-3.3-.69-2.8-1.1-4.57-3.97-4.71-4.15-.14-.19-1.12-1.49-1.12-2.85 0-1.35.71-2.02.96-2.29.25-.28.55-.35.73-.35l.53.01c.17.01.4-.06.62.48.24.56.8 1.93.87 2.07.07.14.12.3.02.49-.09.19-.14.3-.28.47-.14.16-.29.36-.42.49-.14.14-.28.29-.12.57.16.28.72 1.19 1.55 1.93 1.07.95 1.97 1.25 2.25 1.39.28.14.44.12.6-.07.17-.19.7-.82.89-1.1.19-.28.37-.23.63-.14.26.09 1.63.77 1.91.91.28.14.47.21.54.33.07.11.07.66-.17 1.33z"/></svg>
+</a>
+
+<script>
+  // ↓↓↓ TROQUE AQUI PELO SEU NÚMERO (DDI 55 + DDD + número, só dígitos)
+  const WHATSAPP_NUMERO = "5581999999999";
+
+  const linkWhats = (msg) => `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(msg)}`;
+
+  document.querySelectorAll('.link-whats').forEach(a => {
+    a.href = linkWhats("Olá, Ana! Vim pelo site e gostaria de saber mais sobre as aulas de Pilates.");
+    a.target = "_blank"; a.rel = "noopener";
+  });
+
+  document.getElementById('form-agendar').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = e.target;
+    let msg = `Olá, Ana! Meu nome é ${f.nome.value.trim()} e gostaria de agendar uma aula experimental.\n`
+            + `• Modalidade: ${f.modalidade.value}\n`
+            + `• Melhor período: ${f.periodo.value}`;
+    if (f.obs.value.trim()) msg += `\n• Observação: ${f.obs.value.trim()}`;
+    window.open(linkWhats(msg), '_blank');
+  });
+
+  document.getElementById('ano').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

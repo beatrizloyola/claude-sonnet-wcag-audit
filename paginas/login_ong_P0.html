@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Área do Voluntário — Login</title>
+<style>
+  :root {
+    /* Cores da ONG — ajuste aqui se tiverem os códigos exatos */
+    --verde: #2E7D32;
+    --verde-escuro: #1B5E20;
+    --verde-claro: #E8F5E9;
+    --laranja: #F57C00;
+    --laranja-escuro: #E65100;
+    --laranja-claro: #FFF3E0;
+    --texto: #1F2A24;
+    --texto-suave: #5B6B61;
+    --borda: #D5DDD7;
+    --erro: #C62828;
+    --fundo: #F6F8F6;
+    --raio: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--texto);
+    background: var(--fundo);
+    min-height: 100vh;
+    display: flex;
+  }
+
+  /* ---------- Layout ---------- */
+  .wrap { display: flex; width: 100%; min-height: 100vh; }
+
+  .lado-marca {
+    flex: 1 1 45%;
+    background: linear-gradient(160deg, var(--verde) 0%, var(--verde-escuro) 100%);
+    color: #fff;
+    padding: 56px 48px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    position: relative; overflow: hidden;
+  }
+  .lado-marca .patinhas { position: absolute; inset: 0; opacity: .09; pointer-events: none; }
+  .logo { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.15rem; position: relative; }
+  .logo-icone {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--laranja); display: grid; place-items: center;
+  }
+  .chamada { position: relative; max-width: 420px; }
+  .chamada h1 { font-size: 2.1rem; line-height: 1.2; margin-bottom: 16px; }
+  .chamada h1 span { color: #FFB74D; }
+  .chamada p { font-size: 1.05rem; line-height: 1.55; opacity: .92; }
+  .rodape-marca { position: relative; font-size: .85rem; opacity: .75; }
+
+  .lado-form {
+    flex: 1 1 55%;
+    display: flex; align-items: center; justify-content: center;
+    padding: 40px 24px;
+  }
+  .cartao {
+    width: 100%; max-width: 400px;
+    background: #fff; border-radius: 18px;
+    padding: 40px 36px;
+    box-shadow: 0 10px 40px rgba(27, 94, 32, .10);
+    border-top: 5px solid var(--laranja);
+  }
+  .cartao h2 { font-size: 1.5rem; margin-bottom: 6px; }
+  .cartao .sub { color: var(--texto-suave); margin-bottom: 28px; font-size: .95rem; line-height: 1.45; }
+
+  /* ---------- Campos ---------- */
+  .campo { margin-bottom: 20px; }
+  .campo label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 6px; }
+  .input-wrap { position: relative; }
+  .campo input {
+    width: 100%; height: 48px;
+    padding: 0 14px;
+    font-size: 1rem; color: var(--texto);
+    border: 1.5px solid var(--borda); border-radius: var(--raio);
+    background: #fff; transition: border-color .15s, box-shadow .15s;
+  }
+  .campo input:focus {
+    outline: none; border-color: var(--verde);
+    box-shadow: 0 0 0 4px rgba(46, 125, 50, .15);
+  }
+  .campo input[aria-invalid="true"] { border-color: var(--erro); }
+  .campo input[aria-invalid="true"]:focus { box-shadow: 0 0 0 4px rgba(198, 40, 40, .12); }
+  .input-wrap input[type="password"], .input-wrap input.com-botao { padding-right: 52px; }
+
+  .btn-olho {
+    position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+    width: 40px; height: 40px; border: 0; background: transparent;
+    border-radius: 8px; cursor: pointer; color: var(--texto-suave);
+    display: grid; place-items: center;
+  }
+  .btn-olho:hover { background: var(--verde-claro); color: var(--verde); }
+  .btn-olho:focus-visible { outline: 2px solid var(--verde); }
+
+  .msg-erro { color: var(--erro); font-size: .85rem; margin-top: 6px; min-height: 1em; }
+
+  .linha-opcoes {
+    display: flex; justify-content: space-between; align-items: center;
+    margin: -4px 0 24px; font-size: .9rem; gap: 12px; flex-wrap: wrap;
+  }
+  .lembrar { display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--texto-suave); }
+  .lembrar input { width: 18px; height: 18px; accent-color: var(--verde); }
+
+  a, .link {
+    color: var(--laranja-escuro); font-weight: 600; text-decoration: none;
+    background: none; border: 0; cursor: pointer; font-size: inherit; font-family: inherit;
+  }
+  a:hover, .link:hover { text-decoration: underline; }
+  a:focus-visible, .link:focus-visible { outline: 2px solid var(--laranja); border-radius: 4px; }
+
+  /* ---------- Botões ---------- */
+  .btn {
+    width: 100%; height: 50px; border: 0; border-radius: var(--raio);
+    font-size: 1rem; font-weight: 700; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    transition: background .15s, transform .05s;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primario { background: var(--laranja); color: #fff; }
+  .btn-primario:hover { background: var(--laranja-escuro); }
+  .btn-primario:focus-visible { outline: 3px solid var(--verde); outline-offset: 2px; }
+  .btn[disabled] { opacity: .7; cursor: wait; }
+
+  .spinner {
+    width: 18px; height: 18px; border-radius: 50%;
+    border: 2.5px solid rgba(255,255,255,.4); border-top-color: #fff;
+    animation: gira .8s linear infinite; display: none;
+  }
+  .btn.carregando .spinner { display: inline-block; }
+  @keyframes gira { to { transform: rotate(360deg); } }
+
+  /* ---------- Avisos ---------- */
+  .aviso {
+    display: none; padding: 12px 14px; border-radius: 10px;
+    font-size: .9rem; line-height: 1.45; margin-bottom: 20px;
+  }
+  .aviso.mostrar { display: block; }
+  .aviso.erro { background: #FDECEA; color: var(--erro); border-left: 4px solid var(--erro); }
+  .aviso.sucesso { background: var(--verde-claro); color: var(--verde-escuro); border-left: 4px solid var(--verde); }
+
+  .voltar { display: inline-flex; align-items: center; gap: 6px; margin-top: 22px; }
+  .ajuda { text-align: center; margin-top: 26px; font-size: .85rem; color: var(--texto-suave); line-height: 1.5; }
+
+  .tela[hidden] { display: none; }
+
+  /* ---------- Responsivo ---------- */
+  @media (max-width: 860px) {
+    .wrap { flex-direction: column; }
+    .lado-marca { flex: none; padding: 28px 24px; }
+    .chamada h1 { font-size: 1.5rem; margin-bottom: 8px; }
+    .chamada p { font-size: .95rem; }
+    .chamada { margin-top: 18px; }
+    .rodape-marca { display: none; }
+    .lado-form { padding: 24px 16px 40px; align-items: flex-start; }
+    .cartao { padding: 32px 24px; margin-top: -20px; position: relative; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== Lado da marca ===== -->
+  <aside class="lado-marca" aria-hidden="false">
+    <svg class="patinhas" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <g id="pata" fill="#fff">
+          <ellipse cx="0" cy="8" rx="13" ry="11"/>
+          <ellipse cx="-14" cy="-10" rx="5.5" ry="7"/>
+          <ellipse cx="-4" cy="-17" rx="5.5" ry="7.5"/>
+          <ellipse cx="7" cy="-17" rx="5.5" ry="7.5"/>
+          <ellipse cx="16" cy="-9" rx="5.5" ry="7"/>
+        </g>
+      </defs>
+      <use href="#pata" transform="translate(60 520) rotate(-20)"/>
+      <use href="#pata" transform="translate(110 460) rotate(-10)"/>
+      <use href="#pata" transform="translate(150 390) rotate(-25)"/>
+      <use href="#pata" transform="translate(210 330) rotate(-12)"/>
+      <use href="#pata" transform="translate(245 260) rotate(-28)"/>
+      <use href="#pata" transform="translate(310 200) rotate(-15)"/>
+      <use href="#pata" transform="translate(335 125) rotate(-30)"/>
+      <use href="#pata" transform="translate(380 60) rotate(-18)"/>
+    </svg>
+
+    <div class="logo">
+      <div class="logo-icone" aria-hidden="true">
+        <svg width="24" height="24" viewBox="-24 -28 48 48"><use href="#pata"/></svg>
+      </div>
+      <!-- Troque pelo nome da ONG -->
+      <span>Nome da ONG</span>
+    </div>
+
+    <div class="chamada">
+      <h1>Área do <span>Voluntário</span></h1>
+      <p>Confira suas escalas da semana e ajude a dar uma nova chance a quem mais precisa. Obrigado por fazer parte! 🐾</p>
+    </div>
+
+    <div class="rodape-marca">Acesso restrito a voluntários cadastrados.</div>
+  </aside>
+
+  <!-- ===== Formulários ===== -->
+  <main class="lado-form">
+    <div class="cartao">
+
+      <!-- Tela: LOGIN -->
+      <section class="tela" id="tela-login" aria-labelledby="titulo-login">
+        <h2 id="titulo-login">Entrar</h2>
+        <p class="sub">Use seu CPF e a senha cadastrada.</p>
+
+        <div class="aviso" id="aviso-login" role="alert"></div>
+
+        <form id="form-login" novalidate>
+          <div class="campo">
+            <label for="cpf">CPF</label>
+            <input id="cpf" name="cpf" type="text" inputmode="numeric" autocomplete="username"
+                   placeholder="000.000.000-00" maxlength="14" aria-describedby="erro-cpf" required>
+            <div class="msg-erro" id="erro-cpf" aria-live="polite"></div>
+          </div>
+
+          <div class="campo">
+            <label for="senha">Senha</label>
+            <div class="input-wrap">
+              <input id="senha" name="senha" type="password" autocomplete="current-password"
+                     placeholder="Digite sua senha" aria-describedby="erro-senha" required>
+              <button type="button" class="btn-olho" id="btn-olho" aria-label="Mostrar senha" aria-pressed="false">
+                <svg id="ico-olho" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <div class="msg-erro" id="erro-senha" aria-live="polite"></div>
+          </div>
+
+          <div class="linha-opcoes">
+            <label class="lembrar"><input type="checkbox" id="lembrar"> Lembrar meu CPF</label>
+            <button type="button" class="link" id="link-esqueci">Esqueci a senha</button>
+          </div>
+
+          <button type="submit" class="btn btn-primario" id="btn-entrar">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="rotulo">Entrar</span>
+          </button>
+        </form>
+
+        <p class="ajuda">Ainda não tem acesso? Fale com a coordenação de voluntários.</p>
+      </section>
+
+      <!-- Tela: ESQUECI A SENHA -->
+      <section class="tela" id="tela-recuperar" aria-labelledby="titulo-recuperar" hidden>
+        <h2 id="titulo-recuperar">Recuperar senha</h2>
+        <p class="sub">Informe seu CPF. Enviaremos as instruções para criar uma nova senha no e-mail ou WhatsApp cadastrado.</p>
+
+        <div class="aviso" id="aviso-recuperar" role="alert"></div>
+
+        <form id="form-recuperar" novalidate>
+          <div class="campo">
+            <label for="cpf-rec">CPF</label>
+            <input id="cpf-rec" name="cpf" type="text" inputmode="numeric" autocomplete="username"
+                   placeholder="000.000.000-00" maxlength="14" aria-describedby="erro-cpf-rec" required>
+            <div class="msg-erro" id="erro-cpf-rec" aria-live="polite"></div>
+          </div>
+
+          <button type="submit" class="btn btn-primario" id="btn-enviar">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="rotulo">Enviar instruções</span>
+          </button>
+        </form>
+
+        <button type="button" class="link voltar" id="link-voltar">← Voltar para o login</button>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<script>
+/* =========================================================
+   CONFIGURAÇÃO
+   Quando o sistema (backend) estiver pronto, preencha as URLs.
+   Enquanto estiverem vazias, a página roda em MODO DEMONSTRAÇÃO.
+   ========================================================= */
+const CONFIG = {
+  urlLogin: "",              // ex.: "/api/login"      → recebe { cpf, senha }
+  urlRecuperarSenha: "",     // ex.: "/api/recuperar"  → recebe { cpf }
+  urlAposLogin: "escalas.html"
+};
+
+/* ---------- Utilidades de CPF ---------- */
+const soDigitos = v => v.replace(/\D/g, "");
+
+function mascaraCPF(v) {
+  const d = soDigitos(v).slice(0, 11);
+  return d
+    .replace(/^(\d{3})(\d)/, "$1.$2")
+    .replace(/^(\d{3})\.(\d{3})(\d)/, "$1.$2.$3")
+    .replace(/\.(\d{3})(\d{1,2})$/, ".$1-$2");
+}
+
+function cpfValido(cpf) {
+  const d = soDigitos(cpf);
+  if (d.length !== 11 || /^(\d)\1{10}$/.test(d)) return false;
+  const calc = n => {
+    let soma = 0;
+    for (let i = 0; i < n; i++) soma += +d[i] * (n + 1 - i);
+    const r = (soma * 10) % 11;
+    return r === 10 ? 0 : r;
+  };
+  return calc(9) === +d[9] && calc(10) === +d[10];
+}
+
+/* ---------- Helpers de UI ---------- */
+const $ = id => document.getElementById(id);
+
+function setErro(input, idMsg, texto) {
+  $(idMsg).textContent = texto || "";
+  input.setAttribute("aria-invalid", texto ? "true" : "false");
+}
+function aviso(id, tipo, texto) {
+  const el = $(id);
+  el.className = "aviso " + (texto ? "mostrar " + tipo : "");
+  el.textContent = texto || "";
+}
+function carregando(btn, sim) {
+  btn.disabled = sim;
+  btn.classList.toggle("carregando", sim);
+}
+function aplicarMascara(input) {
+  input.addEventListener("input", () => {
+    input.value = mascaraCPF(input.value);
+    input.setAttribute("aria-invalid", "false");
+  });
+}
+
+async function enviar(url, dados) {
+  const resp = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "same-origin",
+    body: JSON.stringify(dados)
+  });
+  return resp;
+}
+const esperar = ms => new Promise(r => setTimeout(r, ms));
+
+/* ---------- Troca de telas ---------- */
+function mostrarTela(qual) {
+  const login = qual === "login";
+  $("tela-login").hidden = !login;
+  $("tela-recuperar").hidden = login;
+  aviso("aviso-login"); aviso("aviso-recuperar");
+  if (login) $("cpf").focus();
+  else {
+    $("cpf-rec").value = $("cpf").value; // aproveita o CPF já digitado
+    $("cpf-rec").focus();
+  }
+}
+$("link-esqueci").addEventListener("click", () => mostrarTela("recuperar"));
+$("link-voltar").addEventListener("click", () => mostrarTela("login"));
+
+/* ---------- Mostrar/ocultar senha ---------- */
+$("btn-olho").addEventListener("click", () => {
+  const s = $("senha"), b = $("btn-olho");
+  const mostrar = s.type === "password";
+  s.type = mostrar ? "text" : "password";
+  b.setAttribute("aria-pressed", mostrar);
+  b.setAttribute("aria-label", mostrar ? "Ocultar senha" : "Mostrar senha");
+  $("ico-olho").innerHTML = mostrar
+    ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>'
+    : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+});
+
+/* ---------- Lembrar CPF ---------- */
+aplicarMascara($("cpf"));
+aplicarMascara($("cpf-rec"));
+try {
+  const salvo = localStorage.getItem("ong_cpf_lembrado");
+  if (salvo) { $("cpf").value = mascaraCPF(salvo); $("lembrar").checked = true; }
+} catch (e) {}
+
+/* ---------- Envio do LOGIN ---------- */
+$("form-login").addEventListener("submit", async e => {
+  e.preventDefault();
+  aviso("aviso-login");
+  const cpfEl = $("cpf"), senhaEl = $("senha");
+  let ok = true;
+
+  if (!soDigitos(cpfEl.value)) { setErro(cpfEl, "erro-cpf", "Informe seu CPF."); ok = false; }
+  else if (!cpfValido(cpfEl.value)) { setErro(cpfEl, "erro-cpf", "CPF inválido. Confira os números."); ok = false; }
+  else setErro(cpfEl, "erro-cpf");
+
+  if (!senhaEl.value) { setErro(senhaEl, "erro-senha", "Informe sua senha."); ok = false; }
+  else setErro(senhaEl, "erro-senha");
+
+  if (!ok) { (cpfEl.getAttribute("aria-invalid") === "true" ? cpfEl : senhaEl).focus(); return; }
+
+  try {
+    if ($("lembrar").checked) localStorage.setItem("ong_cpf_lembrado", soDigitos(cpfEl.value));
+    else localStorage.removeItem("ong_cpf_lembrado");
+  } catch (e) {}
+
+  const btn = $("btn-entrar");
+  carregando(btn, true);
+  try {
+    if (!CONFIG.urlLogin) {
+      await esperar(900);
+      aviso("aviso-login", "sucesso", "Modo demonstração: dados válidos! Quando o sistema estiver conectado, você será levado às escalas da semana.");
+      return;
+    }
+    const resp = await enviar(CONFIG.urlLogin, { cpf: soDigitos(cpfEl.value), senha: senhaEl.value });
+    if (resp.ok) {
+      window.location.href = CONFIG.urlAposLogin;
+    } else if (resp.status === 401) {
+      aviso("aviso-login", "erro", "CPF ou senha incorretos. Tente novamente.");
+      senhaEl.value = ""; senhaEl.focus();
+    } else if (resp.status === 429) {
+      aviso("aviso-login", "erro", "Muitas tentativas. Aguarde alguns minutos e tente de novo.");
+    } else {
+      aviso("aviso-login", "erro", "Não foi possível entrar agora. Tente novamente em instantes.");
+    }
+  } catch (err) {
+    aviso("aviso-login", "erro", "Sem conexão com o servidor. Verifique sua internet.");
+  } finally {
+    carregando(btn, false);
+  }
+});
+
+/* ---------- Envio do ESQUECI A SENHA ---------- */
+$("form-recuperar").addEventListener("submit", async e => {
+  e.preventDefault();
+  aviso("aviso-recuperar");
+  const cpfEl = $("cpf-rec");
+
+  if (!cpfValido(cpfEl.value)) {
+    setErro(cpfEl, "erro-cpf-rec", soDigitos(cpfEl.value) ? "CPF inválido. Confira os números." : "Informe seu CPF.");
+    cpfEl.focus(); return;
+  }
+  setErro(cpfEl, "erro-cpf-rec");
+
+  const btn = $("btn-enviar");
+  carregando(btn, true);
+  // Mensagem sempre igual, exista ou não o CPF — evita revelar quem é voluntário.
+  const msgOk = "Se este CPF estiver cadastrado, você receberá as instruções em instantes. Confira também a caixa de spam.";
+  try {
+    if (!CONFIG.urlRecuperarSenha) { await esperar(900); aviso("aviso-recuperar", "sucesso", msgOk); return; }
+    const resp = await enviar(CONFIG.urlRecuperarSenha, { cpf: soDigitos(cpfEl.value) });
+    if (resp.status === 429) aviso("aviso-recuperar", "erro", "Muitas solicitações. Aguarde alguns minutos.");
+    else aviso("aviso-recuperar", "sucesso", msgOk);
+  } catch (err) {
+    aviso("aviso-recuperar", "erro", "Sem conexão com o servidor. Verifique sua internet.");
+  } finally {
+    carregando(btn, false);
+  }
+});
+
+mostrarTela("login");
+</script>
+</body>
+</html>

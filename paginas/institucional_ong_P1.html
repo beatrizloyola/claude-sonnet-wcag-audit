@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patas do Bem — Resgate e adoção de animais de rua</title>
+<meta name="description" content="ONG Patas do Bem: resgatamos, tratamos e encontramos lares para animais de rua. Adote, doe ou seja voluntário.">
+<style>
+  :root{
+    --bg:#fffaf3;
+    --surface:#ffffff;
+    --ink:#1f1a17;
+    --ink-soft:#4a413b;
+    --brand:#9a3412;       /* laranja queimado — contraste AA sobre branco */
+    --brand-dark:#7c2d12;
+    --brand-tint:#ffedd5;
+    --green:#166534;
+    --green-tint:#dcfce7;
+    --line:#e7dccf;
+    --focus:#1d4ed8;
+    --radius:14px;
+    --max:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;
+    font-size:1.0625rem;line-height:1.6;
+  }
+  img,svg{max-width:100%;display:block}
+  a{color:var(--brand-dark);text-underline-offset:3px}
+  a:hover{color:var(--ink)}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+  .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  /* Link "pular para o conteúdo" */
+  .skip-link{
+    position:absolute;left:1rem;top:-100px;z-index:100;
+    background:var(--ink);color:#fff;padding:.75rem 1rem;border-radius:8px;font-weight:700;text-decoration:none;
+  }
+  .skip-link:focus{top:1rem;color:#fff}
+
+  .container{width:min(100% - 2.5rem, var(--max));margin-inline:auto}
+
+  /* Cabeçalho */
+  header.site{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.25rem;color:var(--ink);text-decoration:none}
+  .logo svg{width:36px;height:36px}
+  .nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:.25rem;margin:0;padding:0}
+  .nav ul a{display:inline-block;padding:.5rem .75rem;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:600}
+  .nav ul a:hover{background:var(--brand-tint)}
+  .nav ul a.cta{background:var(--brand);color:#fff}
+  .nav ul a.cta:hover{background:var(--brand-dark)}
+
+  /* Botões */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+    min-height:48px;padding:.75rem 1.35rem;border-radius:999px;border:2px solid transparent;
+    font:inherit;font-weight:700;text-decoration:none;cursor:pointer;
+  }
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-primary:hover{background:var(--brand-dark);color:#fff}
+  .btn-outline{background:transparent;border-color:var(--brand);color:var(--brand-dark)}
+  .btn-outline:hover{background:var(--brand-tint);color:var(--ink)}
+
+  /* Hero */
+  .hero{padding:4rem 0 3.5rem;background:linear-gradient(180deg,var(--brand-tint),var(--bg))}
+  .hero-grid{display:grid;gap:2.5rem;align-items:center;grid-template-columns:1.1fr .9fr}
+  .eyebrow{display:inline-block;font-weight:700;color:var(--brand-dark);background:#fff;border:1px solid var(--line);padding:.25rem .75rem;border-radius:999px;font-size:.9rem}
+  h1{font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.15;margin:.75rem 0 1rem}
+  .lead{font-size:1.2rem;color:var(--ink-soft);max-width:38ch}
+  .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
+  .hero-art{border-radius:24px;overflow:hidden;box-shadow:0 20px 40px -20px rgba(124,45,18,.35)}
+
+  section{padding:4.5rem 0}
+  section:nth-of-type(even){background:var(--surface)}
+  h2{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.2;margin:0 0 .75rem}
+  h3{font-size:1.2rem;margin:0 0 .4rem}
+  .section-intro{color:var(--ink-soft);max-width:60ch;margin:0 0 2.25rem}
+
+  /* Missão */
+  .mission-grid{display:grid;gap:1.25rem;grid-template-columns:repeat(3,1fr)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem}
+  .card .icon{width:48px;height:48px;border-radius:12px;background:var(--brand-tint);display:grid;place-items:center;margin-bottom:1rem}
+  .card .icon svg{width:26px;height:26px}
+  .card p{margin:0;color:var(--ink-soft)}
+  blockquote.mission{
+    margin:0 0 2.5rem;padding:1.5rem 1.75rem;border-left:6px solid var(--brand);background:var(--surface);
+    border-radius:0 var(--radius) var(--radius) 0;font-size:1.2rem;
+  }
+
+  /* Adoção */
+  .filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.75rem}
+  .filters button{
+    min-height:44px;padding:.5rem 1.1rem;border-radius:999px;border:2px solid var(--line);background:#fff;
+    font:inherit;font-weight:600;color:var(--ink);cursor:pointer;
+  }
+  .filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .filters button[aria-pressed="true"]::before{content:"✓ ";}
+  .animals{list-style:none;margin:0;padding:0;display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+  .animal{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+  .animal[hidden]{display:none}
+  .animal figure{margin:0;position:relative;aspect-ratio:4/3}
+  .animal figure svg{width:100%;height:100%}
+  .sample-tag{
+    position:absolute;left:.6rem;bottom:.6rem;background:rgba(31,26,23,.85);color:#fff;
+    font-size:.75rem;padding:.15rem .5rem;border-radius:6px;
+  }
+  .animal .body{padding:1.25rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0;padding:0}
+  .tags li{font-size:.85rem;font-weight:600;background:#fff;border:1px solid var(--line);padding:.15rem .6rem;border-radius:999px}
+  .animal p{margin:0;color:var(--ink-soft)}
+  .animal .btn{margin-top:auto;align-self:flex-start}
+  .adopt-note{margin-top:2rem;padding:1.25rem 1.5rem;background:var(--green-tint);border-radius:var(--radius);color:#14532d}
+
+  /* Números */
+  .stats{list-style:none;margin:0;padding:0;display:grid;gap:1.25rem;grid-template-columns:repeat(4,1fr)}
+  .stat{background:var(--brand);color:#fff;border-radius:var(--radius);padding:1.75rem 1.25rem;text-align:center}
+  .stat .num{display:block;font-size:clamp(2rem,4vw,2.75rem);font-weight:800;line-height:1.1}
+  .stat .label{display:block;margin-top:.35rem;font-weight:600}
+  .stats-foot{margin-top:1rem;color:var(--ink-soft);font-size:.95rem}
+
+  /* Doação */
+  .donate-grid{display:grid;gap:1.5rem;grid-template-columns:1.1fr .9fr}
+  .pix-box{background:var(--brand-tint);border:2px dashed var(--brand);border-radius:var(--radius);padding:1.75rem}
+  .pix-key{
+    display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin:1rem 0;
+    background:#fff;border:1px solid var(--line);border-radius:10px;padding:.75rem 1rem;
+  }
+  .pix-key code{font-size:1.15rem;font-weight:700;word-break:break-all;flex:1;min-width:12ch;color:var(--ink)}
+  .copy-status{min-height:1.6em;font-weight:700;color:var(--green)}
+  dl.bank{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem;margin:1rem 0 0}
+  dl.bank dt{font-weight:700}
+  dl.bank dd{margin:0}
+  ul.check{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
+  ul.check li{padding-left:1.9rem;position:relative}
+  ul.check li::before{content:"";position:absolute;left:0;top:.35em;width:1.1rem;height:1.1rem;border-radius:50%;background:var(--green)}
+  ul.check li::after{content:"";position:absolute;left:.38rem;top:.55em;width:.3rem;height:.55rem;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .impact{margin-top:1.25rem;display:grid;gap:.5rem}
+  .impact p{margin:0}
+
+  /* Voluntariado */
+  .vol-grid{display:grid;gap:2rem;grid-template-columns:.9fr 1.1fr;align-items:start}
+  ol.steps{margin:0 0 1.5rem;padding-left:1.25rem;display:grid;gap:.75rem}
+  form{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.75rem;display:grid;gap:1.1rem}
+  .field{display:grid;gap:.35rem}
+  label,legend{font-weight:700}
+  .hint{font-size:.9rem;color:var(--ink-soft);font-weight:400}
+  input[type=text],input[type=email],input[type=tel],select,textarea{
+    font:inherit;color:var(--ink);background:#fff;border:2px solid #8a7f77;border-radius:10px;padding:.7rem .85rem;min-height:48px;width:100%;
+  }
+  textarea{min-height:110px;resize:vertical}
+  input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#b91c1c}
+  .error{color:#b91c1c;font-weight:600;font-size:.95rem}
+  fieldset{border:2px solid var(--line);border-radius:10px;padding:1rem 1.1rem;margin:0}
+  .checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem 1rem;margin-top:.5rem}
+  .checks label{font-weight:500;display:flex;gap:.6rem;align-items:center;min-height:44px;cursor:pointer}
+  .checks input{width:22px;height:22px;accent-color:var(--brand)}
+  .req{color:#b91c1c}
+  .form-status{padding:1rem;border-radius:10px;font-weight:600}
+  .form-status:empty{display:none}
+  .form-status.ok{background:var(--green-tint);color:#14532d}
+  .form-status.err{background:#fee2e2;color:#7f1d1d}
+
+  /* Rodapé */
+  footer{background:var(--ink);color:#f5efe9;padding:3rem 0 2rem}
+  footer a{color:#fed7aa}
+  footer a:hover{color:#fff}
+  .foot-grid{display:grid;gap:2rem;grid-template-columns:1.2fr 1fr 1fr}
+  footer h2{font-size:1.1rem;color:#fff}
+  footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem}
+  .copy{margin-top:2rem;padding-top:1.25rem;border-top:1px solid #4a413b;font-size:.9rem;color:#d6ccc3}
+
+  @media (max-width:900px){
+    .hero-grid,.donate-grid,.vol-grid,.foot-grid{grid-template-columns:1fr}
+    .mission-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:520px){
+    .checks{grid-template-columns:1fr}
+    .nav ul{gap:0}
+    .nav ul a{padding:.45rem .55rem;font-size:.95rem}
+    section{padding:3.25rem 0}
+  }
+  @media (forced-colors:active){
+    .btn,.filters button,.stat{border:2px solid ButtonText}
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+<!-- Ilustrações reutilizáveis (imagens de exemplo: substitua pelas fotos reais) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="dog" viewBox="0 0 400 300">
+      <ellipse cx="200" cy="300" rx="150" ry="70" fill="rgba(0,0,0,.08)"/>
+      <ellipse cx="128" cy="140" rx="38" ry="70" fill="currentColor" transform="rotate(20 128 140)" opacity=".85"/>
+      <ellipse cx="272" cy="140" rx="38" ry="70" fill="currentColor" transform="rotate(-20 272 140)" opacity=".85"/>
+      <circle cx="200" cy="160" r="92" fill="currentColor"/>
+      <ellipse cx="200" cy="200" rx="52" ry="40" fill="#fff" opacity=".9"/>
+      <circle cx="166" cy="145" r="11" fill="#1f1a17"/>
+      <circle cx="234" cy="145" r="11" fill="#1f1a17"/>
+      <circle cx="169" cy="141" r="3.5" fill="#fff"/>
+      <circle cx="237" cy="141" r="3.5" fill="#fff"/>
+      <ellipse cx="200" cy="185" rx="17" ry="12" fill="#1f1a17"/>
+      <path d="M200 197 v14 M200 211 q-14 12 -26 2 M200 211 q14 12 26 2" stroke="#1f1a17" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M192 222 q8 18 16 0" fill="#e86a6a"/>
+    </symbol>
+    <symbol id="cat" viewBox="0 0 400 300">
+      <ellipse cx="200" cy="300" rx="150" ry="70" fill="rgba(0,0,0,.08)"/>
+      <path d="M122 120 L132 40 L190 92 Z" fill="currentColor"/>
+      <path d="M278 120 L268 40 L210 92 Z" fill="currentColor"/>
+      <path d="M140 105 L144 66 L172 92 Z" fill="#f9b4b4" opacity=".9"/>
+      <path d="M260 105 L256 66 L228 92 Z" fill="#f9b4b4" opacity=".9"/>
+      <circle cx="200" cy="165" r="90" fill="currentColor"/>
+      <ellipse cx="164" cy="155" rx="13" ry="16" fill="#c5e26b"/>
+      <ellipse cx="236" cy="155" rx="13" ry="16" fill="#c5e26b"/>
+      <ellipse cx="164" cy="155" rx="4" ry="13" fill="#1f1a17"/>
+      <ellipse cx="236" cy="155" rx="4" ry="13" fill="#1f1a17"/>
+      <path d="M190 188 h20 l-10 11 z" fill="#e86a6a"/>
+      <path d="M200 199 q-10 12 -22 5 M200 199 q10 12 22 5" stroke="#1f1a17" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M150 195 h-55 M150 205 l-52 12 M250 195 h55 M250 205 l52 12" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+    </symbol>
+    <symbol id="paw" viewBox="0 0 64 64">
+      <ellipse cx="32" cy="42" rx="14" ry="12"/>
+      <ellipse cx="14" cy="27" rx="6" ry="8"/>
+      <ellipse cx="26" cy="17" rx="6" ry="8"/>
+      <ellipse cx="38" cy="17" rx="6" ry="8"/>
+      <ellipse cx="50" cy="27" rx="6" ry="8"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="site">
+  <div class="container nav">
+    <a class="logo" href="#inicio" aria-label="Patas do Bem — voltar ao início">
+      <svg aria-hidden="true" focusable="false" style="color:var(--brand)" fill="currentColor"><use href="#paw"/></svg>
+      Patas do Bem
+    </a>
+    <nav aria-label="Navegação principal">
+      <ul>
+        <li><a href="#missao">Missão</a></li>
+        <li><a href="#adocao">Adoção</a></li>
+        <li><a href="#numeros">Resultados</a></li>
+        <li><a href="#voluntario">Voluntariado</a></li>
+        <li><a class="cta" href="#doar">Doar</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo" tabindex="-1">
+
+  <!-- INÍCIO -->
+  <div class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">ONG de resgate animal desde 2015</span>
+        <h1>Todo animal merece um lar, cuidado e uma segunda chance.</h1>
+        <p class="lead">Resgatamos cães e gatos abandonados, tratamos, castramos e encontramos famílias responsáveis para cada um deles.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#adocao">Conheça quem espera por você</a>
+          <a class="btn btn-outline" href="#doar">Quero ajudar</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 400 300" role="img" aria-labelledby="hero-alt" style="background:#fde68a;color:#b45309">
+          <title id="hero-alt">Ilustração de exemplo: um cachorro sorridente de pelagem caramelo</title>
+          <use href="#dog"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- MISSÃO -->
+  <section id="missao" aria-labelledby="missao-titulo">
+    <div class="container">
+      <h2 id="missao-titulo">Nossa missão</h2>
+      <blockquote class="mission">
+        <p style="margin:0">Tirar animais da situação de rua e de maus-tratos, devolver a eles saúde e confiança, e uni-los a famílias que os tratem como parte da casa — enquanto educamos a comunidade para a guarda responsável.</p>
+      </blockquote>
+      <div class="mission-grid">
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#9a3412" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z"/></svg>
+          </div>
+          <h3>Resgate</h3>
+          <p>Atendemos denúncias de animais feridos, doentes ou abandonados e os levamos para atendimento veterinário imediato.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#9a3412" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+          </div>
+          <h3>Tratamento e castração</h3>
+          <p>Todo animal recebe vacinas, vermífugo, microchip e castração antes de ir para adoção.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#9a3412" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+          </div>
+          <h3>Adoção responsável</h3>
+          <p>Entrevistamos cada família e acompanhamos a adaptação depois da adoção, para que o novo lar seja para sempre.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADOÇÃO -->
+  <section id="adocao" aria-labelledby="adocao-titulo">
+    <div class="container">
+      <h2 id="adocao-titulo">Disponíveis para adoção</h2>
+      <p class="section-intro">Todos estão vacinados, vermifugados e castrados. Use os filtros para ver cães ou gatos.</p>
+
+      <div class="filters" role="group" aria-label="Filtrar animais por espécie">
+        <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-filter="cao" aria-pressed="false">Cães</button>
+        <button type="button" data-filter="gato" aria-pressed="false">Gatos</button>
+      </div>
+      <p id="filtro-status" class="visually-hidden" aria-live="polite"></p>
+
+      <ul class="animals">
+        <li class="animal" data-especie="cao">
+          <figure>
+            <svg viewBox="0 0 400 300" role="img" aria-label="Foto de exemplo: Caramelo, cachorro de pelagem caramelo" style="background:#fde68a;color:#b45309"><use href="#dog"/></svg>
+            <span class="sample-tag" aria-hidden="true">Imagem de exemplo</span>
+          </figure>
+          <div class="body">
+            <h3>Caramelo</h3>
+            <ul class="tags" aria-label="Características">
+              <li>Cão</li><li>Macho</li><li>2 anos</li><li>Porte médio</li>
+            </ul>
+            <p>Brincalhão e muito carinhoso. Se dá bem com crianças e outros cães.</p>
+            <a class="btn btn-primary" href="#voluntario" data-animal="Caramelo">Quero adotar o Caramelo</a>
+          </div>
+        </li>
+
+        <li class="animal" data-especie="gato">
+          <figure>
+            <svg viewBox="0 0 400 300" role="img" aria-label="Foto de exemplo: Mel, gata de pelagem laranja" style="background:#fed7aa;color:#c2410c"><use href="#cat"/></svg>
+            <span class="sample-tag" aria-hidden="true">Imagem de exemplo</span>
+          </figure>
+          <div class="body">
+            <h3>Mel</h3>
+            <ul class="tags" aria-label="Características">
+              <li>Gato</li><li>Fêmea</li><li>1 ano</li><li>Dócil</li>
+            </ul>
+            <p>Tranquila e curiosa, adora janelas teladas e colo no fim da tarde.</p>
+            <a class="btn btn-primary" href="#voluntario" data-animal="Mel">Quero adotar a Mel</a>
+          </div>
+        </li>
+
+        <li class="animal" data-especie="cao">
+          <figure>
+            <svg viewBox="0 0 400 300" role="img" aria-label="Foto de exemplo: Thor, cachorro de pelagem preta" style="background:#cbd5e1;color:#1f2937"><use href="#dog"/></svg>
+            <span class="sample-tag" aria-hidden="true">Imagem de exemplo</span>
+          </figure>
+          <div class="body">
+            <h3>Thor</h3>
+            <ul class="tags" aria-label="Características">
+              <li>Cão</li><li>Macho</li><li>5 anos</li><li>Porte grande</li>
+            </ul>
+            <p>Calmo e protetor. Ideal para casa com quintal e família sem outros cães.</p>
+            <a class="btn btn-primary" href="#voluntario" data-animal="Thor">Quero adotar o Thor</a>
+          </div>
+        </li>
+
+        <li class="animal" data-especie="gato">
+          <figure>
+            <svg viewBox="0 0 400 300" role="img" aria-label="Foto de exemplo: Pipoca, gato de pelagem cinza" style="background:#e0e7ff;color:#6b7280"><use href="#cat"/></svg>
+            <span class="sample-tag" aria-hidden="true">Imagem de exemplo</span>
+          </figure>
+          <div class="body">
+            <h3>Pipoca</h3>
+            <ul class="tags" aria-label="Características">
+              <li>Gato</li><li>Macho</li><li>4 meses</li><li>Filhote</li>
+            </ul>
+            <p>Cheio de energia, adora bolinhas e convive bem com outros gatos.</p>
+            <a class="btn btn-primary" href="#voluntario" data-animal="Pipoca">Quero adotar o Pipoca</a>
+          </div>
+        </li>
+
+        <li class="animal" data-especie="cao">
+          <figure>
+            <svg viewBox="0 0 400 300" role="img" aria-label="Foto de exemplo: Luna, cadela de pelagem branca e bege" style="background:#dcfce7;color:#d6b98c"><use href="#dog"/></svg>
+            <span class="sample-tag" aria-hidden="true">Imagem de exemplo</span>
+          </figure>
+          <div class="body">
+            <h3>Luna</h3>
+            <ul class="tags" aria-label="Características">
+              <li>Cão</li><li>Fêmea</li><li>8 anos</li><li>Porte pequeno</li>
+            </ul>
+            <p>Idosa, doce e companheira. Perfeita para apartamento e rotina tranquila.</p>
+            <a class="btn btn-primary" href="#voluntario" data-animal="Luna">Quero adotar a Luna</a>
+          </div>
+        </li>
+
+        <li class="animal" data-especie="gato">
+          <figure>
+            <svg viewBox="0 0 400 300" role="img" aria-label="Foto de exemplo: Nina, gata de pelagem preta" style="background:#fce7f3;color:#27272a"><use href="#cat"/></svg>
+            <span class="sample-tag" aria-hidden="true">Imagem de exemplo</span>
+          </figure>
+          <div class="body">
+            <h3>Nina</h3>
+            <ul class="tags" aria-label="Características">
+              <li>Gato</li><li>Fêmea</li><li>3 anos</li><li>Independente</li>
+            </ul>
+            <p>Um pouco tímida no início, mas muito afetuosa depois que ganha confiança.</p>
+            <a class="btn btn-primary" href="#voluntario" data-animal="Nina">Quero adotar a Nina</a>
+          </div>
+        </li>
+      </ul>
+
+      <p class="adopt-note"><strong>Como funciona a adoção:</strong> você preenche o formulário, fazemos uma conversa rápida (presencial ou por vídeo), agendamos uma visita para conhecer o animal e assinamos o termo de adoção responsável. A adoção é gratuita.</p>
+    </div>
+  </section>
+
+  <!-- NÚMEROS -->
+  <section id="numeros" aria-labelledby="numeros-titulo">
+    <div class="container">
+      <h2 id="numeros-titulo">O que já fizemos juntos</h2>
+      <p class="section-intro">Cada número aqui é um animal que teve sua vida transformada — graças a doadores e voluntários.</p>
+      <ul class="stats">
+        <li class="stat"><span class="num" data-count="2847">2.847</span><span class="label">animais resgatados</span></li>
+        <li class="stat"><span class="num" data-count="2130">2.130</span><span class="label">adoções realizadas</span></li>
+        <li class="stat"><span class="num" data-count="4500">4.500</span><span class="label">castrações feitas</span></li>
+        <li class="stat"><span class="num" data-count="320">320</span><span class="label">voluntários ativos</span></li>
+      </ul>
+      <p class="stats-foot">Dados de 2015 a novembro de 2026.</p>
+    </div>
+  </section>
+
+  <!-- DOAÇÃO -->
+  <section id="doar" aria-labelledby="doar-titulo">
+    <div class="container">
+      <h2 id="doar-titulo">Como doar</h2>
+      <p class="section-intro">Não recebemos verba pública. Ração, remédios, cirurgias e aluguel do abrigo são pagos com doações como a sua.</p>
+
+      <div class="donate-grid">
+        <div class="pix-box">
+          <h3>Doe por Pix</h3>
+          <p style="margin:0">Qualquer valor ajuda. Copie a chave abaixo e cole no aplicativo do seu banco.</p>
+          <div class="pix-key">
+            <span class="visually-hidden">Chave Pix (CNPJ):</span>
+            <code id="pix-chave">12.345.678/0001-90</code>
+            <button type="button" class="btn btn-primary" id="copiar-pix" aria-describedby="pix-chave">Copiar chave Pix</button>
+          </div>
+          <p class="copy-status" id="pix-status" role="status" aria-live="polite"></p>
+          <dl class="bank">
+            <dt>Tipo de chave</dt><dd>CNPJ</dd>
+            <dt>Favorecido</dt><dd>Associação Patas do Bem</dd>
+            <dt>Banco</dt><dd>Banco Exemplo S.A.</dd>
+          </dl>
+          <div class="impact">
+            <h4 style="margin:.5rem 0 0">O que sua doação faz</h4>
+            <p><strong>R$ 30</strong> — vacina completa para um filhote.</p>
+            <p><strong>R$ 80</strong> — um saco de ração de 15 kg.</p>
+            <p><strong>R$ 200</strong> — castração de um animal.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Outras formas de doar</h3>
+          <ul class="check">
+            <li>Ração seca para cães e gatos (adultos e filhotes)</li>
+            <li>Areia higiênica e tapetes higiênicos</li>
+            <li>Medicamentos (consulte a lista atualizada pelo WhatsApp)</li>
+            <li>Cobertores, toalhas e caminhas</li>
+            <li>Coleiras, guias e caixas de transporte</li>
+          </ul>
+          <p style="margin-top:1.25rem"><strong>Ponto de entrega:</strong><br>
+            Rua das Acácias, 123 — Bairro Exemplo<br>
+            Segunda a sábado, das 9h às 17h</p>
+          <p>Prefere contribuir todo mês? Fale com a gente e torne-se <strong>padrinho ou madrinha</strong> de um animal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOLUNTARIADO -->
+  <section id="voluntario" aria-labelledby="vol-titulo">
+    <div class="container vol-grid">
+      <div>
+        <h2 id="vol-titulo">Seja voluntário (ou adote)</h2>
+        <p class="section-intro" style="margin-bottom:1.5rem">Precisamos de gente de todo tipo — não é preciso experiência, só vontade e compromisso.</p>
+        <h3>Como participar</h3>
+        <ol class="steps">
+          <li>Preencha o formulário ao lado com seus dados e áreas de interesse.</li>
+          <li>Entraremos em contato em até 5 dias úteis para uma conversa de boas-vindas.</li>
+          <li>Você participa de um treinamento rápido no abrigo.</li>
+          <li>Pronto! Você escolhe os horários que cabem na sua rotina.</li>
+        </ol>
+        <h3>Onde você pode ajudar</h3>
+        <ul class="check">
+          <li>Cuidados diários no abrigo (alimentação, limpeza, passeios)</li>
+          <li>Lar temporário para animais em recuperação</li>
+          <li>Transporte para consultas veterinárias</li>
+          <li>Feiras de adoção nos fins de semana</li>
+          <li>Fotografia, redes sociais e design</li>
+        </ul>
+      </div>
+
+      <form id="form-vol" novalidate aria-labelledby="form-titulo">
+        <h3 id="form-titulo">Formulário de interesse</h3>
+        <p class="hint" style="margin:0">Campos marcados com <span class="req" aria-hidden="true">*</span> são obrigatórios.</p>
+
+        <div class="field">
+          <label for="nome">Nome completo <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="nome" name="nome" autocomplete="name" required aria-required="true" aria-describedby="nome-erro">
+          <span class="error" id="nome-erro"></span>
+        </div>
+
+        <div class="field">
+          <label for="email">E-mail <span class="req" aria-hidden="true">*</span></label>
+          <input type="email" id="email" name="email" autocomplete="email" required aria-required="true" aria-describedby="email-erro">
+          <span class="error" id="email-erro"></span>
+        </div>
+
+        <div class="field">
+          <label for="tel">WhatsApp <span class="hint">(opcional, com DDD)</span></label>
+          <input type="tel" id="tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="(81) 90000-0000">
+        </div>
+
+        <div class="field">
+          <label for="motivo">Quero… <span class="req" aria-hidden="true">*</span></label>
+          <select id="motivo" name="motivo" required aria-required="true" aria-describedby="motivo-erro">
+            <option value="">Selecione uma opção</option>
+            <option value="voluntario">Ser voluntário</option>
+            <option value="adotar">Adotar um animal</option>
+            <option value="lar">Ser lar temporário</option>
+          </select>
+          <span class="error" id="motivo-erro"></span>
+        </div>
+
+        <fieldset>
+          <legend>Áreas de interesse <span class="hint">(marque quantas quiser)</span></legend>
+          <div class="checks">
+            <label><input type="checkbox" name="area" value="abrigo"> Cuidados no abrigo</label>
+            <label><input type="checkbox" name="area" value="transporte"> Transporte</label>
+            <label><input type="checkbox" name="area" value="feiras"> Feiras de adoção</label>
+            <label><input type="checkbox" name="area" value="comunicacao"> Comunicação</label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="msg">Mensagem <span class="hint">(opcional)</span></label>
+          <textarea id="msg" name="msg" aria-describedby="msg-dica"></textarea>
+          <span class="hint" id="msg-dica">Conte sua disponibilidade ou qual animal quer adotar.</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Enviar</button>
+        <div class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h2>Patas do Bem</h2>
+        <p>Associação sem fins lucrativos de proteção animal.<br>CNPJ 12.345.678/0001-90</p>
+      </div>
+      <div>
+        <h2>Contato</h2>
+        <ul>
+          <li>WhatsApp: <a href="https://wa.me/5581900000000">(81) 90000-0000</a></li>
+          <li>E-mail: <a href="mailto:contato@patasdobem.org.br">contato@patasdobem.org.br</a></li>
+          <li>Rua das Acácias, 123 — Bairro Exemplo</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Redes sociais</h2>
+        <ul>
+          <li><a href="#">Instagram<span class="visually-hidden"> da Patas do Bem</span></a></li>
+          <li><a href="#">Facebook<span class="visually-hidden"> da Patas do Bem</span></a></li>
+          <li><a href="#">YouTube<span class="visually-hidden"> da Patas do Bem</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy">© 2026 Patas do Bem. Feito com carinho pelos nossos voluntários.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // ---- Filtro de animais ----
+  var botoes = document.querySelectorAll('.filters button');
+  var animais = document.querySelectorAll('.animal');
+  var status = document.getElementById('filtro-status');
+  var nomes = {todos:'todos os animais', cao:'cães', gato:'gatos'};
+  botoes.forEach(function(b){
+    b.addEventListener('click', function(){
+      var f = b.dataset.filter, n = 0;
+      botoes.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      animais.forEach(function(a){
+        var mostra = f === 'todos' || a.dataset.especie === f;
+        a.hidden = !mostra; if (mostra) n++;
+      });
+      status.textContent = 'Mostrando ' + n + ' ' + (n === 1 ? 'animal' : 'animais') + ': ' + nomes[f] + '.';
+    });
+  });
+
+  // ---- Botão "Quero adotar" preenche o formulário ----
+  document.querySelectorAll('[data-animal]').forEach(function(l){
+    l.addEventListener('click', function(){
+      document.getElementById('motivo').value = 'adotar';
+      document.getElementById('msg').value = 'Tenho interesse em adotar: ' + l.dataset.animal + '.';
+      setTimeout(function(){ document.getElementById('nome').focus(); }, 0);
+    });
+  });
+
+  // ---- Copiar chave Pix ----
+  var btnPix = document.getElementById('copiar-pix');
+  var pixStatus = document.getElementById('pix-status');
+  btnPix.addEventListener('click', function(){
+    var chave = document.getElementById('pix-chave').textContent.trim();
+    function ok(){ pixStatus.textContent = 'Chave Pix copiada! Agora é só colar no app do seu banco.'; }
+    function falha(){ pixStatus.textContent = 'Não foi possível copiar automaticamente. Selecione a chave e copie manualmente.'; }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(chave).then(ok, falha);
+    } else {
+      try {
+        var t = document.createElement('textarea');
+        t.value = chave; t.setAttribute('readonly',''); t.style.position='absolute'; t.style.left='-9999px';
+        document.body.appendChild(t); t.select();
+        document.execCommand('copy') ? ok() : falha();
+        document.body.removeChild(t);
+      } catch(e){ falha(); }
+    }
+  });
+
+  // ---- Validação acessível do formulário ----
+  var form = document.getElementById('form-vol');
+  var fStatus = document.getElementById('form-status');
+  function marcar(campo, msg){
+    var erro = document.getElementById(campo.id + '-erro');
+    if (msg){ campo.setAttribute('aria-invalid','true'); erro.textContent = msg; }
+    else { campo.removeAttribute('aria-invalid'); erro.textContent = ''; }
+    return !msg;
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var nome = form.nome, email = form.email, motivo = form.motivo;
+    var v1 = marcar(nome, nome.value.trim() ? '' : 'Informe seu nome.');
+    var v2 = marcar(email, !email.value.trim() ? 'Informe seu e-mail.' :
+                    (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value) ? '' : 'Digite um e-mail válido, como nome@exemplo.com.'));
+    var v3 = marcar(motivo, motivo.value ? '' : 'Escolha uma opção.');
+    fStatus.className = 'form-status';
+    if (!(v1 && v2 && v3)){
+      var primeiro = form.querySelector('[aria-invalid="true"]');
+      fStatus.classList.add('err');
+      fStatus.textContent = 'Há campos a corrigir. Verifique as mensagens abaixo de cada campo.';
+      primeiro.focus();
+      return;
+    }
+    // Página demonstrativa: aqui o formulário deve ser ligado a um serviço de envio (e-mail, planilha etc.).
+    fStatus.classList.add('ok');
+    fStatus.textContent = 'Obrigado, ' + nome.value.trim().split(' ')[0] + '! Recebemos seu interesse e entraremos em contato em até 5 dias úteis.';
+    form.reset();
+    fStatus.focus();
+  });
+})();
+</script>
+</body>
+</html>

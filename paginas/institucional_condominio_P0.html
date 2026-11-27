@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Residencial Jardim das Palmeiras</title>
+<style>
+  :root{
+    --verde:#2f5d50; --verde-esc:#1f4038; --areia:#f6f1e9; --creme:#fffdf9;
+    --terracota:#c8693f; --texto:#2b2b2b; --suave:#6b6b6b; --linha:#e5ded2;
+    --raio:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--texto);background:var(--creme);line-height:1.6}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2}
+  a{color:var(--verde)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  section{padding:80px 0}
+  .kicker{display:inline-block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--terracota);font-weight:700;margin-bottom:10px}
+  .titulo{font-size:clamp(1.8rem,3.2vw,2.5rem);margin-bottom:14px;color:var(--verde-esc)}
+  .sub{color:var(--suave);max-width:640px;margin-bottom:40px}
+
+  /* Navegação */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(255,253,249,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-weight:700;color:var(--verde-esc);text-decoration:none;font-size:1.1rem}
+  .logo span.ic{width:34px;height:34px;border-radius:9px;background:var(--verde);display:grid;place-items:center}
+  .nav ul{list-style:none;display:flex;gap:26px}
+  .nav ul a{text-decoration:none;color:var(--texto);font-size:.95rem}
+  .nav ul a:hover{color:var(--terracota)}
+  .menu-btn{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--verde-esc)}
+
+  /* Hero */
+  .hero{position:relative;color:#fff;padding:0;overflow:hidden;background:var(--verde-esc)}
+  .hero svg.bg{position:absolute;inset:0;width:100%;height:100%}
+  .hero .wrap{position:relative;padding-top:120px;padding-bottom:120px}
+  .hero h1{font-size:clamp(2.3rem,5.5vw,4rem);max-width:700px;margin:12px 0 18px}
+  .hero p{max-width:540px;font-size:1.1rem;opacity:.92}
+  .hero .kicker{color:#f3c9a8}
+  .btns{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:13px 24px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem}
+  .btn.prim{background:var(--terracota);color:#fff}
+  .btn.sec{border:1.5px solid rgba(255,255,255,.7);color:#fff}
+
+  /* Apresentação */
+  .sobre{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
+  .sobre p+p{margin-top:14px}
+  .numeros{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .num{background:var(--areia);border-radius:var(--raio);padding:24px}
+  .num strong{display:block;font-family:Georgia,serif;font-size:2.1rem;color:var(--verde)}
+  .num span{color:var(--suave);font-size:.92rem}
+
+  /* Áreas comuns */
+  .areas{background:var(--areia)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{background:#fff;border-radius:var(--raio);overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.06);transition:transform .2s}
+  .card:hover{transform:translateY(-4px)}
+  .foto{position:relative;aspect-ratio:4/3;background:#ddd}
+  .foto svg,.foto img{width:100%;height:100%;display:block;object-fit:cover}
+  .selo{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.55);color:#fff;font-size:.72rem;padding:3px 9px;border-radius:999px}
+  .card .info{padding:22px}
+  .card h3{font-size:1.3rem;margin-bottom:8px;color:var(--verde-esc)}
+  .card p{color:var(--suave);font-size:.95rem}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .tags span{font-size:.78rem;background:var(--areia);color:var(--verde-esc);padding:4px 10px;border-radius:999px}
+
+  /* Regras */
+  .regras{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .regra{border:1px solid var(--linha);border-radius:var(--raio);padding:24px;background:#fff}
+  .regra .ico{width:42px;height:42px;border-radius:10px;background:#f6e3d8;display:grid;place-items:center;margin-bottom:14px}
+  .regra h3{font-size:1.1rem;margin-bottom:8px;font-family:inherit;font-weight:700}
+  .regra p{font-size:.93rem;color:var(--suave)}
+  .nota{margin-top:28px;font-size:.92rem;color:var(--suave)}
+
+  /* Avisos */
+  .avisos{background:var(--verde-esc);color:#fff}
+  .avisos .titulo{color:#fff}
+  .avisos .sub{color:rgba(255,255,255,.75)}
+  .avisos .kicker{color:#f3c9a8}
+  .filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+  .filtros button{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;padding:7px 16px;border-radius:999px;cursor:pointer;font-size:.88rem}
+  .filtros button.ativo{background:#fff;color:var(--verde-esc);border-color:#fff}
+  .quadro{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .aviso{background:var(--creme);color:var(--texto);border-radius:var(--raio);padding:22px 24px;border-left:5px solid var(--verde);position:relative}
+  .aviso.urgente{border-left-color:#c0392b}
+  .aviso.manutencao{border-left-color:var(--terracota)}
+  .aviso.evento{border-left-color:#3a7ca5}
+  .aviso .topo{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+  .aviso .cat{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:3px 9px;border-radius:999px;background:var(--areia)}
+  .aviso.urgente .cat{background:#fbe0dc;color:#a93226}
+  .aviso.manutencao .cat{background:#f6e3d8;color:#9c4a26}
+  .aviso.evento .cat{background:#dcebf4;color:#25607f}
+  .aviso.geral .cat{color:var(--verde-esc)}
+  .aviso time{font-size:.83rem;color:var(--suave)}
+  .aviso h3{font-family:inherit;font-weight:700;font-size:1.06rem;margin-bottom:6px}
+  .aviso p{font-size:.93rem;color:#555}
+  .novo{position:absolute;top:-9px;right:16px;background:var(--terracota);color:#fff;font-size:.7rem;font-weight:700;padding:2px 9px;border-radius:999px}
+
+  /* Contatos */
+  .contatos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .contato{background:var(--areia);border-radius:var(--raio);padding:26px}
+  .contato h3{font-size:1.2rem;color:var(--verde-esc);margin-bottom:4px}
+  .contato .cargo{color:var(--terracota);font-size:.85rem;font-weight:600;margin-bottom:14px;display:block}
+  .contato ul{list-style:none;font-size:.94rem}
+  .contato li{padding:5px 0;display:flex;gap:9px;align-items:flex-start}
+  .contato li b{min-width:74px;color:var(--suave);font-weight:600}
+  .emerg{margin-top:24px;background:#fff4ef;border:1px solid #f1cdbb;border-radius:var(--raio);padding:18px 22px;font-size:.95rem}
+
+  footer{background:#17302a;color:rgba(255,255,255,.7);padding:34px 0;font-size:.88rem}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  @media (max-width:900px){
+    .sobre,.cards,.regras,.contatos,.quadro{grid-template-columns:1fr}
+    .nav ul{display:none;position:absolute;top:66px;left:0;right:0;background:var(--creme);flex-direction:column;padding:18px 24px;gap:14px;border-bottom:1px solid var(--linha)}
+    .nav ul.aberto{display:flex}
+    .menu-btn{display:block}
+    section{padding:60px 0}
+  }
+  @media print{header.nav,.filtros,.btns{display:none}.hero{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVEGAÇÃO ===== -->
+<header class="nav">
+  <div class="wrap">
+    <a href="#inicio" class="logo">
+      <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-6h6v6"/></svg></span>
+      Jardim das Palmeiras
+    </a>
+    <button class="menu-btn" aria-label="Abrir menu" onclick="document.getElementById('menu').classList.toggle('aberto')">☰</button>
+    <ul id="menu">
+      <li><a href="#sobre">O prédio</a></li>
+      <li><a href="#areas">Áreas comuns</a></li>
+      <li><a href="#regras">Regras</a></li>
+      <li><a href="#avisos">Avisos</a></li>
+      <li><a href="#contatos">Contatos</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="inicio">
+  <svg class="bg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f4038"/><stop offset="1" stop-color="#2f5d50"/></linearGradient>
+    </defs>
+    <rect width="1200" height="600" fill="url(#ceu)"/>
+    <circle cx="1020" cy="120" r="60" fill="#f3c9a8" opacity=".35"/>
+    <g opacity=".22" fill="#fff">
+      <rect x="700" y="140" width="190" height="460"/>
+      <rect x="910" y="220" width="150" height="380"/>
+      <rect x="560" y="300" width="120" height="300"/>
+    </g>
+    <g fill="#f3c9a8" opacity=".5">
+      <rect x="725" y="170" width="24" height="18"/><rect x="765" y="170" width="24" height="18"/><rect x="805" y="170" width="24" height="18"/><rect x="845" y="170" width="24" height="18"/>
+      <rect x="725" y="215" width="24" height="18"/><rect x="805" y="215" width="24" height="18"/><rect x="845" y="215" width="24" height="18"/>
+      <rect x="765" y="260" width="24" height="18"/><rect x="805" y="260" width="24" height="18"/>
+      <rect x="935" y="250" width="22" height="16"/><rect x="975" y="250" width="22" height="16"/><rect x="1015" y="290" width="22" height="16"/>
+    </g>
+    <g fill="#14302a" opacity=".55">
+      <path d="M1100 600 L1104 420 L1110 600Z"/><path d="M1104 420 q-50 -10 -80 30 q40 -25 80 -30Z"/><path d="M1104 420 q50 -15 85 20 q-45 -18 -85 -20Z"/><path d="M1104 420 q-20 -45 -60 -55 q35 25 60 55Z"/><path d="M1104 420 q25 -45 65 -50 q-40 22 -65 50Z"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <span class="kicker">Bem-vindo ao nosso condomínio</span>
+    <h1>Residencial Jardim das Palmeiras</h1>
+    <p>Um lugar para morar com tranquilidade, segurança e boa convivência. Aqui você encontra tudo sobre o prédio, as áreas de lazer, as regras e os avisos da administração.</p>
+    <div class="btns">
+      <a href="#avisos" class="btn prim">Ver avisos recentes</a>
+      <a href="#contatos" class="btn sec">Falar com a administração</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== APRESENTAÇÃO ===== -->
+<section id="sobre">
+  <div class="wrap sobre">
+    <div>
+      <span class="kicker">Apresentação</span>
+      <h2 class="titulo">Um prédio pensado para quem mora nele</h2>
+      <p>O Residencial Jardim das Palmeiras foi entregue em 2012 e reúne famílias, casais e moradores de todas as idades. O condomínio fica em uma rua tranquila, perto de comércio, escolas e transporte público.</p>
+      <p>Nossa gestão trabalha com transparência: as prestações de contas ficam disponíveis todo mês, as assembleias são abertas a todos os condôminos e as decisões importantes são sempre comunicadas por este quadro de avisos.</p>
+      <p>Contamos com portaria 24 horas, monitoramento por câmeras, coleta seletiva e áreas de lazer bem cuidadas, para que todos aproveitem o prédio como uma extensão de casa.</p>
+    </div>
+    <div class="numeros">
+      <div class="num"><strong>64</strong><span>apartamentos em 2 torres</span></div>
+      <div class="num"><strong>16</strong><span>andares por torre</span></div>
+      <div class="num"><strong>24h</strong><span>portaria e segurança</span></div>
+      <div class="num"><strong>3</strong><span>áreas de lazer completas</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ÁREAS COMUNS ===== -->
+<section class="areas" id="areas">
+  <div class="wrap">
+    <span class="kicker">Lazer e convivência</span>
+    <h2 class="titulo">Áreas comuns</h2>
+    <p class="sub">Espaços para todos os moradores. Para trocar as ilustrações por fotos reais, substitua cada bloco &lt;svg&gt; por &lt;img src="sua-foto.jpg" alt="..."&gt;.</p>
+
+    <div class="cards">
+      <!-- Salão de festas -->
+      <article class="card">
+        <div class="foto">
+          <svg viewBox="0 0 400 300" role="img" aria-label="Ilustração do salão de festas">
+            <rect width="400" height="300" fill="#f4e6d4"/>
+            <rect y="210" width="400" height="90" fill="#c9a77f"/>
+            <rect x="30" y="40" width="90" height="110" fill="#bcd9e6" stroke="#fff" stroke-width="5"/>
+            <rect x="280" y="40" width="90" height="110" fill="#bcd9e6" stroke="#fff" stroke-width="5"/>
+            <path d="M0 22 Q50 50 100 22 T200 22 T300 22 T400 22" fill="none" stroke="#c8693f" stroke-width="2"/>
+            <g fill="#c8693f"><path d="M45 36 l10 18 l10-18z"/><path d="M145 36 l10 18 l10-18z"/><path d="M245 36 l10 18 l10-18z"/><path d="M345 36 l10 18 l10-18z"/></g>
+            <g fill="#2f5d50"><path d="M95 36 l10 18 l10-18z"/><path d="M195 36 l10 18 l10-18z"/><path d="M295 36 l10 18 l10-18z"/></g>
+            <rect x="120" y="170" width="160" height="12" rx="3" fill="#fff"/>
+            <rect x="135" y="182" width="8" height="40" fill="#8a6a4a"/><rect x="257" y="182" width="8" height="40" fill="#8a6a4a"/>
+            <circle cx="175" cy="162" r="10" fill="#c8693f"/><rect x="195" y="150" width="14" height="20" rx="3" fill="#2f5d50"/><circle cx="235" cy="164" r="8" fill="#e8b84a"/>
+            <g fill="#8a6a4a"><rect x="80" y="185" width="26" height="40" rx="4"/><rect x="294" y="185" width="26" height="40" rx="4"/></g>
+          </svg>
+          <span class="selo">Imagem ilustrativa</span>
+        </div>
+        <div class="info">
+          <h3>Salão de festas</h3>
+          <p>Espaço climatizado para aniversários e confraternizações, com cozinha de apoio, mesas, cadeiras e banheiros.</p>
+          <div class="tags"><span>Até 60 pessoas</span><span>Reserva antecipada</span><span>Cozinha equipada</span></div>
+        </div>
+      </article>
+
+      <!-- Piscina -->
+      <article class="card">
+        <div class="foto">
+          <svg viewBox="0 0 400 300" role="img" aria-label="Ilustração da piscina">
+            <rect width="400" height="300" fill="#cfe9f2"/>
+            <circle cx="330" cy="60" r="30" fill="#f6d27a"/>
+            <rect y="150" width="400" height="150" fill="#efe4d1"/>
+            <path d="M40 175 h320 l-20 100 h-280z" fill="#4fa7c9"/>
+            <path d="M60 200 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#bfe6f3" stroke-width="3"/>
+            <path d="M70 235 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#bfe6f3" stroke-width="3"/>
+            <g stroke="#9aa" stroke-width="3" fill="none"><path d="M330 175 v-30 q0 -10 10 -10"/><path d="M345 175 v-30 q0 -10 10 -10"/></g>
+            <g fill="#2f5d50"><path d="M30 150 L34 70 L38 150Z"/><path d="M34 70 q-30 -5 -45 20 q25 -15 45 -20Z"/><path d="M34 70 q30 -8 48 14 q-25 -12 -48 -14Z"/><path d="M34 70 q-8 -28 -32 -34 q20 14 32 34Z"/></g>
+            <g><rect x="150" y="130" width="60" height="10" rx="3" fill="#fff"/><path d="M180 80 v50" stroke="#8a6a4a" stroke-width="3"/><path d="M140 95 q40 -40 80 0z" fill="#c8693f"/></g>
+          </svg>
+          <span class="selo">Imagem ilustrativa</span>
+        </div>
+        <div class="info">
+          <h3>Piscina</h3>
+          <p>Piscina adulto e infantil com deck, espreguiçadeiras e chuveiro. Água tratada diariamente por empresa especializada.</p>
+          <div class="tags"><span>Ter a dom, 8h–22h</span><span>Adulto e infantil</span><span>Ducha obrigatória</span></div>
+        </div>
+      </article>
+
+      <!-- Academia -->
+      <article class="card">
+        <div class="foto">
+          <svg viewBox="0 0 400 300" role="img" aria-label="Ilustração da academia">
+            <rect width="400" height="300" fill="#e7ecea"/>
+            <rect y="220" width="400" height="80" fill="#4a4a4a"/>
+            <rect x="20" y="30" width="360" height="90" fill="#cfe0e8" stroke="#fff" stroke-width="5"/>
+            <line x1="140" y1="30" x2="140" y2="120" stroke="#fff" stroke-width="5"/><line x1="260" y1="30" x2="260" y2="120" stroke="#fff" stroke-width="5"/>
+            <g><path d="M40 225 l30 -60 h50 l10 60z" fill="#2f5d50"/><rect x="110" y="140" width="10" height="35" fill="#555"/><rect x="100" y="135" width="30" height="8" rx="3" fill="#333"/></g>
+            <g><rect x="175" y="200" width="70" height="10" rx="3" fill="#333"/><rect x="180" y="210" width="6" height="15" fill="#555"/><rect x="234" y="210" width="6" height="15" fill="#555"/>
+              <rect x="160" y="150" width="100" height="5" fill="#777"/><rect x="150" y="138" width="14" height="30" rx="3" fill="#c8693f"/><rect x="256" y="138" width="14" height="30" rx="3" fill="#c8693f"/>
+              <rect x="170" y="155" width="5" height="45" fill="#777"/><rect x="245" y="155" width="5" height="45" fill="#777"/></g>
+            <g fill="#333"><rect x="300" y="190" width="70" height="6"/><rect x="302" y="196" width="4" height="25"/><rect x="364" y="196" width="4" height="25"/>
+              <rect x="310" y="176" width="8" height="14" rx="2"/><rect x="326" y="176" width="8" height="14" rx="2"/><rect x="342" y="176" width="8" height="14" rx="2"/><rect x="356" y="176" width="8" height="14" rx="2"/></g>
+          </svg>
+          <span class="selo">Imagem ilustrativa</span>
+        </div>
+        <div class="info">
+          <h3>Academia</h3>
+          <p>Esteiras, bicicleta ergométrica, estação de musculação e pesos livres, em ambiente ventilado e com espelhos.</p>
+          <div class="tags"><span>Diariamente, 5h–23h</span><span>A partir de 16 anos</span><span>Uso de toalha</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REGRAS ===== -->
+<section id="regras">
+  <div class="wrap">
+    <span class="kicker">Boa convivência</span>
+    <h2 class="titulo">Regras principais</h2>
+    <p class="sub">Um resumo das normas mais importantes do regimento interno. O texto completo está disponível na administração.</p>
+
+    <div class="regras">
+      <div class="regra">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c8693f" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></div>
+        <h3>Horário de silêncio</h3>
+        <p>Das 22h às 8h, de domingo a quinta, e das 23h às 9h nas sextas, sábados e vésperas de feriado.</p>
+      </div>
+      <div class="regra">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c8693f" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+        <h3>Reservas</h3>
+        <p>O salão de festas deve ser reservado com pelo menos 7 dias de antecedência na administração. Limite de uma reserva por unidade ao mês.</p>
+      </div>
+      <div class="regra">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c8693f" stroke-width="2"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="4" cy="8" r="2"/><path d="M8 14c0-2 2-4 4-4s4 2 4 4-1 6-4 6-4-4-4-6z"/></svg></div>
+        <h3>Animais de estimação</h3>
+        <p>Permitidos. Nas áreas comuns, devem circular no colo ou na guia, e o tutor recolhe os dejetos. Não é permitida a entrada na piscina e na academia.</p>
+      </div>
+      <div class="regra">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c8693f" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></div>
+        <h3>Lixo e reciclagem</h3>
+        <p>Use as lixeiras do andar para lixo orgânico, bem fechado. Recicláveis vão para os contêineres coloridos no térreo.</p>
+      </div>
+      <div class="regra">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c8693f" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
+        <h3>Obras e mudanças</h3>
+        <p>Obras: dias úteis, das 8h às 17h, com aviso prévio à administração. Mudanças: agendadas, de segunda a sábado, das 8h às 18h.</p>
+      </div>
+      <div class="regra">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c8693f" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <h3>Segurança e visitantes</h3>
+        <p>Todo visitante e prestador de serviço é identificado na portaria e autorizado pelo morador. Não empreste sua tag de acesso.</p>
+      </div>
+    </div>
+    <p class="nota">O descumprimento das regras pode resultar em advertência e multa, conforme o regimento interno aprovado em assembleia.</p>
+  </div>
+</section>
+
+<!-- ===== AVISOS ===== -->
+<section class="avisos" id="avisos">
+  <div class="wrap">
+    <span class="kicker">Mural</span>
+    <h2 class="titulo">Avisos recentes</h2>
+    <p class="sub">Fique por dentro do que está acontecendo no condomínio.</p>
+    <div class="filtros" id="filtros"></div>
+    <div class="quadro" id="quadro"></div>
+  </div>
+</section>
+
+<!-- ===== CONTATOS ===== -->
+<section id="contatos">
+  <div class="wrap">
+    <span class="kicker">Fale conosco</span>
+    <h2 class="titulo">Contatos da administração</h2>
+    <p class="sub">Dúvidas, sugestões, reservas ou reclamações: procure a pessoa responsável pelo assunto.</p>
+
+    <div class="contatos">
+      <div class="contato">
+        <h3>Carlos Mendes</h3>
+        <span class="cargo">Síndico</span>
+        <ul>
+          <li><b>Telefone</b> (81) 99999-0001</li>
+          <li><b>E-mail</b> <a href="mailto:sindico@jardimdaspalmeiras.com.br">sindico@jardimdaspalmeiras.com.br</a></li>
+          <li><b>Plantão</b> Ter e qui, 18h–20h</li>
+        </ul>
+      </div>
+      <div class="contato">
+        <h3>Administração</h3>
+        <span class="cargo">Secretaria e reservas</span>
+        <ul>
+          <li><b>Telefone</b> (81) 3333-0002</li>
+          <li><b>WhatsApp</b> (81) 99999-0002</li>
+          <li><b>E-mail</b> <a href="mailto:adm@jardimdaspalmeiras.com.br">adm@jardimdaspalmeiras.com.br</a></li>
+          <li><b>Horário</b> Seg a sex, 8h–17h</li>
+        </ul>
+      </div>
+      <div class="contato">
+        <h3>Portaria</h3>
+        <span class="cargo">Atendimento 24 horas</span>
+        <ul>
+          <li><b>Interfone</b> Ramal 9</li>
+          <li><b>Telefone</b> (81) 3333-0003</li>
+          <li><b>Endereço</b> Rua das Palmeiras, 250</li>
+        </ul>
+      </div>
+    </div>
+    <div class="emerg"><strong>Emergências:</strong> Polícia 190 · SAMU 192 · Bombeiros 193. Em caso de vazamento de gás ou falta de energia, avise também a portaria.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Residencial Jardim das Palmeiras</span>
+    <span>Rua das Palmeiras, 250 · Recife – PE</span>
+  </div>
+</footer>
+
+<script>
+/* ================================================================
+   AVISOS — para adicionar, editar ou remover avisos, altere esta lista.
+   categoria: "urgente", "manutencao", "evento" ou "geral"
+   data: no formato AAAA-MM-DD
+   ================================================================ */
+const avisos = [
+  { data:"2026-11-25", categoria:"urgente",    titulo:"Interrupção no fornecimento de água",
+    texto:"Na terça-feira (01/12), das 9h às 14h, a água será interrompida para a limpeza das caixas d'água. Reserve água com antecedência." },
+  { data:"2026-11-22", categoria:"evento",     titulo:"Assembleia geral ordinária",
+    texto:"Dia 10/12, às 19h30, no salão de festas. Pauta: aprovação das contas de 2026, previsão orçamentária de 2027 e eleição do conselho." },
+  { data:"2026-11-18", categoria:"manutencao", titulo:"Manutenção do elevador social – Torre B",
+    texto:"O elevador social da Torre B ficará parado nos dias 28 e 29/11 para manutenção preventiva. Use o elevador de serviço." },
+  { data:"2026-11-12", categoria:"evento",     titulo:"Confraternização de fim de ano",
+    texto:"Nossa festa de fim de ano será no dia 19/12, às 18h, na área da piscina. Confirme presença na administração até 12/12." },
+  { data:"2026-11-05", categoria:"geral",      titulo:"Novo horário da academia",
+    texto:"A partir de novembro, a academia funciona das 5h às 23h todos os dias, inclusive feriados." },
+  { data:"2026-10-28", categoria:"manutencao", titulo:"Pintura da fachada",
+    texto:"A pintura da fachada começa em janeiro. Mantenha as janelas fechadas nos dias de trabalho no seu lado do prédio. O cronograma será divulgado." }
+];
+
+const nomes = { todos:"Todos", urgente:"Urgente", manutencao:"Manutenção", evento:"Evento", geral:"Geral" };
+let filtro = "todos";
+
+function formatar(d){
+  const [a,m,dia] = d.split("-");
+  const meses = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+  return `${dia} ${meses[+m-1]} ${a}`;
+}
+function ehNovo(d){
+  return (Date.now() - new Date(d+"T12:00:00").getTime()) / 864e5 <= 7;
+}
+function render(){
+  const lista = avisos
+    .filter(a => filtro==="todos" || a.categoria===filtro)
+    .sort((a,b) => b.data.localeCompare(a.data));
+  document.getElementById("quadro").innerHTML = lista.length ? lista.map(a => `
+    <article class="aviso ${a.categoria}">
+      ${ehNovo(a.data) ? '<span class="novo">NOVO</span>' : ''}
+      <div class="topo"><span class="cat">${nomes[a.categoria]}</span><time datetime="${a.data}">${formatar(a.data)}</time></div>
+      <h3>${a.titulo}</h3>
+      <p>${a.texto}</p>
+    </article>`).join("") : '<p>Nenhum aviso nesta categoria.</p>';
+  document.getElementById("filtros").innerHTML = Object.keys(nomes).map(k =>
+    `<button class="${k===filtro?'ativo':''}" onclick="filtro='${k}';render()">${nomes[k]}</button>`).join("");
+}
+render();
+
+// Fecha o menu no celular ao clicar em um link
+document.querySelectorAll("#menu a").forEach(l => l.addEventListener("click", () => document.getElementById("menu").classList.remove("aberto")));
+</script>
+</body>
+</html>

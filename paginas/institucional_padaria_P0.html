@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Padaria Pão Dourado · Desde 2001</title>
+<meta name="description" content="Padaria de bairro há 25 anos. Pão francês quentinho, bolos caseiros e salgados feitos todo dia.">
+<style>
+  :root{
+    --creme:#fbf5ea;
+    --massa:#f1e2c6;
+    --casca:#b9772f;
+    --casca-escura:#7a4519;
+    --cafe:#3b2414;
+    --verde-zap:#25d366;
+    --verde-zap-escuro:#1da851;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--cafe);background:var(--creme);line-height:1.65;font-size:17px}
+  img,svg{display:block;max-width:100%}
+  a{color:inherit}
+  .container{width:min(1100px,92%);margin:0 auto}
+
+  /* Topo */
+  header.topo{position:sticky;top:0;z-index:10;background:rgba(251,245,234,.94);backdrop-filter:blur(6px);border-bottom:1px solid #e8d9bd}
+  .topo .container{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
+  .marca{font-family:var(--serif);font-size:1.35rem;font-weight:bold;text-decoration:none;color:var(--casca-escura);display:flex;align-items:center;gap:10px}
+  .marca small{display:block;font-family:var(--sans);font-size:.7rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--casca)}
+  nav ul{list-style:none;display:flex;gap:22px}
+  nav a{text-decoration:none;font-weight:600;font-size:.95rem}
+  nav a:hover{color:var(--casca)}
+  @media (max-width:720px){nav{display:none}}
+
+  /* Botões */
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:700;text-decoration:none;font-size:1rem;transition:transform .15s, background .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-zap{background:var(--verde-zap);color:#fff}
+  .btn-zap:hover{background:var(--verde-zap-escuro)}
+  .btn-zap svg{width:22px;height:22px}
+  .btn-claro{border:2px solid var(--casca-escura);color:var(--casca-escura)}
+
+  /* Abertura */
+  .hero{background:
+      radial-gradient(circle at 85% 20%, #f6d9a6 0, transparent 45%),
+      linear-gradient(180deg,var(--massa),var(--creme));
+    padding:80px 0 70px}
+  .hero .container{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .selo{display:inline-block;background:var(--casca-escura);color:#fff;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+  .hero h1{font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.1;color:var(--casca-escura);margin-bottom:18px}
+  .hero p{font-size:1.15rem;max-width:34ch;margin-bottom:28px}
+  .acoes{display:flex;flex-wrap:wrap;gap:14px}
+  .hero-arte{background:#fff;border-radius:50%;aspect-ratio:1;display:grid;place-items:center;box-shadow:0 20px 50px rgba(122,69,25,.18);padding:12%}
+  @media (max-width:820px){.hero .container{grid-template-columns:1fr}.hero-arte{max-width:320px;margin:0 auto}}
+
+  section{padding:80px 0}
+  .titulo{font-family:var(--serif);font-size:clamp(1.8rem,3.5vw,2.5rem);color:var(--casca-escura);margin-bottom:12px}
+  .sub{color:#6b4a30;max-width:60ch;margin-bottom:40px}
+
+  /* História */
+  .historia .container{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+  .historia p+p{margin-top:14px}
+  .linha-tempo{list-style:none;border-left:3px solid var(--casca);padding-left:26px}
+  .linha-tempo li{position:relative;margin-bottom:26px}
+  .linha-tempo li::before{content:"";position:absolute;left:-35px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--creme);border:3px solid var(--casca)}
+  .linha-tempo strong{font-family:var(--serif);font-size:1.3rem;color:var(--casca-escura);display:block}
+  @media (max-width:820px){.historia .container{grid-template-columns:1fr}}
+
+  /* Produtos */
+  .produtos{background:#fff}
+  .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .card{background:var(--creme);border-radius:18px;overflow:hidden;border:1px solid #eadcc2;transition:transform .2s, box-shadow .2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(122,69,25,.14)}
+  .foto{aspect-ratio:4/3;display:grid;place-items:center;position:relative}
+  .foto svg{width:70%;height:auto}
+  .foto .etiqueta{position:absolute;bottom:10px;right:12px;font-size:.7rem;background:rgba(255,255,255,.85);padding:3px 8px;border-radius:6px;color:#7a6a5a}
+  .foto-pao{background:linear-gradient(135deg,#f7e3bd,#e9c58a)}
+  .foto-bolo{background:linear-gradient(135deg,#fbe0e4,#f2bfc8)}
+  .foto-salgado{background:linear-gradient(135deg,#fde9c4,#f4c77c)}
+  .card-txt{padding:22px 24px 26px}
+  .card h3{font-family:var(--serif);font-size:1.4rem;color:var(--casca-escura);margin-bottom:6px}
+  .card .tag{font-size:.8rem;font-weight:700;color:var(--casca);text-transform:uppercase;letter-spacing:.08em}
+  @media (max-width:900px){.grade{grid-template-columns:1fr 1fr}}
+  @media (max-width:600px){.grade{grid-template-columns:1fr}}
+
+  /* Visite */
+  .visite .container{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  .bloco{background:#fff;border-radius:18px;padding:32px;border:1px solid #eadcc2}
+  .bloco h3{font-family:var(--serif);font-size:1.5rem;color:var(--casca-escura);margin-bottom:18px}
+  table{width:100%;border-collapse:collapse}
+  td{padding:10px 0;border-bottom:1px dashed #e2cfac}
+  td:last-child{text-align:right;font-weight:700}
+  tr.hoje td{color:var(--casca)}
+  #status{margin-top:18px;font-weight:700;display:flex;align-items:center;gap:8px}
+  #status .ponto{width:11px;height:11px;border-radius:50%;background:#aaa}
+  .endereco{font-size:1.1rem;margin-bottom:20px}
+  .mapa{border-radius:12px;overflow:hidden;border:1px solid #eadcc2;height:220px;margin-bottom:18px;background:var(--massa)}
+  .mapa iframe{width:100%;height:100%;border:0}
+  @media (max-width:820px){.visite .container{grid-template-columns:1fr}}
+
+  /* Chamada final */
+  .chamada{background:var(--casca-escura);color:#fff;text-align:center}
+  .chamada .titulo{color:#fff}
+  .chamada p{max-width:50ch;margin:0 auto 30px;opacity:.9}
+
+  footer{background:var(--cafe);color:#d9c4a4;text-align:center;padding:28px 0;font-size:.9rem}
+
+  /* Botão flutuante */
+  .zap-flutuante{position:fixed;right:20px;bottom:20px;width:62px;height:62px;border-radius:50%;background:var(--verde-zap);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:20;transition:transform .15s}
+  .zap-flutuante:hover{transform:scale(1.08)}
+  .zap-flutuante svg{width:34px;height:34px}
+</style>
+</head>
+<body>
+
+<!-- Ícone do WhatsApp reutilizado -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="ic-zap" viewBox="0 0 32 32"><path fill="#fff" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.6l-.4-.3-3.8 1.2 1.2-3.7-.3-.4A10.4 10.4 0 0 1 5.4 15.8C5.4 10 10.2 5.4 16 5.4S26.6 10 26.6 15.8 21.8 26.4 16 26.4zm5.8-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.6 8.6 0 0 1-4.3-3.7c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.1 1.3 3.4c.2.2 2.3 3.5 5.6 4.9 2.1.9 2.9 1 3.9.8.6-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5c-.1-.1-.3-.2-.6-.4z"/></symbol>
+</svg>
+
+<header class="topo">
+  <div class="container">
+    <a href="#inicio" class="marca">
+      <span>🥖</span>
+      <span>Padaria Pão Dourado<small>Desde 2001</small></span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#historia">Nossa história</a></li>
+        <li><a href="#produtos">Produtos</a></li>
+        <li><a href="#visite">Horário e endereço</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- ABERTURA -->
+  <section class="hero">
+    <div class="container">
+      <div>
+        <span class="selo">25 anos no bairro</span>
+        <h1>O cheirinho de pão quente que você conhece desde sempre.</h1>
+        <p>Pão francês saindo do forno o dia todo, bolos caseiros e salgados feitos aqui mesmo, todos os dias.</p>
+        <div class="acoes">
+          <a class="btn btn-zap js-zap" href="#" target="_blank" rel="noopener">
+            <svg><use href="#ic-zap"/></svg> Pedir pelo WhatsApp
+          </a>
+          <a class="btn btn-claro" href="#visite">Como chegar</a>
+        </div>
+      </div>
+      <div class="hero-arte" aria-hidden="true">
+        <!-- Ilustração: cesta de pães -->
+        <svg viewBox="0 0 200 200">
+          <ellipse cx="100" cy="150" rx="80" ry="18" fill="#e9d3a8"/>
+          <path d="M25 120 Q100 175 175 120 L165 155 Q100 190 35 155 Z" fill="#a8672a"/>
+          <path d="M30 128 Q100 168 170 128" stroke="#7a4519" stroke-width="3" fill="none"/>
+          <ellipse cx="70" cy="110" rx="38" ry="22" fill="#d9954a" transform="rotate(-18 70 110)"/>
+          <ellipse cx="130" cy="108" rx="40" ry="22" fill="#c9843b" transform="rotate(15 130 108)"/>
+          <ellipse cx="100" cy="95" rx="42" ry="24" fill="#e4a557"/>
+          <path d="M78 88 q8 10 4 18 M98 84 q8 10 4 18 M118 86 q8 10 4 18" stroke="#f6d39b" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <path d="M80 50 q-6 -10 0 -20 M100 46 q-6 -10 0 -20 M120 50 q-6 -10 0 -20" stroke="#c9b08c" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTÓRIA -->
+  <section class="historia" id="historia">
+    <div class="container">
+      <div>
+        <h2 class="titulo">Nossa história</h2>
+        <p>Tudo começou em 2001, com um forno, uma receita de família e a vontade de servir o bairro com pão fresquinho logo cedo. Abrimos as portas numa salinha pequena e, de fornada em fornada, fomos conquistando os vizinhos.</p>
+        <p>Vimos crianças que vinham buscar o pão com os pais voltarem, anos depois, trazendo os próprios filhos. Mudamos de tamanho, ganhamos novas receitas, mas o jeito de fazer continua o mesmo: massa preparada aqui, ingredientes escolhidos com cuidado e atendimento de quem conhece cada cliente pelo nome.</p>
+        <p>Obrigado por esses 25 anos. A casa é sua.</p>
+      </div>
+      <ol class="linha-tempo">
+        <li><strong>2001</strong>Abrimos as portas com um forno e muita disposição.</li>
+        <li><strong>2008</strong>Chegam os bolos caseiros com as receitas da família.</li>
+        <li><strong>2015</strong>Reforma da loja e nova linha de salgados.</li>
+        <li><strong>2026</strong>25 anos de pão quentinho no bairro.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PRODUTOS -->
+  <section class="produtos" id="produtos">
+    <div class="container">
+      <h2 class="titulo">Feitos aqui, todo dia</h2>
+      <p class="sub">Uma amostra do que sai do nosso forno. Passe na loja ou mande uma mensagem para encomendar.</p>
+
+      <div class="grade">
+        <article class="card">
+          <div class="foto foto-pao">
+            <!-- Imagem de exemplo: trocar pela foto real -->
+            <svg viewBox="0 0 200 120" aria-label="Pão francês">
+              <ellipse cx="100" cy="100" rx="78" ry="10" fill="#000" opacity=".1"/>
+              <path d="M20 70 Q30 25 100 25 Q170 25 180 70 Q170 98 100 98 Q30 98 20 70Z" fill="#d48a3c"/>
+              <path d="M30 70 Q40 35 100 33 Q160 35 170 70" fill="#e6a356"/>
+              <path d="M60 45 q14 12 6 30 M95 38 q14 12 6 30 M130 42 q14 12 6 30" stroke="#f7d9a3" stroke-width="7" stroke-linecap="round" fill="none"/>
+            </svg>
+            <span class="etiqueta">Imagem ilustrativa</span>
+          </div>
+          <div class="card-txt">
+            <span class="tag">O campeão da casa</span>
+            <h3>Pão francês</h3>
+            <p>Casquinha crocante e miolo macio. Fornadas o dia inteiro, para sempre ter pão quente.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="foto foto-bolo">
+            <svg viewBox="0 0 200 140" aria-label="Bolo caseiro">
+              <ellipse cx="100" cy="125" rx="80" ry="10" fill="#000" opacity=".1"/>
+              <rect x="20" y="118" width="160" height="6" rx="3" fill="#fff"/>
+              <path d="M35 60 h130 v58 h-130z" fill="#8a4b22"/>
+              <rect x="35" y="82" width="130" height="8" fill="#f5e1c8"/>
+              <path d="M30 60 Q30 40 100 40 Q170 40 170 60 v8 q-10 10 -20 0 q-10 12 -20 0 q-10 12 -20 0 q-10 12 -20 0 q-10 12 -20 0 q-10 12 -20 0 q-10 10 -20 0z" fill="#5a2c12"/>
+              <circle cx="100" cy="33" r="9" fill="#d9283b"/>
+              <path d="M100 24 q4 -8 10 -8" stroke="#3c7a2e" stroke-width="3" fill="none"/>
+            </svg>
+            <span class="etiqueta">Imagem ilustrativa</span>
+          </div>
+          <div class="card-txt">
+            <span class="tag">Receitas de família</span>
+            <h3>Bolos</h3>
+            <p>Chocolate, cenoura com cobertura, milho, fubá e bolos de festa por encomenda.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="foto foto-salgado">
+            <svg viewBox="0 0 200 130" aria-label="Salgados">
+              <ellipse cx="100" cy="115" rx="82" ry="10" fill="#000" opacity=".1"/>
+              <!-- coxinha -->
+              <path d="M40 108 Q20 108 30 80 Q42 45 55 40 Q68 45 80 80 Q90 108 70 108Z" fill="#d58a35"/>
+              <circle cx="40" cy="80" r="2" fill="#a5641f"/><circle cx="60" cy="70" r="2" fill="#a5641f"/><circle cx="65" cy="92" r="2" fill="#a5641f"/>
+              <!-- pastel -->
+              <path d="M85 105 Q90 60 135 62 Q150 64 150 75 Q140 104 85 105Z" fill="#eebc62"/>
+              <path d="M88 103 Q130 100 148 76" stroke="#c98f35" stroke-width="4" stroke-dasharray="2 5" stroke-linecap="round" fill="none"/>
+              <!-- esfiha/empada -->
+              <ellipse cx="165" cy="98" rx="22" ry="12" fill="#c77d32"/>
+              <ellipse cx="165" cy="92" rx="20" ry="10" fill="#e2a24f"/>
+            </svg>
+            <span class="etiqueta">Imagem ilustrativa</span>
+          </div>
+          <div class="card-txt">
+            <span class="tag">Saindo agora</span>
+            <h3>Salgados</h3>
+            <p>Coxinha, pastel, empada e esfiha. Também fazemos cento de salgadinhos para festas.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HORÁRIO E ENDEREÇO -->
+  <section class="visite" id="visite">
+    <div class="container">
+      <div class="bloco">
+        <h3>🕒 Horário de funcionamento</h3>
+        <table id="horarios">
+          <tr data-dias="1,2,3,4,5"><td>Segunda a sexta</td><td>6h às 20h</td></tr>
+          <tr data-dias="6"><td>Sábado</td><td>6h às 19h</td></tr>
+          <tr data-dias="0"><td>Domingo e feriados</td><td>6h às 13h</td></tr>
+        </table>
+        <div id="status"><span class="ponto"></span><span class="texto"></span></div>
+      </div>
+
+      <div class="bloco">
+        <h3>📍 Onde estamos</h3>
+        <p class="endereco">
+          Rua das Flores, 123 – Centro<br>
+          Sua Cidade – UF · CEP 00000-000
+        </p>
+        <div class="mapa">
+          <!-- Trocar o endereço no link abaixo pelo endereço real -->
+          <iframe loading="lazy" title="Mapa da padaria"
+            src="https://maps.google.com/maps?q=Rua%20das%20Flores%20123&output=embed"></iframe>
+        </div>
+        <a class="btn btn-claro" target="_blank" rel="noopener"
+           href="https://www.google.com/maps/search/?api=1&query=Rua+das+Flores+123">Abrir no mapa</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAMADA FINAL -->
+  <section class="chamada">
+    <div class="container">
+      <h2 class="titulo">Bateu aquela vontade?</h2>
+      <p>Chame a gente no WhatsApp para encomendar bolos, salgados para festas ou separar seu pão.</p>
+      <a class="btn btn-zap js-zap" href="#" target="_blank" rel="noopener">
+        <svg><use href="#ic-zap"/></svg> Chamar no WhatsApp
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    © <span id="ano"></span> Padaria Pão Dourado · Há 25 anos fazendo parte do seu dia
+  </div>
+</footer>
+
+<a class="zap-flutuante js-zap" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg><use href="#ic-zap"/></svg>
+</a>
+
+<script>
+  /* ====== CONFIGURAÇÃO: troque pelo número real da padaria ======
+     Formato: 55 + DDD + número, só dígitos. Ex.: 5581999999999 */
+  const WHATSAPP = "5581999999999";
+  const MENSAGEM = "Olá! Vim pelo site da padaria e gostaria de fazer um pedido.";
+
+  const link = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(MENSAGEM);
+  document.querySelectorAll(".js-zap").forEach(a => a.href = link);
+  document.getElementById("ano").textContent = new Date().getFullYear();
+
+  /* Horários (hora de abrir, hora de fechar) por dia da semana: 0 = domingo */
+  const HORARIOS = {0:[6,13],1:[6,20],2:[6,20],3:[6,20],4:[6,20],5:[6,20],6:[6,19]};
+  const agora = new Date();
+  const dia = agora.getDay();
+  const hora = agora.getHours() + agora.getMinutes()/60;
+  const [abre, fecha] = HORARIOS[dia];
+  const aberto = hora >= abre && hora < fecha;
+
+  document.querySelectorAll("#horarios tr").forEach(tr => {
+    if (tr.dataset.dias.split(",").includes(String(dia))) tr.classList.add("hoje");
+  });
+  const status = document.getElementById("status");
+  status.querySelector(".ponto").style.background = aberto ? "#25d366" : "#d9534f";
+  status.querySelector(".texto").textContent = aberto
+    ? "Aberto agora · fecha às " + fecha + "h"
+    : "Fechado agora · abrimos às " + (hora < abre ? abre : HORARIOS[(dia+1)%7][0]) + "h";
+</script>
+</body>
+</html>

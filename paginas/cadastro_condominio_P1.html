@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atualização de cadastro de moradores</title>
+<style>
+  :root {
+    --texto: #1a1a1a;
+    --fundo: #f4f5f7;
+    --cartao: #ffffff;
+    --borda: #5c6370;
+    --primaria: #0b5394;
+    --primaria-escura: #083d6e;
+    --erro: #b00020;
+    --erro-fundo: #fdecee;
+    --sucesso: #1e6b30;
+    --sucesso-fundo: #e8f5eb;
+    --foco: #ffbf47;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    color: var(--texto);
+    background: var(--fundo);
+  }
+  .pular-link {
+    position: absolute; left: -9999px; top: 0;
+    background: var(--primaria); color: #fff; padding: .75rem 1rem; z-index: 10;
+  }
+  .pular-link:focus { left: 1rem; top: 1rem; }
+  main {
+    max-width: 40rem;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: var(--cartao);
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.12);
+  }
+  h1 { font-size: 1.75rem; margin: 0 0 .5rem; line-height: 1.25; }
+  .intro { margin: 0 0 1.5rem; }
+  .obrigatorio-aviso { font-size: 1rem; margin-bottom: 1.5rem; }
+  .asterisco { color: var(--erro); font-weight: bold; }
+
+  .campo { margin-bottom: 1.5rem; }
+  label, legend { display: block; font-weight: 600; margin-bottom: .25rem; }
+  .dica { display: block; font-size: 1rem; color: #4a4f57; margin-bottom: .4rem; }
+  input[type="text"], input[type="tel"], input[type="email"], select {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: .5rem .75rem;
+    font: inherit;
+    color: var(--texto);
+    background: #fff;
+    border: 2px solid var(--borda);
+    border-radius: 4px;
+  }
+  .campo-curto { max-width: 12rem; }
+  input:focus, select:focus, button:focus, a:focus, input[type="radio"]:focus-visible {
+    outline: 3px solid var(--foco);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--texto);
+  }
+  [aria-invalid="true"] { border-color: var(--erro); border-width: 3px; }
+
+  fieldset { border: 0; padding: 0; margin: 0 0 1.5rem; }
+  .opcao { display: flex; align-items: center; gap: .6rem; margin: .4rem 0; }
+  .opcao input { width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--primaria); }
+  .opcao label { font-weight: 400; margin: 0; cursor: pointer; }
+  fieldset.invalido { border-left: 4px solid var(--erro); padding-left: .75rem; }
+
+  .msg-erro {
+    display: block;
+    color: var(--erro);
+    font-weight: 600;
+    margin-bottom: .4rem;
+  }
+  .msg-erro:empty { display: none; }
+  .msg-erro:not(:empty)::before { content: "⚠ "; }
+
+  .resumo-erros {
+    border: 3px solid var(--erro);
+    background: var(--erro-fundo);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    border-radius: 4px;
+  }
+  .resumo-erros h2 { font-size: 1.25rem; margin: 0 0 .5rem; color: var(--erro); }
+  .resumo-erros ul { margin: 0; padding-left: 1.25rem; }
+  .resumo-erros a { color: var(--erro); font-weight: 600; }
+
+  .sucesso {
+    border: 3px solid var(--sucesso);
+    background: var(--sucesso-fundo);
+    padding: 1rem 1.25rem;
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+  }
+  .sucesso h2 { font-size: 1.25rem; margin: 0 0 .5rem; color: var(--sucesso); }
+  .sucesso dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; }
+  .sucesso dt { font-weight: 600; }
+  .sucesso dd { margin: 0; word-break: break-word; }
+
+  button {
+    font: inherit;
+    font-weight: 600;
+    min-height: 2.75rem;
+    padding: .6rem 1.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .btn-primario { background: var(--primaria); color: #fff; border: 2px solid var(--primaria); }
+  .btn-primario:hover { background: var(--primaria-escura); }
+  .btn-secundario { background: #fff; color: var(--primaria); border: 2px solid var(--primaria); margin-left: .5rem; }
+
+  .visualmente-oculto {
+    position: absolute !important; width: 1px; height: 1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  [hidden] { display: none !important; }
+
+  @media (max-width: 480px) {
+    main { margin: 0; padding: 1.25rem; border-radius: 0; }
+    .btn-secundario { margin: .75rem 0 0; }
+    button { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { scroll-behavior: auto !important; transition: none !important; }
+  }
+  @media (forced-colors: active) {
+    [aria-invalid="true"] { border: 3px solid Mark; }
+  }
+</style>
+</head>
+<body>
+<a class="pular-link" href="#formulario">Ir para o formulário</a>
+
+<main id="conteudo">
+  <h1>Atualização de cadastro de moradores</h1>
+  <p class="intro">Preencha seus dados para mantermos o cadastro do condomínio atualizado.</p>
+
+  <div id="resumo-erros" class="resumo-erros" role="alert" tabindex="-1" hidden>
+    <h2 id="titulo-erros">Corrija os itens abaixo antes de enviar:</h2>
+    <ul id="lista-erros"></ul>
+  </div>
+
+  <div id="sucesso" class="sucesso" tabindex="-1" hidden>
+    <h2>Cadastro recebido. Obrigado!</h2>
+    <p>Confira os dados enviados:</p>
+    <dl id="dados-enviados"></dl>
+  </div>
+
+  <form id="formulario" novalidate aria-describedby="aviso-obrigatorio">
+    <p id="aviso-obrigatorio" class="obrigatorio-aviso">
+      Todos os campos são obrigatórios e estão marcados com <span class="asterisco" aria-hidden="true">*</span><span class="visualmente-oculto">asterisco</span>.
+    </p>
+
+    <div class="campo">
+      <label for="nome">Nome completo <span class="asterisco" aria-hidden="true">*</span></label>
+      <span class="msg-erro" id="erro-nome" aria-live="polite"></span>
+      <input type="text" id="nome" name="nome" autocomplete="name" required
+             aria-required="true" aria-describedby="erro-nome" maxlength="120">
+    </div>
+
+    <div class="campo">
+      <label for="apartamento">Apartamento <span class="asterisco" aria-hidden="true">*</span></label>
+      <span class="dica" id="dica-apartamento">Exemplo: 101</span>
+      <span class="msg-erro" id="erro-apartamento" aria-live="polite"></span>
+      <input type="text" id="apartamento" name="apartamento" class="campo-curto"
+             inputmode="numeric" autocomplete="address-line2" required aria-required="true"
+             aria-describedby="dica-apartamento erro-apartamento" maxlength="10">
+    </div>
+
+    <div class="campo">
+      <label for="bloco">Bloco <span class="asterisco" aria-hidden="true">*</span></label>
+      <span class="msg-erro" id="erro-bloco" aria-live="polite"></span>
+      <select id="bloco" name="bloco" class="campo-curto" required aria-required="true"
+              aria-describedby="erro-bloco">
+        <option value="">Selecione o bloco</option>
+        <option value="A">Bloco A</option>
+        <option value="B">Bloco B</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label for="telefone">Telefone com DDD <span class="asterisco" aria-hidden="true">*</span></label>
+      <span class="dica" id="dica-telefone">Exemplo: (81) 98765-4321</span>
+      <span class="msg-erro" id="erro-telefone" aria-live="polite"></span>
+      <input type="tel" id="telefone" name="telefone" autocomplete="tel-national"
+             inputmode="tel" required aria-required="true"
+             aria-describedby="dica-telefone erro-telefone" maxlength="15">
+    </div>
+
+    <div class="campo">
+      <label for="email">E-mail <span class="asterisco" aria-hidden="true">*</span></label>
+      <span class="dica" id="dica-email">Exemplo: nome@email.com</span>
+      <span class="msg-erro" id="erro-email" aria-live="polite"></span>
+      <input type="email" id="email" name="email" autocomplete="email" required
+             aria-required="true" aria-describedby="dica-email erro-email" maxlength="150">
+    </div>
+
+    <fieldset id="grupo-situacao" aria-required="true" aria-describedby="erro-situacao">
+      <legend>Você é proprietário(a) ou inquilino(a)? <span class="asterisco" aria-hidden="true">*</span></legend>
+      <span class="msg-erro" id="erro-situacao" aria-live="polite"></span>
+      <div class="opcao">
+        <input type="radio" id="situacao-proprietario" name="situacao" value="Proprietário(a)" required>
+        <label for="situacao-proprietario">Proprietário(a)</label>
+      </div>
+      <div class="opcao">
+        <input type="radio" id="situacao-inquilino" name="situacao" value="Inquilino(a)">
+        <label for="situacao-inquilino">Inquilino(a)</label>
+      </div>
+    </fieldset>
+
+    <button type="submit" class="btn-primario">Enviar cadastro</button>
+    <button type="reset" class="btn-secundario">Limpar campos</button>
+  </form>
+</main>
+
+<script>
+(function () {
+  const form = document.getElementById('formulario');
+  const resumo = document.getElementById('resumo-erros');
+  const listaErros = document.getElementById('lista-erros');
+  const sucesso = document.getElementById('sucesso');
+  const dadosEnviados = document.getElementById('dados-enviados');
+  const telefone = document.getElementById('telefone');
+
+  // Máscara de telefone: (00) 00000-0000 ou (00) 0000-0000
+  telefone.addEventListener('input', function () {
+    let d = this.value.replace(/\D/g, '').slice(0, 11);
+    let f = d;
+    if (d.length > 0) f = '(' + d.slice(0, 2);
+    if (d.length >= 3) f += ') ' + (d.length === 11 ? d.slice(2, 7) + (d.length > 7 ? '-' + d.slice(7) : '')
+                                                  : d.slice(2, 6) + (d.length > 6 ? '-' + d.slice(6) : ''));
+    this.value = f;
+  });
+
+  const regras = [
+    {
+      id: 'nome', rotulo: 'Nome completo',
+      validar: v => {
+        v = v.trim();
+        if (!v) return 'Informe seu nome completo.';
+        if (v.split(/\s+/).length < 2) return 'Informe nome e sobrenome.';
+        return '';
+      }
+    },
+    {
+      id: 'apartamento', rotulo: 'Apartamento',
+      validar: v => {
+        v = v.trim();
+        if (!v) return 'Informe o número do apartamento.';
+        if (!/^[0-9A-Za-z\-]{1,10}$/.test(v)) return 'Use apenas números e letras, por exemplo: 101.';
+        return '';
+      }
+    },
+    {
+      id: 'bloco', rotulo: 'Bloco',
+      validar: v => v ? '' : 'Selecione o bloco A ou B.'
+    },
+    {
+      id: 'telefone', rotulo: 'Telefone',
+      validar: v => {
+        const d = v.replace(/\D/g, '');
+        if (!d) return 'Informe um telefone com DDD.';
+        if (d.length < 10) return 'Telefone incompleto. Informe o DDD e o número, por exemplo: (81) 98765-4321.';
+        return '';
+      }
+    },
+    {
+      id: 'email', rotulo: 'E-mail',
+      validar: v => {
+        v = v.trim();
+        if (!v) return 'Informe seu e-mail.';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'E-mail inválido. Use o formato nome@email.com.';
+        return '';
+      }
+    },
+    {
+      id: 'situacao', rotulo: 'Proprietário(a) ou inquilino(a)', grupo: true,
+      validar: () => form.querySelector('input[name="situacao"]:checked') ? '' : 'Escolha se você é proprietário(a) ou inquilino(a).'
+    }
+  ];
+
+  function aplicarEstado(regra, mensagem) {
+    document.getElementById('erro-' + regra.id).textContent = mensagem;
+    if (regra.grupo) {
+      const grupo = document.getElementById('grupo-situacao');
+      grupo.classList.toggle('invalido', !!mensagem);
+      form.querySelectorAll('input[name="situacao"]').forEach(r => {
+        if (mensagem) r.setAttribute('aria-invalid', 'true'); else r.removeAttribute('aria-invalid');
+      });
+    } else {
+      const campo = document.getElementById(regra.id);
+      if (mensagem) campo.setAttribute('aria-invalid', 'true'); else campo.removeAttribute('aria-invalid');
+    }
+  }
+
+  function validarRegra(regra) {
+    const valor = regra.grupo ? '' : document.getElementById(regra.id).value;
+    const msg = regra.validar(valor);
+    aplicarEstado(regra, msg);
+    return msg;
+  }
+
+  // Revalida ao sair de um campo que já mostrou erro (sem interromper quem ainda está digitando)
+  regras.forEach(regra => {
+    const alvos = regra.grupo ? form.querySelectorAll('input[name="situacao"]') : [document.getElementById(regra.id)];
+    alvos.forEach(el => {
+      el.addEventListener(regra.grupo || el.tagName === 'SELECT' ? 'change' : 'blur', () => {
+        if (document.getElementById('erro-' + regra.id).textContent) validarRegra(regra);
+      });
+    });
+  });
+
+  function idDoFoco(regra) {
+    return regra.grupo ? 'situacao-proprietario' : regra.id;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    listaErros.innerHTML = '';
+    sucesso.hidden = true;
+
+    const erros = [];
+    regras.forEach(regra => {
+      const msg = validarRegra(regra);
+      if (msg) erros.push({ regra, msg });
+    });
+
+    if (erros.length) {
+      erros.forEach(({ regra, msg }) => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = '#' + idDoFoco(regra);
+        a.textContent = regra.rotulo + ': ' + msg;
+        a.addEventListener('click', ev => {
+          ev.preventDefault();
+          document.getElementById(idDoFoco(regra)).focus();
+        });
+        li.appendChild(a);
+        listaErros.appendChild(li);
+      });
+      document.getElementById('titulo-erros').textContent =
+        erros.length === 1 ? 'Há 1 item para corrigir antes de enviar:' : 'Há ' + erros.length + ' itens para corrigir antes de enviar:';
+      resumo.hidden = false;
+      resumo.focus();
+      return;
+    }
+
+    resumo.hidden = true;
+
+    const dados = {
+      'Nome': form.nome.value.trim(),
+      'Apartamento': form.apartamento.value.trim(),
+      'Bloco': form.bloco.value,
+      'Telefone': form.telefone.value,
+      'E-mail': form.email.value.trim(),
+      'Situação': form.querySelector('input[name="situacao"]:checked').value
+    };
+
+    // >>> Para enviar os dados a um serviço (Formspree, Google Apps Script etc.),
+    // >>> faça aqui um fetch(URL_DO_SERVICO, { method: 'POST', body: new FormData(form) }).
+
+    dadosEnviados.innerHTML = '';
+    Object.entries(dados).forEach(([k, v]) => {
+      const dt = document.createElement('dt'); dt.textContent = k;
+      const dd = document.createElement('dd'); dd.textContent = v;
+      dadosEnviados.append(dt, dd);
+    });
+    sucesso.hidden = false;
+    form.reset();
+    sucesso.focus();
+  });
+
+  form.addEventListener('reset', function () {
+    regras.forEach(r => aplicarEstado(r, ''));
+    resumo.hidden = true;
+  });
+})();
+</script>
+</body>
+</html>

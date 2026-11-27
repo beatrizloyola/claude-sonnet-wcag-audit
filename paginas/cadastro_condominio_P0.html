@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atualização de Cadastro de Moradores</title>
+<style>
+  :root {
+    --cor: #1f5f8b;
+    --cor-escura: #164a6d;
+    --erro: #c0392b;
+    --ok: #1e8449;
+    --borda: #cfd8e0;
+    --fundo: #f3f6f9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--fundo);
+    color: #22313f;
+    padding: 24px 16px;
+  }
+  .cartao {
+    max-width: 560px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.08);
+    padding: 28px 28px 24px;
+  }
+  h1 { margin: 0 0 4px; font-size: 1.5rem; color: var(--cor); }
+  .sub { margin: 0 0 22px; color: #5d6d7e; font-size: .95rem; }
+  .campo { margin-bottom: 16px; }
+  .linha { display: flex; gap: 14px; }
+  .linha .campo { flex: 1; }
+  label, legend { display: block; font-weight: 600; margin-bottom: 6px; font-size: .95rem; }
+  .obrig { color: var(--erro); }
+  input[type=text], input[type=tel], input[type=email], select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--borda);
+    border-radius: 8px;
+    font-size: 1rem;
+    background: #fff;
+  }
+  input:focus, select:focus { outline: none; border-color: var(--cor); box-shadow: 0 0 0 3px rgba(31,95,139,.15); }
+  fieldset { border: none; padding: 0; margin: 0; }
+  .opcoes { display: flex; gap: 20px; }
+  .opcoes label { font-weight: 400; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  .opcoes input { width: 18px; height: 18px; }
+  .invalido input[type=text], .invalido input[type=tel], .invalido input[type=email], .invalido select {
+    border-color: var(--erro);
+  }
+  .msg-erro { color: var(--erro); font-size: .85rem; margin-top: 4px; min-height: 1em; }
+  .resumo-erros {
+    display: none;
+    background: #fdecea;
+    border: 1px solid #f5c6cb;
+    color: var(--erro);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    font-size: .92rem;
+  }
+  .resumo-erros ul { margin: 6px 0 0; padding-left: 20px; }
+  button {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-principal { background: var(--cor); color: #fff; width: 100%; }
+  .btn-principal:hover { background: var(--cor-escura); }
+  .btn-sec { background: #e8eef3; color: var(--cor-escura); }
+  .sucesso { display: none; text-align: center; }
+  .sucesso h2 { color: var(--ok); margin-top: 0; }
+  .sucesso table { width: 100%; border-collapse: collapse; margin: 16px 0; text-align: left; }
+  .sucesso td { padding: 6px 4px; border-bottom: 1px solid #eef1f4; }
+  .sucesso td:first-child { color: #5d6d7e; width: 40%; }
+  .admin { margin-top: 22px; padding-top: 16px; border-top: 1px dashed var(--borda); font-size: .88rem; color: #5d6d7e; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  .admin button { padding: 8px 12px; font-size: .85rem; }
+  @media (max-width: 480px) { .linha { flex-direction: column; gap: 0; } .cartao { padding: 22px 18px; } }
+</style>
+</head>
+<body>
+<div class="cartao">
+
+  <div id="area-form">
+    <h1>Atualização de Cadastro</h1>
+    <p class="sub">Preencha seus dados para mantermos o cadastro do condomínio em dia. Campos com <span class="obrig">*</span> são obrigatórios.</p>
+
+    <div class="resumo-erros" id="resumo-erros" role="alert" tabindex="-1">
+      <strong>Por favor, corrija os itens abaixo antes de enviar:</strong>
+      <ul id="lista-erros"></ul>
+    </div>
+
+    <form id="form" novalidate>
+      <div class="campo" data-campo="nome">
+        <label for="nome">Nome completo <span class="obrig">*</span></label>
+        <input type="text" id="nome" name="nome" autocomplete="name">
+        <div class="msg-erro"></div>
+      </div>
+
+      <div class="linha">
+        <div class="campo" data-campo="apartamento">
+          <label for="apartamento">Apartamento <span class="obrig">*</span></label>
+          <input type="text" id="apartamento" name="apartamento" inputmode="numeric" placeholder="Ex.: 302" maxlength="6">
+          <div class="msg-erro"></div>
+        </div>
+        <div class="campo" data-campo="bloco">
+          <label for="bloco">Bloco <span class="obrig">*</span></label>
+          <select id="bloco" name="bloco">
+            <option value="">Selecione...</option>
+            <option value="A">Bloco A</option>
+            <option value="B">Bloco B</option>
+          </select>
+          <div class="msg-erro"></div>
+        </div>
+      </div>
+
+      <div class="campo" data-campo="telefone">
+        <label for="telefone">Telefone <span class="obrig">*</span></label>
+        <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" autocomplete="tel" maxlength="15">
+        <div class="msg-erro"></div>
+      </div>
+
+      <div class="campo" data-campo="email">
+        <label for="email">E-mail <span class="obrig">*</span></label>
+        <input type="email" id="email" name="email" placeholder="nome@exemplo.com" autocomplete="email">
+        <div class="msg-erro"></div>
+      </div>
+
+      <div class="campo" data-campo="situacao">
+        <fieldset>
+          <legend>Você é <span class="obrig">*</span></legend>
+          <div class="opcoes">
+            <label><input type="radio" name="situacao" value="Proprietário(a)"> Proprietário(a)</label>
+            <label><input type="radio" name="situacao" value="Inquilino(a)"> Inquilino(a)</label>
+          </div>
+        </fieldset>
+        <div class="msg-erro"></div>
+      </div>
+
+      <button type="submit" class="btn-principal">Enviar cadastro</button>
+    </form>
+  </div>
+
+  <div class="sucesso" id="area-sucesso">
+    <h2>✓ Cadastro recebido!</h2>
+    <p>Obrigado. Confira os dados registrados:</p>
+    <table id="tabela-resumo"></table>
+    <button type="button" class="btn-sec" id="novo">Cadastrar outro morador</button>
+  </div>
+
+  <div class="admin">
+    <span id="contador">Cadastros salvos neste aparelho: 0</span>
+    <span>
+      <button type="button" class="btn-sec" id="exportar">Baixar planilha (CSV)</button>
+      <button type="button" class="btn-sec" id="limpar">Limpar</button>
+    </span>
+  </div>
+</div>
+
+<script>
+(function () {
+  const form = document.getElementById('form');
+  const CHAVE = 'cadastro_moradores';
+  let memoria = [];
+
+  // ---------- Armazenamento local (com proteção caso não esteja disponível) ----------
+  function lerCadastros() {
+    try { return JSON.parse(localStorage.getItem(CHAVE)) || []; }
+    catch (e) { return memoria; }
+  }
+  function salvarCadastros(lista) {
+    memoria = lista;
+    try { localStorage.setItem(CHAVE, JSON.stringify(lista)); } catch (e) {}
+  }
+  function atualizarContador() {
+    document.getElementById('contador').textContent =
+      'Cadastros salvos neste aparelho: ' + lerCadastros().length;
+  }
+
+  // ---------- Máscara de telefone ----------
+  const tel = document.getElementById('telefone');
+  tel.addEventListener('input', function () {
+    let d = tel.value.replace(/\D/g, '').slice(0, 11);
+    let r = d;
+    if (d.length > 0) r = '(' + d.slice(0, 2);
+    if (d.length >= 3) r += ') ' + (d.length === 11 ? d.slice(2, 7) + (d.length > 7 ? '-' + d.slice(7) : '') : d.slice(2, 6) + (d.length > 6 ? '-' + d.slice(6) : ''));
+    tel.value = r;
+  });
+
+  // ---------- Regras de validação ----------
+  const regras = {
+    nome: v => {
+      v = v.trim();
+      if (!v) return 'Informe o nome completo.';
+      if (v.split(/\s+/).length < 2) return 'Informe nome e sobrenome.';
+      return '';
+    },
+    apartamento: v => {
+      v = v.trim();
+      if (!v) return 'Informe o número do apartamento.';
+      if (!/^[0-9]{1,4}[A-Za-z]?$/.test(v)) return 'Use apenas o número (ex.: 302).';
+      return '';
+    },
+    bloco: v => v ? '' : 'Selecione o bloco (A ou B).',
+    telefone: v => {
+      const d = v.replace(/\D/g, '');
+      if (!d) return 'Informe um telefone para contato.';
+      if (d.length < 10) return 'Telefone incompleto. Inclua o DDD.';
+      return '';
+    },
+    email: v => {
+      v = v.trim();
+      if (!v) return 'Informe o e-mail.';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'E-mail inválido (ex.: nome@exemplo.com).';
+      return '';
+    },
+    situacao: () => form.querySelector('input[name=situacao]:checked') ? '' : 'Indique se é proprietário(a) ou inquilino(a).'
+  };
+  const nomesCampos = {
+    nome: 'Nome', apartamento: 'Apartamento', bloco: 'Bloco',
+    telefone: 'Telefone', email: 'E-mail', situacao: 'Proprietário/Inquilino'
+  };
+
+  function valorDe(campo) {
+    if (campo === 'situacao') {
+      const m = form.querySelector('input[name=situacao]:checked');
+      return m ? m.value : '';
+    }
+    return form.elements[campo].value;
+  }
+
+  function validarCampo(campo) {
+    const msg = regras[campo](valorDe(campo));
+    const bloco = form.querySelector('[data-campo="' + campo + '"]');
+    bloco.classList.toggle('invalido', !!msg);
+    bloco.querySelector('.msg-erro').textContent = msg;
+    return msg;
+  }
+
+  // Revalida enquanto a pessoa corrige
+  Object.keys(regras).forEach(campo => {
+    const els = campo === 'situacao'
+      ? form.querySelectorAll('input[name=situacao]')
+      : [form.elements[campo]];
+    els.forEach(el => {
+      el.addEventListener('change', () => validarCampo(campo));
+      el.addEventListener('blur', () => { if (valorDe(campo)) validarCampo(campo); });
+      el.addEventListener('input', () => {
+        if (form.querySelector('[data-campo="' + campo + '"]').classList.contains('invalido')) validarCampo(campo);
+      });
+    });
+  });
+
+  // ---------- Envio ----------
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const erros = [];
+    let primeiro = null;
+    Object.keys(regras).forEach(campo => {
+      const msg = validarCampo(campo);
+      if (msg) {
+        erros.push('<li><strong>' + nomesCampos[campo] + ':</strong> ' + msg + '</li>');
+        if (!primeiro) primeiro = campo;
+      }
+    });
+
+    const resumo = document.getElementById('resumo-erros');
+    if (erros.length) {
+      document.getElementById('lista-erros').innerHTML = erros.join('');
+      resumo.style.display = 'block';
+      resumo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const alvo = primeiro === 'situacao' ? form.querySelector('input[name=situacao]') : form.elements[primeiro];
+      setTimeout(() => alvo.focus(), 300);
+      return;
+    }
+    resumo.style.display = 'none';
+
+    const dados = {
+      'Data': new Date().toLocaleString('pt-BR'),
+      'Nome': valorDe('nome').trim(),
+      'Apartamento': valorDe('apartamento').trim().toUpperCase(),
+      'Bloco': valorDe('bloco'),
+      'Telefone': valorDe('telefone'),
+      'E-mail': valorDe('email').trim().toLowerCase(),
+      'Situação': valorDe('situacao')
+    };
+
+    const lista = lerCadastros();
+    lista.push(dados);
+    salvarCadastros(lista);
+    atualizarContador();
+
+    const tabela = document.getElementById('tabela-resumo');
+    tabela.innerHTML = '';
+    Object.keys(dados).forEach(k => {
+      const tr = tabela.insertRow();
+      tr.insertCell().textContent = k;
+      tr.insertCell().textContent = dados[k];
+    });
+    document.getElementById('area-form').style.display = 'none';
+    document.getElementById('area-sucesso').style.display = 'block';
+  });
+
+  document.getElementById('novo').addEventListener('click', function () {
+    form.reset();
+    form.querySelectorAll('.invalido').forEach(el => el.classList.remove('invalido'));
+    form.querySelectorAll('.msg-erro').forEach(el => el.textContent = '');
+    document.getElementById('area-sucesso').style.display = 'none';
+    document.getElementById('area-form').style.display = 'block';
+    form.elements.nome.focus();
+  });
+
+  // ---------- Exportar CSV (abre no Excel / Google Planilhas) ----------
+  document.getElementById('exportar').addEventListener('click', function () {
+    const lista = lerCadastros();
+    if (!lista.length) { alert('Ainda não há cadastros salvos neste aparelho.'); return; }
+    const cab = Object.keys(lista[0]);
+    const esc = v => '"' + String(v).replace(/"/g, '""') + '"';
+    const linhas = [cab.map(esc).join(';')].concat(lista.map(o => cab.map(c => esc(o[c])).join(';')));
+    const blob = new Blob(['﻿' + linhas.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'cadastro-moradores.csv';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
+
+  document.getElementById('limpar').addEventListener('click', function () {
+    if (confirm('Apagar todos os cadastros salvos neste aparelho? Baixe a planilha antes, se ainda não baixou.')) {
+      salvarCadastros([]);
+      atualizarContador();
+    }
+  });
+
+  atualizarContador();
+})();
+</script>
+</body>
+</html>

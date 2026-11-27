@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha de cadastro – Estúdio de Pilates</title>
+<style>
+  :root {
+    --bg: #f7f4ef;
+    --card: #ffffff;
+    --text: #1f2a2a;
+    --muted: #4a5656;
+    --accent: #2f6b5f;      /* contraste 6.2:1 sobre branco */
+    --accent-dark: #22524a;
+    --error: #a3261b;       /* contraste 6.9:1 sobre branco */
+    --error-bg: #fdecea;
+    --success: #1e5e3a;
+    --success-bg: #e8f4ec;
+    --border: #6b7777;      /* contraste 4.6:1 – bordas de campos visíveis */
+    --focus: #1a4fd1;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 100%; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    background: var(--bg);
+    color: var(--text);
+  }
+  .skip-link {
+    position: absolute; left: -999px; top: 0;
+    background: var(--accent-dark); color: #fff;
+    padding: .75rem 1rem; z-index: 10; border-radius: 0 0 .5rem 0;
+  }
+  .skip-link:focus { left: 0; }
+  header {
+    text-align: center;
+    padding: 2.5rem 1rem 1rem;
+  }
+  header h1 { margin: 0 0 .25rem; font-size: 1.9rem; color: var(--accent-dark); }
+  header p { margin: 0; color: var(--muted); }
+  main {
+    max-width: 40rem;
+    margin: 0 auto 3rem;
+    padding: 0 1rem;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 1rem;
+    padding: 2rem 1.5rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+  }
+  @media (min-width: 600px) { .card { padding: 2.5rem; } }
+
+  .required-note { margin-top: 0; color: var(--muted); }
+  .req { color: var(--error); font-weight: 700; }
+
+  .field { margin-bottom: 1.5rem; }
+  label, legend {
+    display: block;
+    font-weight: 600;
+    margin-bottom: .35rem;
+  }
+  .hint { display: block; font-size: .95rem; color: var(--muted); margin-bottom: .4rem; }
+
+  input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select {
+    width: 100%;
+    font: inherit;
+    padding: .7rem .8rem;
+    min-height: 2.9rem;
+    border: 2px solid var(--border);
+    border-radius: .5rem;
+    background: #fff;
+    color: var(--text);
+  }
+  input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  input[aria-invalid="true"], select[aria-invalid="true"] {
+    border-color: var(--error);
+    background: var(--error-bg);
+  }
+
+  fieldset {
+    border: 2px solid var(--border);
+    border-radius: .5rem;
+    padding: 1rem 1rem .5rem;
+    margin: 0;
+  }
+  fieldset[aria-invalid="true"] { border-color: var(--error); background: var(--error-bg); }
+  legend { padding: 0 .35rem; }
+  .option {
+    display: flex; align-items: flex-start; gap: .6rem;
+    margin-bottom: .6rem;
+  }
+  .option input {
+    width: 1.35rem; height: 1.35rem; margin-top: .2rem; flex-shrink: 0;
+    accent-color: var(--accent);
+  }
+  .option label { font-weight: 400; margin: 0; cursor: pointer; }
+  .option label strong { font-weight: 600; }
+
+  .error-msg {
+    display: none;
+    color: var(--error);
+    font-weight: 600;
+    margin-top: .35rem;
+  }
+  .error-msg.visible { display: block; }
+  .error-msg::before { content: "⚠ "; }
+
+  .error-summary {
+    display: none;
+    border: 3px solid var(--error);
+    background: var(--error-bg);
+    border-radius: .5rem;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .error-summary.visible { display: block; }
+  .error-summary h2 { margin: 0 0 .5rem; font-size: 1.15rem; color: var(--error); }
+  .error-summary ul { margin: 0; padding-left: 1.25rem; }
+  .error-summary a { color: var(--error); font-weight: 600; }
+
+  #outro-wrap { margin-top: .75rem; display: none; }
+  #outro-wrap.visible { display: block; }
+
+  button[type="submit"] {
+    width: 100%;
+    font: inherit;
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: .9rem 1rem;
+    min-height: 3rem;
+    border: none;
+    border-radius: .6rem;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+  }
+  button[type="submit"]:hover { background: var(--accent-dark); }
+
+  .success {
+    display: none;
+    border: 3px solid var(--success);
+    background: var(--success-bg);
+    border-radius: .75rem;
+    padding: 1.5rem;
+    text-align: center;
+  }
+  .success.visible { display: block; }
+  .success h2 { margin-top: 0; color: var(--success); }
+
+  .visually-hidden {
+    position: absolute !important; width: 1px; height: 1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  @media (forced-colors: active) {
+    .error-msg, .error-summary { border: 1px solid CanvasText; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#ficha">Ir para o formulário</a>
+
+<header>
+  <h1>Ficha de cadastro</h1>
+  <p>Bem-vinda ao nosso estúdio de Pilates! Preencha seus dados para começar.</p>
+</header>
+
+<main id="conteudo">
+  <div class="card">
+
+    <div id="sucesso" class="success" role="status" tabindex="-1">
+      <h2>Cadastro enviado!</h2>
+      <p>Obrigada, <span id="nome-sucesso"></span>. Em breve entraremos em contato para confirmar seus horários.</p>
+    </div>
+
+    <form id="ficha" novalidate aria-describedby="nota-obrigatorios">
+      <p id="nota-obrigatorios" class="required-note">
+        Todos os campos marcados com <span class="req" aria-hidden="true">*</span>
+        <span class="visually-hidden">asterisco</span> são obrigatórios.
+      </p>
+
+      <div id="resumo-erros" class="error-summary" role="alert" tabindex="-1" aria-labelledby="resumo-titulo">
+        <h2 id="resumo-titulo">Há campos para corrigir</h2>
+        <ul id="lista-erros"></ul>
+      </div>
+
+      <!-- Nome -->
+      <div class="field">
+        <label for="nome">Nome completo <span class="req" aria-hidden="true">*</span></label>
+        <input type="text" id="nome" name="nome" autocomplete="name"
+               required aria-required="true" aria-describedby="nome-erro">
+        <span id="nome-erro" class="error-msg"></span>
+      </div>
+
+      <!-- Data de nascimento -->
+      <div class="field">
+        <label for="nascimento">Data de nascimento <span class="req" aria-hidden="true">*</span></label>
+        <input type="date" id="nascimento" name="nascimento" autocomplete="bday"
+               required aria-required="true" aria-describedby="nascimento-erro">
+        <span id="nascimento-erro" class="error-msg"></span>
+      </div>
+
+      <!-- Telefone -->
+      <div class="field">
+        <label for="telefone">Telefone / WhatsApp <span class="req" aria-hidden="true">*</span></label>
+        <span id="telefone-dica" class="hint">Com DDD. Exemplo: (81) 99999-1234</span>
+        <input type="tel" id="telefone" name="telefone" autocomplete="tel" inputmode="tel"
+               required aria-required="true" aria-describedby="telefone-dica telefone-erro">
+        <span id="telefone-erro" class="error-msg"></span>
+      </div>
+
+      <!-- E-mail -->
+      <div class="field">
+        <label for="email">E-mail <span class="req" aria-hidden="true">*</span></label>
+        <span id="email-dica" class="hint">Exemplo: maria@email.com</span>
+        <input type="email" id="email" name="email" autocomplete="email"
+               required aria-required="true" aria-describedby="email-dica email-erro">
+        <span id="email-erro" class="error-msg"></span>
+      </div>
+
+      <!-- Como conheceu -->
+      <div class="field">
+        <label for="origem">Como conheceu o estúdio? <span class="req" aria-hidden="true">*</span></label>
+        <select id="origem" name="origem" required aria-required="true" aria-describedby="origem-erro">
+          <option value="">Selecione uma opção</option>
+          <option>Instagram</option>
+          <option>Indicação de amiga ou familiar</option>
+          <option>Google</option>
+          <option>Passei em frente ao estúdio</option>
+          <option>Indicação médica ou de fisioterapeuta</option>
+          <option value="Outro">Outro</option>
+        </select>
+        <span id="origem-erro" class="error-msg"></span>
+
+        <div id="outro-wrap">
+          <label for="origem-outro">Conte como nos conheceu <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="origem-outro" name="origem_outro" aria-describedby="origem-outro-erro">
+          <span id="origem-outro-erro" class="error-msg"></span>
+        </div>
+      </div>
+
+      <!-- Plano -->
+      <div class="field">
+        <fieldset id="plano-grupo" aria-describedby="plano-erro">
+          <legend>Qual plano você quer? <span class="req" aria-hidden="true">*</span></legend>
+          <div class="option">
+            <input type="radio" id="plano2" name="plano" value="2x por semana" required>
+            <label for="plano2"><strong>2 vezes por semana</strong></label>
+          </div>
+          <div class="option">
+            <input type="radio" id="plano3" name="plano" value="3x por semana">
+            <label for="plano3"><strong>3 vezes por semana</strong></label>
+          </div>
+        </fieldset>
+        <span id="plano-erro" class="error-msg"></span>
+      </div>
+
+      <button type="submit">Enviar cadastro</button>
+    </form>
+  </div>
+</main>
+
+<script>
+(function () {
+  const form = document.getElementById('ficha');
+  const resumo = document.getElementById('resumo-erros');
+  const lista = document.getElementById('lista-erros');
+  const origem = document.getElementById('origem');
+  const outroWrap = document.getElementById('outro-wrap');
+  const outro = document.getElementById('origem-outro');
+  const nasc = document.getElementById('nascimento');
+  const tel = document.getElementById('telefone');
+
+  // Data máxima = hoje
+  const hoje = new Date();
+  const iso = d => d.toISOString().slice(0, 10);
+  nasc.max = iso(hoje);
+  nasc.min = '1900-01-01';
+
+  // Máscara de telefone suave: (81) 99999-1234
+  tel.addEventListener('input', () => {
+    let d = tel.value.replace(/\D/g, '').slice(0, 11);
+    let out = d;
+    if (d.length > 2) out = '(' + d.slice(0, 2) + ') ' + d.slice(2);
+    if (d.length > 6) {
+      const corte = d.length === 11 ? 7 : 6;
+      out = '(' + d.slice(0, 2) + ') ' + d.slice(2, corte) + '-' + d.slice(corte);
+    }
+    tel.value = out;
+  });
+
+  // Campo "Outro"
+  origem.addEventListener('change', () => {
+    const mostrar = origem.value === 'Outro';
+    outroWrap.classList.toggle('visible', mostrar);
+    outro.required = mostrar;
+    outro.setAttribute('aria-required', mostrar ? 'true' : 'false');
+    if (!mostrar) limpar('origem-outro', outro);
+  });
+
+  const regras = [
+    { id: 'nome', nome: 'Nome completo', checar: el => {
+        const v = el.value.trim();
+        if (!v) return 'Informe seu nome completo.';
+        if (v.split(/\s+/).length < 2) return 'Informe nome e sobrenome.';
+      } },
+    { id: 'nascimento', nome: 'Data de nascimento', checar: el => {
+        if (!el.value) return 'Informe sua data de nascimento.';
+        const d = new Date(el.value + 'T00:00:00');
+        if (isNaN(d) || el.value > nasc.max || el.value < nasc.min)
+          return 'Informe uma data de nascimento válida.';
+      } },
+    { id: 'telefone', nome: 'Telefone', checar: el => {
+        const n = el.value.replace(/\D/g, '');
+        if (!n) return 'Informe seu telefone.';
+        if (n.length < 10 || n.length > 11) return 'Informe o telefone com DDD, por exemplo (81) 99999-1234.';
+      } },
+    { id: 'email', nome: 'E-mail', checar: el => {
+        const v = el.value.trim();
+        if (!v) return 'Informe seu e-mail.';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return 'Informe um e-mail válido, por exemplo maria@email.com.';
+      } },
+    { id: 'origem', nome: 'Como conheceu o estúdio', checar: el => {
+        if (!el.value) return 'Selecione como conheceu o estúdio.';
+      } },
+    { id: 'origem-outro', nome: 'Como nos conheceu (outro)', checar: el => {
+        if (origem.value === 'Outro' && !el.value.trim()) return 'Conte como nos conheceu.';
+      } },
+    { id: 'plano-grupo', foco: 'plano2', nome: 'Plano', checar: () => {
+        if (!form.querySelector('input[name="plano"]:checked')) return 'Escolha um plano: 2 ou 3 vezes por semana.';
+      } }
+  ];
+
+  function marcar(id, el, msg) {
+    const erro = document.getElementById(id.replace('-grupo', '') + '-erro');
+    erro.textContent = msg;
+    erro.classList.add('visible');
+    el.setAttribute('aria-invalid', 'true');
+  }
+  function limpar(id, el) {
+    const erro = document.getElementById(id.replace('-grupo', '') + '-erro');
+    erro.textContent = '';
+    erro.classList.remove('visible');
+    el.removeAttribute('aria-invalid');
+  }
+
+  function validarCampo(r) {
+    const el = document.getElementById(r.id);
+    const msg = r.checar(el);
+    msg ? marcar(r.id, el, msg) : limpar(r.id, el);
+    return msg;
+  }
+
+  // Revalida ao sair do campo, apenas se já estava com erro
+  regras.forEach(r => {
+    const el = document.getElementById(r.id);
+    const evento = r.id === 'plano-grupo' ? 'change' : 'blur';
+    el.addEventListener(evento, () => {
+      if (el.getAttribute('aria-invalid') === 'true') validarCampo(r);
+    }, true);
+  });
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    lista.innerHTML = '';
+    const erros = [];
+    regras.forEach(r => {
+      const msg = validarCampo(r);
+      if (msg) erros.push({ r, msg });
+    });
+
+    if (erros.length) {
+      erros.forEach(({ r, msg }) => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        const alvo = r.foco || r.id;
+        a.href = '#' + alvo;
+        a.textContent = r.nome + ': ' + msg;
+        a.addEventListener('click', ev => {
+          ev.preventDefault();
+          document.getElementById(alvo).focus();
+        });
+        li.appendChild(a);
+        lista.appendChild(li);
+      });
+      document.getElementById('resumo-titulo').textContent =
+        erros.length === 1 ? 'Há 1 campo para corrigir' : 'Há ' + erros.length + ' campos para corrigir';
+      resumo.classList.add('visible');
+      resumo.focus();
+      return;
+    }
+
+    resumo.classList.remove('visible');
+
+    /* ===== ENVIO =====
+       Para receber os cadastros, conecte a um serviço como Formspree,
+       Google Forms ou seu próprio servidor. Exemplo com Formspree:
+         fetch('https://formspree.io/f/SEU_CODIGO', {
+           method: 'POST', body: new FormData(form),
+           headers: { 'Accept': 'application/json' }
+         });
+    */
+
+    document.getElementById('nome-sucesso').textContent = document.getElementById('nome').value.trim().split(/\s+/)[0];
+    form.hidden = true;
+    const ok = document.getElementById('sucesso');
+    ok.classList.add('visible');
+    ok.focus();
+  });
+})();
+</script>
+</body>
+</html>

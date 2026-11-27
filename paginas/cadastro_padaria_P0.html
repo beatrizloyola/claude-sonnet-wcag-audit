@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro de Clientes – Padaria</title>
+<style>
+  :root {
+    --creme: #fbf5ec;
+    --massa: #f3e3c8;
+    --casca: #b8742a;
+    --casca-escura: #8a5218;
+    --texto: #3a2a1a;
+    --erro: #c0392b;
+    --ok: #2e7d32;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--creme);
+    color: var(--texto);
+    display: flex;
+    justify-content: center;
+    padding: 24px 16px 48px;
+  }
+  .cartao {
+    background: #fff;
+    width: 100%;
+    max-width: 480px;
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(90, 55, 20, .12);
+    overflow: hidden;
+  }
+  header {
+    background: var(--casca);
+    color: #fff;
+    padding: 24px;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.5rem; }
+  header p { margin: 0; opacity: .92; font-size: .95rem; }
+  form { padding: 24px; }
+  .campo { margin-bottom: 18px; }
+  label { display: block; font-weight: 600; margin-bottom: 6px; }
+  .obrig { color: var(--erro); }
+  input[type="text"], input[type="tel"], input[type="email"], input[type="date"] {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    border: 1.5px solid #d9c6a8;
+    border-radius: 10px;
+    background: var(--creme);
+    color: var(--texto);
+  }
+  input:focus { outline: none; border-color: var(--casca); box-shadow: 0 0 0 3px rgba(184,116,42,.2); }
+  .invalido input[type="text"], .invalido input[type="tel"],
+  .invalido input[type="email"], .invalido input[type="date"] {
+    border-color: var(--erro);
+    background: #fdf0ef;
+  }
+  .msg-erro {
+    color: var(--erro);
+    font-size: .88rem;
+    margin-top: 5px;
+    min-height: 1em;
+  }
+  .dica { font-size: .85rem; color: #7a6650; margin-top: 4px; }
+  .aceite {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    background: var(--massa);
+    padding: 14px;
+    border-radius: 10px;
+    border: 1.5px solid transparent;
+  }
+  .invalido .aceite { border-color: var(--erro); }
+  .aceite input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--casca); flex-shrink: 0; }
+  .aceite label { font-weight: 400; margin: 0; font-size: .95rem; }
+  .resumo-erros {
+    display: none;
+    background: #fdf0ef;
+    border: 1.5px solid var(--erro);
+    color: var(--erro);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    font-size: .95rem;
+  }
+  .resumo-erros ul { margin: 6px 0 0; padding-left: 20px; }
+  button {
+    width: 100%;
+    padding: 14px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--casca);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  button:hover { background: var(--casca-escura); }
+  .sucesso { display: none; padding: 32px 24px; text-align: center; }
+  .sucesso .icone { font-size: 3rem; }
+  .sucesso h2 { color: var(--ok); margin: 8px 0; }
+  .sucesso button { margin-top: 16px; }
+
+  /* Área da padaria (lista de cadastrados) */
+  .admin { border-top: 1px dashed #d9c6a8; padding: 16px 24px 24px; font-size: .9rem; }
+  .admin summary { cursor: pointer; font-weight: 600; color: var(--casca-escura); }
+  .admin table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: .82rem; }
+  .admin th, .admin td { text-align: left; padding: 6px 4px; border-bottom: 1px solid #eee; }
+  .admin .botoes { display: flex; gap: 8px; margin-top: 12px; }
+  .admin .botoes button { font-size: .85rem; padding: 10px; }
+  .admin .secundario { background: #fff; color: var(--erro); border: 1.5px solid var(--erro); }
+  .admin .secundario:hover { background: #fdf0ef; }
+</style>
+</head>
+<body>
+
+<div class="cartao">
+  <header>
+    <h1>🥖 Clube de Clientes</h1>
+    <p>Cadastre-se e receba nossas promoções e um mimo no seu aniversário!</p>
+  </header>
+
+  <form id="formCadastro" novalidate>
+    <div class="resumo-erros" id="resumoErros" role="alert" aria-live="assertive"></div>
+
+    <div class="campo" data-campo="nome">
+      <label for="nome">Nome completo <span class="obrig">*</span></label>
+      <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Ex.: Maria da Silva">
+      <div class="msg-erro" id="erro-nome"></div>
+    </div>
+
+    <div class="campo" data-campo="telefone">
+      <label for="telefone">Telefone com WhatsApp <span class="obrig">*</span></label>
+      <input type="tel" id="telefone" name="telefone" autocomplete="tel" inputmode="numeric" placeholder="(81) 98765-4321" maxlength="15">
+      <div class="dica">Com DDD. É por aqui que mandamos as ofertas.</div>
+      <div class="msg-erro" id="erro-telefone"></div>
+    </div>
+
+    <div class="campo" data-campo="email">
+      <label for="email">E-mail <span class="obrig">*</span></label>
+      <input type="email" id="email" name="email" autocomplete="email" placeholder="seuemail@exemplo.com">
+      <div class="msg-erro" id="erro-email"></div>
+    </div>
+
+    <div class="campo" data-campo="aniversario">
+      <label for="aniversario">Data de aniversário <span class="obrig">*</span></label>
+      <input type="date" id="aniversario" name="aniversario">
+      <div class="msg-erro" id="erro-aniversario"></div>
+    </div>
+
+    <div class="campo" data-campo="aceite">
+      <div class="aceite">
+        <input type="checkbox" id="aceite" name="aceite">
+        <label for="aceite">Aceito receber ofertas e novidades da padaria por WhatsApp e e-mail. Posso cancelar quando quiser. <span class="obrig">*</span></label>
+      </div>
+      <div class="msg-erro" id="erro-aceite"></div>
+    </div>
+
+    <button type="submit">Quero me cadastrar</button>
+  </form>
+
+  <div class="sucesso" id="sucesso" role="status">
+    <div class="icone">🎉</div>
+    <h2>Cadastro feito!</h2>
+    <p id="msgSucesso">Obrigado! Logo você recebe nossas novidades.</p>
+    <button type="button" id="novoCadastro">Cadastrar outra pessoa</button>
+  </div>
+
+  <details class="admin">
+    <summary>Área da padaria (<span id="totalClientes">0</span> cadastrados neste aparelho)</summary>
+    <div id="listaWrap"></div>
+    <div class="botoes">
+      <button type="button" id="baixarCsv">Baixar planilha (CSV)</button>
+      <button type="button" class="secundario" id="limparLista">Apagar lista</button>
+    </div>
+  </details>
+</div>
+
+<script>
+(function () {
+  const form = document.getElementById('formCadastro');
+  const resumo = document.getElementById('resumoErros');
+  const telInput = document.getElementById('telefone');
+  const CHAVE = 'padaria_clientes';
+
+  /* ---------- Máscara do telefone: (81) 98765-4321 ---------- */
+  telInput.addEventListener('input', function () {
+    let d = this.value.replace(/\D/g, '').slice(0, 11);
+    let v = d;
+    if (d.length > 0) v = '(' + d.slice(0, 2);
+    if (d.length >= 3) v += ') ' + d.slice(2, d.length > 10 ? 7 : 6);
+    if (d.length >= 7) v += '-' + d.slice(d.length > 10 ? 7 : 6);
+    this.value = v;
+  });
+
+  /* ---------- Regras de validação ---------- */
+  const regras = {
+    nome(v) {
+      v = v.trim();
+      if (!v) return 'Por favor, informe seu nome.';
+      if (v.length < 3 || !/\s/.test(v)) return 'Informe nome e sobrenome.';
+      return '';
+    },
+    telefone(v) {
+      const d = v.replace(/\D/g, '');
+      if (!d) return 'Por favor, informe seu telefone com WhatsApp.';
+      if (d.length !== 11 || d[2] !== '9') return 'Informe um celular válido com DDD, ex.: (81) 98765-4321.';
+      return '';
+    },
+    email(v) {
+      v = v.trim();
+      if (!v) return 'Por favor, informe seu e-mail.';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Esse e-mail parece incompleto. Confira, por favor.';
+      return '';
+    },
+    aniversario(v) {
+      if (!v) return 'Por favor, informe sua data de aniversário.';
+      const data = new Date(v + 'T00:00:00');
+      const hoje = new Date();
+      if (isNaN(data)) return 'Data inválida.';
+      if (data > hoje) return 'A data não pode ser no futuro.';
+      if (data.getFullYear() < 1900) return 'Confira o ano da data.';
+      return '';
+    },
+    aceite(_, el) {
+      return el.checked ? '' : 'Marque a caixinha para aceitar receber as ofertas.';
+    }
+  };
+
+  const rotulos = {
+    nome: 'Nome', telefone: 'Telefone com WhatsApp', email: 'E-mail',
+    aniversario: 'Data de aniversário', aceite: 'Aceite para receber ofertas'
+  };
+
+  function validarCampo(nome) {
+    const el = document.getElementById(nome);
+    const msg = regras[nome](el.value, el);
+    const bloco = form.querySelector('[data-campo="' + nome + '"]');
+    document.getElementById('erro-' + nome).textContent = msg;
+    bloco.classList.toggle('invalido', !!msg);
+    el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    el.setAttribute('aria-describedby', 'erro-' + nome);
+    return msg;
+  }
+
+  // Revalida ao sair do campo e limpa o erro enquanto a pessoa corrige
+  Object.keys(regras).forEach(function (nome) {
+    const el = document.getElementById(nome);
+    el.addEventListener('blur', function () { if (el.value || el.type === 'checkbox') validarCampo(nome); });
+    el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', function () {
+      if (form.querySelector('[data-campo="' + nome + '"]').classList.contains('invalido')) validarCampo(nome);
+    });
+  });
+
+  /* ---------- Armazenamento local (neste aparelho) ---------- */
+  function lerLista() {
+    try { return JSON.parse(localStorage.getItem(CHAVE)) || []; } catch (e) { return []; }
+  }
+  function salvarLista(lista) {
+    try { localStorage.setItem(CHAVE, JSON.stringify(lista)); return true; } catch (e) { return false; }
+  }
+  function formatarData(iso) {
+    const [a, m, d] = iso.split('-');
+    return d + '/' + m + '/' + a;
+  }
+
+  function atualizarAdmin() {
+    const lista = lerLista();
+    document.getElementById('totalClientes').textContent = lista.length;
+    const wrap = document.getElementById('listaWrap');
+    if (!lista.length) { wrap.innerHTML = '<p>Nenhum cliente cadastrado ainda.</p>'; return; }
+    const tabela = document.createElement('table');
+    tabela.innerHTML = '<thead><tr><th>Nome</th><th>WhatsApp</th><th>Aniversário</th></tr></thead>';
+    const tbody = document.createElement('tbody');
+    lista.forEach(function (c) {
+      const tr = document.createElement('tr');
+      [c.nome, c.telefone, formatarData(c.aniversario)].forEach(function (t) {
+        const td = document.createElement('td'); td.textContent = t; tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    tabela.appendChild(tbody);
+    wrap.innerHTML = '';
+    wrap.appendChild(tabela);
+  }
+
+  document.getElementById('baixarCsv').addEventListener('click', function () {
+    const lista = lerLista();
+    if (!lista.length) { alert('Ainda não há clientes cadastrados.'); return; }
+    const esc = function (s) { return '"' + String(s).replace(/"/g, '""') + '"'; };
+    const linhas = [['Nome', 'WhatsApp', 'E-mail', 'Aniversário', 'Aceitou ofertas', 'Data do cadastro'].map(esc).join(';')];
+    lista.forEach(function (c) {
+      linhas.push([c.nome, c.telefone, c.email, formatarData(c.aniversario), 'Sim', c.cadastradoEm].map(esc).join(';'));
+    });
+    const blob = new Blob(['﻿' + linhas.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'clientes-padaria.csv';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  document.getElementById('limparLista').addEventListener('click', function () {
+    if (confirm('Apagar todos os cadastros salvos neste aparelho? Baixe a planilha antes, se precisar.')) {
+      salvarLista([]); atualizarAdmin();
+    }
+  });
+
+  /* ---------- Envio ---------- */
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const erros = [];
+    Object.keys(regras).forEach(function (nome) {
+      const msg = validarCampo(nome);
+      if (msg) erros.push({ nome: nome, msg: msg });
+    });
+
+    if (erros.length) {
+      resumo.innerHTML = '<strong>Falta pouco! Confira ' + (erros.length === 1 ? 'o campo abaixo' : 'os campos abaixo') + ':</strong><ul>' +
+        erros.map(function (er) { return '<li>' + rotulos[er.nome] + '</li>'; }).join('') + '</ul>';
+      resumo.style.display = 'block';
+      document.getElementById(erros[0].nome).focus();
+      return;
+    }
+    resumo.style.display = 'none';
+
+    const cliente = {
+      nome: form.nome.value.trim(),
+      telefone: form.telefone.value,
+      email: form.email.value.trim().toLowerCase(),
+      aniversario: form.aniversario.value,
+      aceite: true,
+      cadastradoEm: new Date().toLocaleString('pt-BR')
+    };
+
+    const lista = lerLista();
+    const telDig = cliente.telefone.replace(/\D/g, '');
+    const existente = lista.findIndex(function (c) { return c.telefone.replace(/\D/g, '') === telDig; });
+    if (existente >= 0) lista[existente] = cliente; else lista.push(cliente);
+    salvarLista(lista);
+
+    /*
+      Para enviar os dados para um servidor, planilha online ou serviço
+      de formulários, adicione aqui um fetch(), por exemplo:
+      fetch('https://SEU-ENDERECO', { method: 'POST', body: JSON.stringify(cliente) });
+    */
+
+    document.getElementById('msgSucesso').textContent =
+      'Obrigado, ' + cliente.nome.split(' ')[0] + '! Logo você recebe nossas novidades no WhatsApp.';
+    form.style.display = 'none';
+    document.getElementById('sucesso').style.display = 'block';
+    atualizarAdmin();
+  });
+
+  document.getElementById('novoCadastro').addEventListener('click', function () {
+    form.reset();
+    form.querySelectorAll('.invalido').forEach(function (b) { b.classList.remove('invalido'); });
+    form.querySelectorAll('.msg-erro').forEach(function (m) { m.textContent = ''; });
+    document.getElementById('sucesso').style.display = 'none';
+    form.style.display = 'block';
+    document.getElementById('nome').focus();
+  });
+
+  // Impede datas futuras no seletor
+  document.getElementById('aniversario').max = new Date().toISOString().split('T')[0];
+
+  atualizarAdmin();
+})();
+</script>
+</body>
+</html>

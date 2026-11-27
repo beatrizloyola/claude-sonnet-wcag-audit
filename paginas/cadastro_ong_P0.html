@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro de Voluntários</title>
+<style>
+  :root {
+    --cor-principal: #2f7d5b;
+    --cor-principal-escura: #22603f;
+    --cor-erro: #c0392b;
+    --cor-fundo: #f6f3ee;
+    --cor-texto: #2b2b2b;
+    --cor-borda: #d4cfc6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.5;
+  }
+  .container {
+    max-width: 620px;
+    margin: 32px auto;
+    padding: 32px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+  header { text-align: center; margin-bottom: 24px; }
+  header .icone { font-size: 2.4rem; }
+  h1 { margin: 8px 0 4px; font-size: 1.6rem; color: var(--cor-principal-escura); }
+  header p { margin: 0; color: #666; }
+
+  .campo { margin-bottom: 20px; }
+  label.rotulo, legend {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .obrigatorio { color: var(--cor-erro); }
+
+  input[type="text"], input[type="email"], input[type="tel"] {
+    width: 100%;
+    padding: 11px 12px;
+    font-size: 1rem;
+    border: 1.5px solid var(--cor-borda);
+    border-radius: 8px;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  input:focus {
+    outline: none;
+    border-color: var(--cor-principal);
+    box-shadow: 0 0 0 3px rgba(47,125,91,0.15);
+  }
+  fieldset { border: none; padding: 0; margin: 0; }
+
+  .opcoes { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opcao {
+    display: flex; align-items: center; gap: 6px;
+    padding: 8px 12px;
+    border: 1.5px solid var(--cor-borda);
+    border-radius: 8px;
+    cursor: pointer;
+    user-select: none;
+    transition: background .15s, border-color .15s;
+  }
+  .opcao:hover { background: #f3f8f5; }
+  .opcao:has(input:checked) {
+    background: #e6f2ec;
+    border-color: var(--cor-principal);
+  }
+  .opcao input { accent-color: var(--cor-principal); margin: 0; }
+  .opcoes.areas { flex-direction: column; }
+  .opcoes.areas .opcao { padding: 10px 14px; }
+  .opcao small { color: #666; display: block; font-weight: 400; }
+
+  .invalido input[type="text"],
+  .invalido input[type="email"],
+  .invalido input[type="tel"],
+  .invalido .opcao { border-color: var(--cor-erro); }
+  .mensagem-erro {
+    color: var(--cor-erro);
+    font-size: .88rem;
+    margin-top: 5px;
+    display: none;
+  }
+  .invalido .mensagem-erro { display: block; }
+
+  .resumo-erros {
+    display: none;
+    background: #fdecea;
+    border: 1px solid #f5c2bd;
+    color: #8a2a20;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+  .resumo-erros.visivel { display: block; }
+  .resumo-erros ul { margin: 6px 0 0; padding-left: 20px; }
+
+  button[type="submit"] {
+    width: 100%;
+    padding: 13px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #fff;
+    background: var(--cor-principal);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  button[type="submit"]:hover { background: var(--cor-principal-escura); }
+
+  .sucesso { display: none; text-align: center; }
+  .sucesso.visivel { display: block; }
+  .sucesso h2 { color: var(--cor-principal-escura); }
+  .sucesso dl { text-align: left; background: #f6f9f7; padding: 16px 20px; border-radius: 8px; }
+  .sucesso dt { font-weight: 600; margin-top: 8px; }
+  .sucesso dd { margin: 0; }
+  .sucesso button {
+    margin-top: 16px; padding: 10px 18px;
+    border: 1.5px solid var(--cor-principal); background: #fff;
+    color: var(--cor-principal); border-radius: 8px; cursor: pointer; font-weight: 600;
+  }
+  @media (max-width: 640px) {
+    .container { margin: 0; border-radius: 0; padding: 22px 18px; }
+  }
+</style>
+</head>
+<body>
+<main class="container">
+  <header>
+    <div class="icone">🐾</div>
+    <h1>Cadastro de Voluntários</h1>
+    <p>Obrigado por querer ajudar nossos animais! Preencha os dados abaixo.</p>
+  </header>
+
+  <form id="formulario" novalidate>
+    <div class="resumo-erros" id="resumoErros" role="alert" tabindex="-1">
+      <strong>Corrija os itens abaixo antes de enviar:</strong>
+      <ul id="listaErros"></ul>
+    </div>
+
+    <div class="campo" data-campo="nome">
+      <label class="rotulo" for="nome">Nome completo <span class="obrigatorio">*</span></label>
+      <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Ex.: Maria da Silva">
+      <div class="mensagem-erro"></div>
+    </div>
+
+    <div class="campo" data-campo="cpf">
+      <label class="rotulo" for="cpf">CPF <span class="obrigatorio">*</span></label>
+      <input type="text" id="cpf" name="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00">
+      <div class="mensagem-erro"></div>
+    </div>
+
+    <div class="campo" data-campo="telefone">
+      <label class="rotulo" for="telefone">Telefone / WhatsApp <span class="obrigatorio">*</span></label>
+      <input type="tel" id="telefone" name="telefone" autocomplete="tel" maxlength="15" placeholder="(00) 00000-0000">
+      <div class="mensagem-erro"></div>
+    </div>
+
+    <div class="campo" data-campo="email">
+      <label class="rotulo" for="email">E-mail <span class="obrigatorio">*</span></label>
+      <input type="email" id="email" name="email" autocomplete="email" placeholder="seuemail@exemplo.com">
+      <div class="mensagem-erro"></div>
+    </div>
+
+    <fieldset class="campo" data-campo="dias">
+      <legend>Dias disponíveis <span class="obrigatorio">*</span> <small style="font-weight:400;color:#666">(marque quantos quiser)</small></legend>
+      <div class="opcoes">
+        <label class="opcao"><input type="checkbox" name="dias" value="Segunda"> Segunda</label>
+        <label class="opcao"><input type="checkbox" name="dias" value="Terça"> Terça</label>
+        <label class="opcao"><input type="checkbox" name="dias" value="Quarta"> Quarta</label>
+        <label class="opcao"><input type="checkbox" name="dias" value="Quinta"> Quinta</label>
+        <label class="opcao"><input type="checkbox" name="dias" value="Sexta"> Sexta</label>
+        <label class="opcao"><input type="checkbox" name="dias" value="Sábado"> Sábado</label>
+        <label class="opcao"><input type="checkbox" name="dias" value="Domingo"> Domingo</label>
+      </div>
+      <div class="mensagem-erro"></div>
+    </fieldset>
+
+    <fieldset class="campo" data-campo="area">
+      <legend>Em que área quer ajudar? <span class="obrigatorio">*</span></legend>
+      <div class="opcoes areas">
+        <label class="opcao"><input type="radio" name="area" value="Resgate">
+          <span>Resgate<small>Buscar animais em situação de rua ou risco</small></span></label>
+        <label class="opcao"><input type="radio" name="area" value="Lar temporário">
+          <span>Lar temporário<small>Acolher um animal em casa até a adoção</small></span></label>
+        <label class="opcao"><input type="radio" name="area" value="Eventos">
+          <span>Eventos<small>Feiras de adoção, campanhas e arrecadações</small></span></label>
+      </div>
+      <div class="mensagem-erro"></div>
+    </fieldset>
+
+    <button type="submit">Enviar cadastro</button>
+  </form>
+
+  <section class="sucesso" id="sucesso" aria-live="polite">
+    <div class="icone" style="font-size:2.4rem">💚</div>
+    <h2>Cadastro recebido!</h2>
+    <p>Em breve entraremos em contato. Confira seus dados:</p>
+    <dl id="resumoDados"></dl>
+    <button type="button" id="novoCadastro">Fazer outro cadastro</button>
+  </section>
+</main>
+
+<script>
+(function () {
+  const form = document.getElementById('formulario');
+  const resumoErros = document.getElementById('resumoErros');
+  const listaErros = document.getElementById('listaErros');
+
+  // ---------- Máscaras ----------
+  const cpfInput = document.getElementById('cpf');
+  const telInput = document.getElementById('telefone');
+
+  cpfInput.addEventListener('input', () => {
+    let v = cpfInput.value.replace(/\D/g, '').slice(0, 11);
+    v = v.replace(/(\d{3})(\d)/, '$1.$2')
+         .replace(/(\d{3})(\d)/, '$1.$2')
+         .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+    cpfInput.value = v;
+  });
+
+  telInput.addEventListener('input', () => {
+    let v = telInput.value.replace(/\D/g, '').slice(0, 11);
+    if (v.length > 10) v = v.replace(/^(\d{2})(\d{5})(\d{0,4}).*/, '($1) $2-$3');
+    else if (v.length > 6) v = v.replace(/^(\d{2})(\d{4})(\d{0,4}).*/, '($1) $2-$3');
+    else if (v.length > 2) v = v.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
+    else if (v.length > 0) v = v.replace(/^(\d*)/, '($1');
+    telInput.value = v;
+  });
+
+  // ---------- Validações ----------
+  function cpfValido(cpf) {
+    cpf = cpf.replace(/\D/g, '');
+    if (cpf.length !== 11 || /^(\d)\1{10}$/.test(cpf)) return false;
+    for (let t = 9; t < 11; t++) {
+      let soma = 0;
+      for (let i = 0; i < t; i++) soma += Number(cpf[i]) * (t + 1 - i);
+      let digito = (soma * 10) % 11;
+      if (digito === 10) digito = 0;
+      if (digito !== Number(cpf[t])) return false;
+    }
+    return true;
+  }
+
+  const regras = {
+    nome: () => {
+      const v = form.nome.value.trim();
+      if (!v) return 'Informe seu nome completo.';
+      if (v.split(/\s+/).length < 2) return 'Informe nome e sobrenome.';
+      return '';
+    },
+    cpf: () => {
+      const v = form.cpf.value.trim();
+      if (!v) return 'Informe seu CPF.';
+      if (!cpfValido(v)) return 'CPF inválido. Confira os números.';
+      return '';
+    },
+    telefone: () => {
+      const d = form.telefone.value.replace(/\D/g, '');
+      if (!d) return 'Informe um telefone para contato.';
+      if (d.length < 10) return 'Telefone incompleto. Inclua o DDD.';
+      return '';
+    },
+    email: () => {
+      const v = form.email.value.trim();
+      if (!v) return 'Informe seu e-mail.';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'E-mail inválido.';
+      return '';
+    },
+    dias: () => form.querySelectorAll('input[name="dias"]:checked').length
+      ? '' : 'Marque pelo menos um dia da semana.',
+    area: () => form.querySelector('input[name="area"]:checked')
+      ? '' : 'Escolha a área em que quer ajudar.'
+  };
+
+  function validarCampo(nome) {
+    const bloco = form.querySelector(`[data-campo="${nome}"]`);
+    const msg = regras[nome]();
+    bloco.classList.toggle('invalido', !!msg);
+    bloco.querySelector('.mensagem-erro').textContent = msg;
+    return msg;
+  }
+
+  // Revalida ao sair do campo e limpa o erro enquanto a pessoa corrige
+  Object.keys(regras).forEach(nome => {
+    const bloco = form.querySelector(`[data-campo="${nome}"]`);
+    bloco.addEventListener('focusout', e => {
+      if (e.target.type === 'text' || e.target.type === 'email' || e.target.type === 'tel') {
+        if (e.target.value.trim()) validarCampo(nome);
+      }
+    });
+    bloco.addEventListener('input', () => {
+      if (bloco.classList.contains('invalido')) validarCampo(nome);
+    });
+    bloco.addEventListener('change', () => {
+      if (bloco.classList.contains('invalido')) validarCampo(nome);
+    });
+  });
+
+  // ---------- Envio ----------
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const erros = [];
+    Object.keys(regras).forEach(nome => {
+      const msg = validarCampo(nome);
+      if (msg) erros.push({ nome, msg });
+    });
+
+    listaErros.innerHTML = '';
+    if (erros.length) {
+      erros.forEach(({ msg }) => {
+        const li = document.createElement('li');
+        li.textContent = msg;
+        listaErros.appendChild(li);
+      });
+      resumoErros.classList.add('visivel');
+      resumoErros.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      resumoErros.focus({ preventScroll: true });
+      return;
+    }
+    resumoErros.classList.remove('visivel');
+
+    const dados = {
+      'Nome': form.nome.value.trim(),
+      'CPF': form.cpf.value,
+      'Telefone': form.telefone.value,
+      'E-mail': form.email.value.trim(),
+      'Dias disponíveis': [...form.querySelectorAll('input[name="dias"]:checked')].map(c => c.value).join(', '),
+      'Área': form.querySelector('input[name="area"]:checked').value
+    };
+
+    // Aqui os dados podem ser enviados para um servidor, planilha ou serviço de formulários.
+    // Ex.: fetch('URL_DO_SEU_SERVICO', { method: 'POST', body: new FormData(form) });
+
+    const dl = document.getElementById('resumoDados');
+    dl.innerHTML = '';
+    Object.entries(dados).forEach(([k, v]) => {
+      const dt = document.createElement('dt'); dt.textContent = k;
+      const dd = document.createElement('dd'); dd.textContent = v;
+      dl.append(dt, dd);
+    });
+    form.style.display = 'none';
+    document.getElementById('sucesso').classList.add('visivel');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  document.getElementById('novoCadastro').addEventListener('click', () => {
+    form.reset();
+    form.querySelectorAll('.invalido').forEach(b => b.classList.remove('invalido'));
+    document.getElementById('sucesso').classList.remove('visivel');
+    form.style.display = '';
+    form.nome.focus();
+  });
+})();
+</script>
+</body>
+</html>

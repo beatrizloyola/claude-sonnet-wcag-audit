@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar – Estúdio de Pilates</title>
+  <meta name="description" content="Entre na sua conta para agendar suas aulas de pilates.">
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --bg-soft: #ece6dc;
+      --card: #ffffff;
+      --text: #2f3a35;          /* contraste ~11:1 sobre branco */
+      --text-muted: #55625b;    /* contraste ~6:1 sobre branco */
+      --primary: #3f6b5a;       /* verde-sálvia escuro, contraste ~6:1 com branco */
+      --primary-hover: #33584a;
+      --border: #8a968f;        /* borda de campo com contraste ≥3:1 */
+      --focus: #1d4ed8;
+      --error: #a3261c;
+      --error-bg: #fdf1f0;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { font-size: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 20%, #e3ebe4 0, transparent 45%),
+        radial-gradient(circle at 85% 85%, #f1e4d8 0, transparent 45%),
+        var(--bg);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Link para pular direto ao conteúdo (teclado e leitores de tela) */
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -100px;
+      background: var(--primary);
+      color: #fff;
+      padding: .75rem 1rem;
+      border-radius: 8px;
+      z-index: 10;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    .visually-hidden {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0);
+      white-space: nowrap; border: 0;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 26rem;
+      background: var(--card);
+      border-radius: 24px;
+      padding: 2.5rem 2rem 2rem;
+      box-shadow: 0 10px 40px rgba(47, 58, 53, .08), 0 2px 6px rgba(47, 58, 53, .05);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+    .brand svg { width: 56px; height: 56px; margin-bottom: .75rem; }
+    .brand-name {
+      font-size: .875rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 1.625rem;
+      font-weight: 600;
+      margin: .25rem 0 .25rem;
+      letter-spacing: -.01em;
+    }
+    .subtitle { margin: 0; color: var(--text-muted); }
+
+    /* Resumo de erros */
+    .error-summary {
+      display: none;
+      background: var(--error-bg);
+      border: 2px solid var(--error);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      color: var(--error);
+    }
+    .error-summary.is-visible { display: block; }
+    .error-summary h2 { font-size: 1rem; margin: 0 0 .5rem; }
+    .error-summary ul { margin: 0; padding-left: 1.25rem; }
+    .error-summary a { color: var(--error); font-weight: 600; }
+
+    .field { margin-bottom: 1.25rem; }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: .375rem;
+    }
+
+    .input-wrap { position: relative; }
+
+    input[type="email"],
+    input[type="password"],
+    input[type="text"] {
+      width: 100%;
+      min-height: 48px;
+      padding: .75rem 1rem;
+      font: inherit;
+      color: var(--text);
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .input-wrap input { padding-right: 6.5rem; }
+
+    input:hover { border-color: var(--text-muted); }
+
+    input[aria-invalid="true"] {
+      border-color: var(--error);
+      border-width: 2px;
+    }
+
+    .error-msg {
+      display: flex;
+      gap: .375rem;
+      align-items: flex-start;
+      color: var(--error);
+      font-size: .9375rem;
+      margin-top: .375rem;
+    }
+    .error-msg:empty { display: none; }
+    .error-msg::before { content: "⚠"; content: "⚠" / ""; } /* ícone ignorado por leitores de tela */
+
+    .toggle-password {
+      position: absolute;
+      right: .375rem;
+      top: 50%;
+      transform: translateY(-50%);
+      min-height: 40px;
+      min-width: 44px;
+      padding: .25rem .75rem;
+      font: inherit;
+      font-size: .9375rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: transparent;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .toggle-password:hover { background: var(--bg); }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .checkbox {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      font-weight: 400;
+      margin: 0;
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .checkbox input {
+      width: 1.25rem; height: 1.25rem;
+      accent-color: var(--primary);
+      margin: 0;
+    }
+
+    a { color: var(--primary); text-underline-offset: .2em; }
+    a:hover { color: var(--primary-hover); }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .75rem;
+      width: 100%;
+      min-height: 50px;
+      padding: .75rem 1rem;
+      font: inherit;
+      font-weight: 600;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color .2s, border-color .2s, transform .1s;
+    }
+    .btn:active { transform: scale(.99); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: 2px solid var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn-primary[aria-disabled="true"] { opacity: .75; cursor: progress; }
+
+    .btn-google {
+      background: #fff;
+      color: #1f1f1f;
+      border: 1.5px solid var(--border);
+    }
+    .btn-google:hover { background: #f7f7f7; }
+    .btn-google svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1.5rem 0;
+      color: var(--text-muted);
+      font-size: .9375rem;
+    }
+    .divider::before, .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--bg-soft);
+    }
+
+    .signup {
+      text-align: center;
+      margin: 1.75rem 0 0;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--bg-soft);
+    }
+    .signup a { font-weight: 600; }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: .875rem;
+      color: var(--text-muted);
+    }
+
+    /* Foco sempre bem visível */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+    input:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 1px;
+      border-color: var(--focus);
+    }
+
+    /* Respeita quem prefere menos movimento */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    /* Modo de alto contraste do sistema (Windows) */
+    @media (forced-colors: active) {
+      .btn, input, .card { border: 2px solid CanvasText; }
+      .error-summary { border: 2px solid CanvasText; }
+    }
+
+    @media (max-width: 420px) {
+      .card { padding: 2rem 1.25rem 1.5rem; border-radius: 20px; }
+      h1 { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#login-form">Pular para o formulário de login</a>
+
+  <main id="conteudo">
+    <div class="card">
+      <header class="brand">
+        <!-- Logotipo decorativo: troque pelo do seu estúdio -->
+        <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <circle cx="32" cy="32" r="30" fill="#e3ebe4"/>
+          <circle cx="32" cy="18" r="5" fill="#3f6b5a"/>
+          <path d="M18 44c4-10 10-15 14-15s10 5 14 15" fill="none" stroke="#3f6b5a" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M14 48h36" stroke="#c9a98a" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+        <p class="brand-name">Estúdio de Pilates</p>
+        <h1>Bem-vinda de volta</h1>
+        <p class="subtitle">Entre para agendar suas aulas.</p>
+      </header>
+
+      <!-- Resumo de erros: recebe foco quando o envio falha -->
+      <div class="error-summary" id="error-summary" role="alert" tabindex="-1" aria-labelledby="error-summary-title">
+        <h2 id="error-summary-title">Corrija os itens abaixo:</h2>
+        <ul id="error-list"></ul>
+      </div>
+
+      <form id="login-form" action="/login" method="post" novalidate>
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            inputmode="email"
+            spellcheck="false"
+            required
+            aria-required="true"
+            aria-describedby="email-error">
+          <p class="error-msg" id="email-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="password">Senha</label>
+          <div class="input-wrap">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              autocomplete="current-password"
+              required
+              aria-required="true"
+              aria-describedby="password-error">
+            <button
+              type="button"
+              class="toggle-password"
+              id="toggle-password"
+              aria-controls="password"
+              aria-pressed="false">
+              Mostrar<span class="visually-hidden"> senha</span>
+            </button>
+          </div>
+          <p class="error-msg" id="password-error"></p>
+        </div>
+
+        <div class="row">
+          <label class="checkbox" for="remember">
+            <input type="checkbox" id="remember" name="remember">
+            Manter conectada
+          </label>
+          <a href="/esqueci-a-senha">Esqueci minha senha</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="submit-btn">Entrar</button>
+      </form>
+
+      <div class="divider" aria-hidden="true">ou</div>
+
+      <button type="button" class="btn btn-google" id="google-btn">
+        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        Entrar com o Google
+      </button>
+
+      <p class="signup">
+        Ainda não tem conta? <a href="/cadastro">Criar conta</a>
+      </p>
+
+      <!-- Mensagens de status lidas por leitores de tela -->
+      <p class="visually-hidden" id="status" role="status" aria-live="polite"></p>
+    </div>
+  </main>
+
+  <footer>
+    <p>Precisa de ajuda para entrar? <a href="mailto:contato@seuestudio.com.br">Fale com o estúdio</a></p>
+  </footer>
+
+  <script>
+    (function () {
+      const form = document.getElementById('login-form');
+      const email = document.getElementById('email');
+      const password = document.getElementById('password');
+      const toggle = document.getElementById('toggle-password');
+      const summary = document.getElementById('error-summary');
+      const errorList = document.getElementById('error-list');
+      const submitBtn = document.getElementById('submit-btn');
+      const googleBtn = document.getElementById('google-btn');
+      const status = document.getElementById('status');
+
+      // Mostrar / ocultar senha
+      toggle.addEventListener('click', function () {
+        const showing = password.type === 'text';
+        password.type = showing ? 'password' : 'text';
+        toggle.setAttribute('aria-pressed', String(!showing));
+        toggle.innerHTML = (showing ? 'Mostrar' : 'Ocultar') + '<span class="visually-hidden"> senha</span>';
+        status.textContent = showing ? 'Senha oculta.' : 'Senha visível.';
+      });
+
+      function setError(input, message) {
+        const msg = document.getElementById(input.id + '-error');
+        if (message) {
+          input.setAttribute('aria-invalid', 'true');
+          msg.textContent = message;
+        } else {
+          input.removeAttribute('aria-invalid');
+          msg.textContent = '';
+        }
+      }
+
+      function validate() {
+        const errors = [];
+        const emailValue = email.value.trim();
+
+        if (!emailValue) {
+          errors.push({ input: email, text: 'Informe seu e-mail.' });
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
+          errors.push({ input: email, text: 'Informe um e-mail válido, por exemplo: nome@email.com.' });
+        }
+
+        if (!password.value) {
+          errors.push({ input: password, text: 'Informe sua senha.' });
+        }
+
+        [email, password].forEach(function (input) {
+          const err = errors.find(function (e) { return e.input === input; });
+          setError(input, err ? err.text : '');
+        });
+
+        return errors;
+      }
+
+      // Revalida o campo ao sair dele, só depois de já ter mostrado erro
+      [email, password].forEach(function (input) {
+        input.addEventListener('blur', function () {
+          if (input.getAttribute('aria-invalid') === 'true') validate();
+        });
+      });
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const errors = validate();
+
+        if (errors.length) {
+          errorList.innerHTML = '';
+          errors.forEach(function (e) {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = '#' + e.input.id;
+            a.textContent = e.text;
+            a.addEventListener('click', function (ev) {
+              ev.preventDefault();
+              e.input.focus();
+            });
+            li.appendChild(a);
+            errorList.appendChild(li);
+          });
+          summary.classList.add('is-visible');
+          summary.focus();
+          return;
+        }
+
+        summary.classList.remove('is-visible');
+        submitBtn.setAttribute('aria-disabled', 'true');
+        submitBtn.textContent = 'Entrando…';
+        status.textContent = 'Entrando na sua conta, aguarde.';
+
+        // TODO: substituir pela chamada real ao seu servidor, por exemplo:
+        // fetch('/login', { method: 'POST', body: new FormData(form) })
+        //   .then(...) → redirecionar para a agenda
+        //   .catch(...) → mostrar "E-mail ou senha incorretos" no resumo de erros
+        setTimeout(function () {
+          submitBtn.removeAttribute('aria-disabled');
+          submitBtn.textContent = 'Entrar';
+          status.textContent = 'Demonstração: conecte este formulário ao seu sistema de login.';
+        }, 1200);
+      });
+
+      googleBtn.addEventListener('click', function () {
+        // TODO: iniciar o fluxo de login do Google (Google Identity Services / OAuth)
+        // ou redirecionar para a rota do seu backend, por exemplo:
+        // window.location.href = '/auth/google';
+        status.textContent = 'Redirecionando para o Google.';
+      });
+    })();
+  </script>
+</body>
+</html>

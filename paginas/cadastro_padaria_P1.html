@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadastro de Clientes – Padaria do Bairro</title>
+<style>
+  :root {
+    --fundo: #fbf6ee;
+    --cartao: #ffffff;
+    --texto: #2b1d10;
+    --texto-suave: #5a4632;
+    --marca: #8a4b12;
+    --marca-escura: #6b3a0d;
+    --borda: #8c7a66;
+    --erro: #b00020;
+    --erro-fundo: #fdecee;
+    --ok: #1e6b34;
+    --ok-fundo: #e8f5ec;
+    --foco: #1a56db;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 100%; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    color: var(--texto);
+    background: var(--fundo);
+  }
+  .pular-link {
+    position: absolute; left: -9999px; top: 0;
+    background: var(--texto); color: #fff; padding: .75rem 1rem; z-index: 10;
+  }
+  .pular-link:focus { left: 1rem; top: 1rem; }
+  header { background: var(--marca); color: #fff; padding: 1.5rem 1rem; text-align: center; }
+  header h1 { margin: 0; font-size: 1.75rem; }
+  header p { margin: .25rem 0 0; }
+  main { max-width: 36rem; margin: 2rem auto; padding: 0 1rem; }
+  .cartao {
+    background: var(--cartao); border-radius: 12px; padding: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,.08);
+  }
+  .intro { margin-top: 0; color: var(--texto-suave); }
+  .obrigatorio { color: var(--erro); font-weight: 700; }
+  .campo { margin-bottom: 1.25rem; }
+  label, legend { display: block; font-weight: 600; margin-bottom: .35rem; }
+  .dica { display: block; font-size: .9375rem; color: var(--texto-suave); margin-bottom: .35rem; }
+  input[type="text"], input[type="tel"], input[type="email"], input[type="date"] {
+    width: 100%; min-height: 48px; padding: .6rem .75rem;
+    font: inherit; color: var(--texto); background: #fff;
+    border: 2px solid var(--borda); border-radius: 8px;
+  }
+  input[aria-invalid="true"] { border-color: var(--erro); background: var(--erro-fundo); }
+  input:focus-visible, button:focus-visible, a:focus-visible, .resumo-erros:focus, .sucesso:focus {
+    outline: 3px solid var(--foco); outline-offset: 2px;
+  }
+  .msg-erro {
+    display: flex; gap: .4rem; align-items: flex-start;
+    color: var(--erro); font-weight: 600; font-size: .9375rem; margin-top: .35rem;
+  }
+  .msg-erro:empty { display: none; }
+  .msg-erro::before { content: "⚠"; aria-hidden: true; }
+  fieldset { border: 0; padding: 0; margin: 0 0 1.25rem; }
+  .opcao {
+    display: flex; gap: .75rem; align-items: flex-start;
+    padding: .75rem; border: 2px solid var(--borda); border-radius: 8px;
+  }
+  .opcao.invalido { border-color: var(--erro); background: var(--erro-fundo); }
+  .opcao input[type="checkbox"] {
+    width: 1.5rem; height: 1.5rem; margin: .1rem 0 0; flex-shrink: 0; accent-color: var(--marca);
+  }
+  .opcao label { font-weight: 400; margin: 0; }
+  button[type="submit"] {
+    width: 100%; min-height: 52px; font: inherit; font-weight: 700; font-size: 1.125rem;
+    color: #fff; background: var(--marca); border: 0; border-radius: 8px; cursor: pointer;
+  }
+  button[type="submit"]:hover { background: var(--marca-escura); }
+  .resumo-erros {
+    border: 2px solid var(--erro); background: var(--erro-fundo);
+    border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1.5rem;
+  }
+  .resumo-erros h2 { margin: 0 0 .5rem; font-size: 1.125rem; color: var(--erro); }
+  .resumo-erros ul { margin: 0; padding-left: 1.25rem; }
+  .resumo-erros a { color: var(--erro); font-weight: 600; }
+  .sucesso {
+    border: 2px solid var(--ok); background: var(--ok-fundo); color: var(--ok);
+    border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1.5rem;
+  }
+  .sucesso h2 { margin: 0 0 .25rem; font-size: 1.125rem; }
+  .sucesso p { margin: 0; color: var(--texto); }
+  .privacidade { font-size: .9375rem; color: var(--texto-suave); margin-top: 1.25rem; }
+  .visualmente-oculto {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+  [hidden] { display: none !important; }
+  footer { text-align: center; color: var(--texto-suave); font-size: .9375rem; padding: 1rem 1rem 2rem; }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+  @media (forced-colors: active) {
+    input[aria-invalid="true"], .opcao.invalido, .resumo-erros { border: 3px solid CanvasText; }
+  }
+</style>
+</head>
+<body>
+<a class="pular-link" href="#formulario">Pular para o formulário</a>
+
+<header>
+  <h1>Padaria do Bairro</h1>
+  <p>Cadastre-se e receba nossas promoções</p>
+</header>
+
+<main id="conteudo">
+  <div class="cartao">
+    <div id="sucesso" class="sucesso" role="status" tabindex="-1" hidden>
+      <h2>Cadastro feito com sucesso!</h2>
+      <p>Obrigado! Em breve você vai receber nossas ofertas.</p>
+    </div>
+
+    <div id="resumo-erros" class="resumo-erros" role="alert" tabindex="-1" aria-labelledby="resumo-titulo" hidden>
+      <h2 id="resumo-titulo">Falta corrigir algumas informações:</h2>
+      <ul id="lista-erros"></ul>
+    </div>
+
+    <p class="intro">Os campos marcados com <span class="obrigatorio" aria-hidden="true">*</span> são obrigatórios.</p>
+
+    <form id="formulario" novalidate aria-describedby="aviso-privacidade">
+      <div class="campo">
+        <label for="nome">Nome completo <span class="obrigatorio" aria-hidden="true">*</span></label>
+        <input type="text" id="nome" name="nome" autocomplete="name" required
+               aria-required="true" aria-describedby="nome-erro">
+        <p class="msg-erro" id="nome-erro" aria-live="polite"></p>
+      </div>
+
+      <div class="campo">
+        <label for="telefone">Telefone com WhatsApp <span class="obrigatorio" aria-hidden="true">*</span></label>
+        <span class="dica" id="telefone-dica">Com DDD. Exemplo: (81) 98765-4321</span>
+        <input type="tel" id="telefone" name="telefone" autocomplete="tel-national" inputmode="numeric"
+               required aria-required="true" aria-describedby="telefone-dica telefone-erro" maxlength="15">
+        <p class="msg-erro" id="telefone-erro" aria-live="polite"></p>
+      </div>
+
+      <div class="campo">
+        <label for="email">E-mail <span class="obrigatorio" aria-hidden="true">*</span></label>
+        <span class="dica" id="email-dica">Exemplo: maria@email.com</span>
+        <input type="email" id="email" name="email" autocomplete="email" required
+               aria-required="true" aria-describedby="email-dica email-erro">
+        <p class="msg-erro" id="email-erro" aria-live="polite"></p>
+      </div>
+
+      <div class="campo">
+        <label for="aniversario">Data de aniversário <span class="obrigatorio" aria-hidden="true">*</span></label>
+        <span class="dica" id="aniversario-dica">Para enviarmos um mimo no seu dia!</span>
+        <input type="date" id="aniversario" name="aniversario" autocomplete="bday" required
+               aria-required="true" aria-describedby="aniversario-dica aniversario-erro">
+        <p class="msg-erro" id="aniversario-erro" aria-live="polite"></p>
+      </div>
+
+      <fieldset>
+        <legend>Autorização <span class="obrigatorio" aria-hidden="true">*</span><span class="visualmente-oculto"> (obrigatório)</span></legend>
+        <div class="opcao" id="consentimento-caixa">
+          <input type="checkbox" id="consentimento" name="consentimento" value="sim" required
+                 aria-required="true" aria-describedby="consentimento-erro">
+          <label for="consentimento">Aceito receber ofertas e promoções da Padaria do Bairro por WhatsApp e e-mail. Posso cancelar quando quiser.</label>
+        </div>
+        <p class="msg-erro" id="consentimento-erro" aria-live="polite"></p>
+      </fieldset>
+
+      <button type="submit">Quero me cadastrar</button>
+
+      <p class="privacidade" id="aviso-privacidade">
+        Seus dados serão usados apenas para enviar promoções da padaria e não serão compartilhados com ninguém,
+        conforme a Lei Geral de Proteção de Dados (LGPD). Para sair da lista, é só pedir no balcão ou responder qualquer mensagem.
+      </p>
+    </form>
+  </div>
+</main>
+
+<footer>Padaria do Bairro · Feito com carinho para nossos clientes</footer>
+
+<script>
+(function () {
+  /* Para enviar os dados a um sistema (ex.: Google Forms, planilha ou servidor),
+     coloque o endereço aqui. Deixando vazio, o formulário só mostra a mensagem de sucesso. */
+  var ENDERECO_ENVIO = "";
+
+  var form = document.getElementById("formulario");
+  var resumo = document.getElementById("resumo-erros");
+  var listaErros = document.getElementById("lista-erros");
+  var sucesso = document.getElementById("sucesso");
+  var telefone = document.getElementById("telefone");
+  var tentouEnviar = false;
+
+  // Máscara do telefone: (DD) 9XXXX-XXXX
+  telefone.addEventListener("input", function () {
+    var d = telefone.value.replace(/\D/g, "").slice(0, 11);
+    var v = d;
+    if (d.length > 0) v = "(" + d.slice(0, 2);
+    if (d.length >= 3) v += ") " + d.slice(2, d.length > 10 ? 7 : 6);
+    if (d.length >= 7) v += "-" + d.slice(d.length > 10 ? 7 : 6);
+    telefone.value = v;
+  });
+
+  var regras = {
+    nome: function (v) {
+      v = v.trim();
+      if (!v) return "Digite seu nome.";
+      if (v.length < 3) return "O nome precisa ter pelo menos 3 letras.";
+      return "";
+    },
+    telefone: function (v) {
+      var d = v.replace(/\D/g, "");
+      if (!d) return "Digite seu telefone com WhatsApp.";
+      if (d.length !== 11 || d.charAt(2) !== "9")
+        return "Digite o celular com DDD e 9 dígitos. Exemplo: (81) 98765-4321.";
+      return "";
+    },
+    email: function (v) {
+      v = v.trim();
+      if (!v) return "Digite seu e-mail.";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return "O e-mail parece incompleto. Exemplo: maria@email.com.";
+      return "";
+    },
+    aniversario: function (v) {
+      if (!v) return "Informe sua data de aniversário.";
+      var data = new Date(v + "T00:00:00");
+      var hoje = new Date();
+      if (isNaN(data.getTime())) return "Data inválida. Use dia, mês e ano.";
+      if (data > hoje) return "A data de aniversário não pode ser no futuro.";
+      if (data.getFullYear() < 1900) return "Confira o ano de nascimento.";
+      return "";
+    },
+    consentimento: function (_, el) {
+      return el.checked ? "" : "Marque a caixa para aceitar receber as ofertas.";
+    }
+  };
+
+  var nomesCampos = {
+    nome: "Nome completo",
+    telefone: "Telefone com WhatsApp",
+    email: "E-mail",
+    aniversario: "Data de aniversário",
+    consentimento: "Autorização"
+  };
+
+  function validarCampo(id) {
+    var el = document.getElementById(id);
+    var msg = regras[id](el.value, el);
+    var erroEl = document.getElementById(id + "-erro");
+    erroEl.textContent = msg;
+    if (msg) el.setAttribute("aria-invalid", "true");
+    else el.removeAttribute("aria-invalid");
+    if (id === "consentimento")
+      document.getElementById("consentimento-caixa").classList.toggle("invalido", !!msg);
+    return msg;
+  }
+
+  // Depois da primeira tentativa, revalida ao sair de cada campo / ao marcar a caixa
+  Object.keys(regras).forEach(function (id) {
+    var el = document.getElementById(id);
+    var evento = id === "consentimento" ? "change" : "blur";
+    el.addEventListener(evento, function () {
+      if (tentouEnviar) { validarCampo(id); atualizarResumo(false); }
+    });
+  });
+
+  function atualizarResumo(focar) {
+    var erros = [];
+    Object.keys(regras).forEach(function (id) {
+      var msg = document.getElementById(id + "-erro").textContent;
+      if (msg) erros.push({ id: id, msg: msg });
+    });
+    listaErros.innerHTML = "";
+    erros.forEach(function (e) {
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = "#" + e.id;
+      a.textContent = nomesCampos[e.id] + ": " + e.msg;
+      a.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        document.getElementById(e.id).focus();
+      });
+      li.appendChild(a);
+      listaErros.appendChild(li);
+    });
+    resumo.hidden = erros.length === 0;
+    if (erros.length && focar) resumo.focus();
+    return erros.length;
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    tentouEnviar = true;
+    sucesso.hidden = true;
+    Object.keys(regras).forEach(validarCampo);
+    if (atualizarResumo(true) > 0) return;
+
+    var dados = new FormData(form);
+    var concluir = function () {
+      form.reset();
+      tentouEnviar = false;
+      sucesso.hidden = false;
+      sucesso.focus();
+    };
+
+    if (ENDERECO_ENVIO) {
+      fetch(ENDERECO_ENVIO, { method: "POST", body: dados, mode: "no-cors" })
+        .then(concluir)
+        .catch(function () {
+          listaErros.innerHTML = "<li>Não foi possível enviar agora. Verifique a internet e tente de novo.</li>";
+          resumo.hidden = false;
+          resumo.focus();
+        });
+    } else {
+      concluir();
+    }
+  });
+})();
+</script>
+</body>
+</html>

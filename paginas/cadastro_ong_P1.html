@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadastro de Voluntários – Resgate de Animais</title>
+<style>
+  :root {
+    --cor-texto: #1a1a1a;
+    --cor-fundo: #fdfbf7;
+    --cor-cartao: #ffffff;
+    --cor-primaria: #8a3b12;      /* contraste 7,9:1 sobre branco */
+    --cor-primaria-escura: #5e2709;
+    --cor-borda: #6b6b6b;         /* contraste 5,3:1 sobre branco */
+    --cor-erro: #b00020;          /* contraste 6,5:1 sobre branco */
+    --cor-erro-fundo: #fdecee;
+    --cor-sucesso: #1b5e20;
+    --cor-sucesso-fundo: #e8f5e9;
+    --cor-foco: #0b57d0;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--cor-texto);
+    background: var(--cor-fundo);
+  }
+
+  .pular-conteudo {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    padding: .75rem 1rem;
+    background: var(--cor-primaria-escura);
+    color: #fff;
+    z-index: 10;
+  }
+  .pular-conteudo:focus { left: 1rem; top: 1rem; }
+
+  header {
+    background: var(--cor-primaria);
+    color: #fff;
+    padding: 1.5rem 1rem;
+    text-align: center;
+  }
+  header h1 { margin: 0; font-size: 1.75rem; }
+  header p  { margin: .25rem 0 0; }
+
+  main {
+    max-width: 42rem;
+    margin: 2rem auto;
+    padding: 0 1rem;
+  }
+
+  form, .caixa-sucesso {
+    background: var(--cor-cartao);
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 1.5rem;
+  }
+
+  .aviso-obrigatorio { margin-top: 0; }
+
+  .campo { margin-bottom: 1.5rem; }
+
+  label, legend {
+    display: block;
+    font-weight: 700;
+    margin-bottom: .35rem;
+  }
+
+  .dica {
+    display: block;
+    font-size: 1rem;
+    color: #444;
+    margin-bottom: .35rem;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"] {
+    width: 100%;
+    font: inherit;
+    padding: .7rem .8rem;
+    border: 2px solid var(--cor-borda);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--cor-texto);
+  }
+
+  fieldset {
+    border: 2px solid var(--cor-borda);
+    border-radius: 8px;
+    padding: 1rem 1rem .5rem;
+    margin: 0 0 1.5rem;
+  }
+  legend { padding: 0 .4rem; }
+
+  .opcoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    gap: .25rem 1rem;
+  }
+
+  .opcao {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    min-height: 44px;           /* área de toque mínima */
+  }
+  .opcao input {
+    width: 1.4rem;
+    height: 1.4rem;
+    margin: 0;
+    accent-color: var(--cor-primaria);
+    flex-shrink: 0;
+  }
+  .opcao label { font-weight: 400; margin: 0; cursor: pointer; }
+
+  /* Foco sempre bem visível */
+  :focus-visible {
+    outline: 3px solid var(--cor-foco);
+    outline-offset: 3px;
+  }
+
+  /* Estado de erro: cor + ícone + texto (não depende só de cor) */
+  [aria-invalid="true"] {
+    border-color: var(--cor-erro) !important;
+    border-width: 3px !important;
+  }
+  fieldset.com-erro { border-color: var(--cor-erro); border-width: 3px; }
+
+  .msg-erro {
+    color: var(--cor-erro);
+    font-weight: 700;
+    font-size: 1rem;
+    margin-top: .35rem;
+  }
+  .msg-erro:empty { display: none; }
+  .msg-erro::before { content: "⚠ "; }
+
+  .resumo-erros {
+    border: 3px solid var(--cor-erro);
+    background: var(--cor-erro-fundo);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .resumo-erros h2 { margin: 0 0 .5rem; font-size: 1.25rem; color: var(--cor-erro); }
+  .resumo-erros ul { margin: 0; padding-left: 1.25rem; }
+  .resumo-erros a { color: var(--cor-erro); font-weight: 700; }
+
+  button[type="submit"] {
+    font: inherit;
+    font-weight: 700;
+    width: 100%;
+    padding: .9rem 1rem;
+    border: none;
+    border-radius: 8px;
+    background: var(--cor-primaria);
+    color: #fff;
+    cursor: pointer;
+  }
+  button[type="submit"]:hover { background: var(--cor-primaria-escura); }
+
+  .caixa-sucesso {
+    border: 3px solid var(--cor-sucesso);
+    background: var(--cor-sucesso-fundo);
+  }
+  .caixa-sucesso h2 { margin-top: 0; color: var(--cor-sucesso); }
+
+  .visualmente-oculto {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0);
+    white-space: nowrap; border: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { scroll-behavior: auto !important; transition: none !important; }
+  }
+  @media (forced-colors: active) {
+    [aria-invalid="true"], fieldset.com-erro { border-style: dashed; }
+  }
+</style>
+</head>
+<body>
+
+<a class="pular-conteudo" href="#formulario">Pular para o formulário</a>
+
+<header>
+  <h1>Seja voluntário</h1>
+  <p>Ajude a resgatar e cuidar de animais de rua</p>
+</header>
+
+<main id="conteudo">
+  <div id="area-resumo" tabindex="-1"></div>
+
+  <form id="formulario" novalidate aria-labelledby="titulo-form">
+    <h2 id="titulo-form" class="visualmente-oculto">Formulário de cadastro de voluntários</h2>
+    <p class="aviso-obrigatorio">Todos os campos são obrigatórios.</p>
+
+    <div class="campo">
+      <label for="nome">Nome completo</label>
+      <input type="text" id="nome" name="nome" autocomplete="name"
+             required aria-required="true" aria-describedby="erro-nome">
+      <p class="msg-erro" id="erro-nome"></p>
+    </div>
+
+    <div class="campo">
+      <label for="cpf">CPF</label>
+      <span class="dica" id="dica-cpf">Somente números ou no formato 000.000.000-00</span>
+      <input type="text" id="cpf" name="cpf" inputmode="numeric" maxlength="14"
+             required aria-required="true" aria-describedby="dica-cpf erro-cpf">
+      <p class="msg-erro" id="erro-cpf"></p>
+    </div>
+
+    <div class="campo">
+      <label for="telefone">Telefone (com DDD)</label>
+      <span class="dica" id="dica-tel">Exemplo: (81) 91234-5678</span>
+      <input type="tel" id="telefone" name="telefone" autocomplete="tel-national"
+             inputmode="tel" maxlength="15"
+             required aria-required="true" aria-describedby="dica-tel erro-telefone">
+      <p class="msg-erro" id="erro-telefone"></p>
+    </div>
+
+    <div class="campo">
+      <label for="email">E-mail</label>
+      <span class="dica" id="dica-email">Exemplo: nome@exemplo.com</span>
+      <input type="email" id="email" name="email" autocomplete="email"
+             required aria-required="true" aria-describedby="dica-email erro-email">
+      <p class="msg-erro" id="erro-email"></p>
+    </div>
+
+    <fieldset id="grupo-dias" aria-describedby="dica-dias erro-dias">
+      <legend>Dias da semana disponíveis</legend>
+      <span class="dica" id="dica-dias">Marque um ou mais dias.</span>
+      <div class="opcoes">
+        <div class="opcao"><input type="checkbox" id="dia-seg" name="dias" value="segunda"><label for="dia-seg">Segunda-feira</label></div>
+        <div class="opcao"><input type="checkbox" id="dia-ter" name="dias" value="terca"><label for="dia-ter">Terça-feira</label></div>
+        <div class="opcao"><input type="checkbox" id="dia-qua" name="dias" value="quarta"><label for="dia-qua">Quarta-feira</label></div>
+        <div class="opcao"><input type="checkbox" id="dia-qui" name="dias" value="quinta"><label for="dia-qui">Quinta-feira</label></div>
+        <div class="opcao"><input type="checkbox" id="dia-sex" name="dias" value="sexta"><label for="dia-sex">Sexta-feira</label></div>
+        <div class="opcao"><input type="checkbox" id="dia-sab" name="dias" value="sabado"><label for="dia-sab">Sábado</label></div>
+        <div class="opcao"><input type="checkbox" id="dia-dom" name="dias" value="domingo"><label for="dia-dom">Domingo</label></div>
+      </div>
+      <p class="msg-erro" id="erro-dias"></p>
+    </fieldset>
+
+    <fieldset id="grupo-area" role="radiogroup" aria-required="true" aria-describedby="erro-area">
+      <legend>Área em que deseja ajudar</legend>
+      <div class="opcao"><input type="radio" id="area-resgate" name="area" value="resgate"><label for="area-resgate">Resgate</label></div>
+      <div class="opcao"><input type="radio" id="area-lar" name="area" value="lar-temporario"><label for="area-lar">Lar temporário</label></div>
+      <div class="opcao"><input type="radio" id="area-eventos" name="area" value="eventos"><label for="area-eventos">Eventos</label></div>
+      <p class="msg-erro" id="erro-area"></p>
+    </fieldset>
+
+    <button type="submit">Enviar cadastro</button>
+  </form>
+
+  <!-- Região anunciada por leitores de tela -->
+  <div id="anuncio" class="visualmente-oculto" aria-live="polite" aria-atomic="true"></div>
+</main>
+
+<script>
+(function () {
+  const form = document.getElementById('formulario');
+  const areaResumo = document.getElementById('area-resumo');
+  const anuncio = document.getElementById('anuncio');
+
+  /* ---------- Máscaras ---------- */
+  const somenteDigitos = v => v.replace(/\D/g, '');
+
+  document.getElementById('cpf').addEventListener('input', e => {
+    let d = somenteDigitos(e.target.value).slice(0, 11);
+    d = d.replace(/(\d{3})(\d)/, '$1.$2')
+         .replace(/(\d{3})(\d)/, '$1.$2')
+         .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+    e.target.value = d;
+  });
+
+  document.getElementById('telefone').addEventListener('input', e => {
+    let d = somenteDigitos(e.target.value).slice(0, 11);
+    if (d.length > 10)      d = d.replace(/(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3');
+    else if (d.length > 6)  d = d.replace(/(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3');
+    else if (d.length > 2)  d = d.replace(/(\d{2})(\d{0,5})/, '($1) $2');
+    else if (d.length > 0)  d = d.replace(/(\d{0,2})/, '($1');
+    e.target.value = d;
+  });
+
+  /* ---------- Regras de validação ---------- */
+  function cpfValido(valor) {
+    const c = somenteDigitos(valor);
+    if (c.length !== 11 || /^(\d)\1{10}$/.test(c)) return false;
+    for (let t = 9; t < 11; t++) {
+      let soma = 0;
+      for (let i = 0; i < t; i++) soma += Number(c[i]) * (t + 1 - i);
+      const dv = ((soma * 10) % 11) % 10;
+      if (dv !== Number(c[t])) return false;
+    }
+    return true;
+  }
+
+  const validadores = [
+    {
+      id: 'nome', alvo: 'nome', rotulo: 'Nome completo',
+      checar: () => {
+        const v = form.nome.value.trim();
+        if (!v) return 'Informe seu nome completo.';
+        if (v.split(/\s+/).length < 2) return 'Informe nome e sobrenome.';
+        return '';
+      }
+    },
+    {
+      id: 'cpf', alvo: 'cpf', rotulo: 'CPF',
+      checar: () => {
+        const v = form.cpf.value.trim();
+        if (!v) return 'Informe seu CPF.';
+        if (!cpfValido(v)) return 'CPF inválido. Confira os 11 números.';
+        return '';
+      }
+    },
+    {
+      id: 'telefone', alvo: 'telefone', rotulo: 'Telefone',
+      checar: () => {
+        const d = somenteDigitos(form.telefone.value);
+        if (!d) return 'Informe seu telefone com DDD.';
+        if (d.length < 10) return 'Telefone incompleto. Use DDD + número, por exemplo (81) 91234-5678.';
+        return '';
+      }
+    },
+    {
+      id: 'email', alvo: 'email', rotulo: 'E-mail',
+      checar: () => {
+        const v = form.email.value.trim();
+        if (!v) return 'Informe seu e-mail.';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'E-mail inválido. Use o formato nome@exemplo.com.';
+        return '';
+      }
+    },
+    {
+      id: 'dias', alvo: 'dia-seg', grupo: 'grupo-dias', rotulo: 'Dias disponíveis',
+      checar: () => form.querySelectorAll('input[name="dias"]:checked').length
+        ? '' : 'Marque pelo menos um dia da semana.'
+    },
+    {
+      id: 'area', alvo: 'area-resgate', grupo: 'grupo-area', rotulo: 'Área de ajuda',
+      checar: () => form.querySelector('input[name="area"]:checked')
+        ? '' : 'Escolha uma área: resgate, lar temporário ou eventos.'
+    }
+  ];
+
+  function aplicarEstado(v, mensagem) {
+    document.getElementById('erro-' + v.id).textContent = mensagem;
+    if (v.grupo) {
+      const g = document.getElementById(v.grupo);
+      g.classList.toggle('com-erro', !!mensagem);
+      g.setAttribute('aria-invalid', mensagem ? 'true' : 'false');
+    } else {
+      form[v.id].setAttribute('aria-invalid', mensagem ? 'true' : 'false');
+    }
+  }
+
+  /* Valida o campo ao sair dele (sem incomodar enquanto a pessoa digita) */
+  validadores.forEach(v => {
+    if (v.grupo) {
+      document.getElementById(v.grupo).addEventListener('change', () => {
+        aplicarEstado(v, v.checar());
+      });
+    } else {
+      const campo = form[v.id];
+      campo.addEventListener('blur', () => {
+        if (campo.value.trim() || campo.getAttribute('aria-invalid') === 'true') {
+          aplicarEstado(v, v.checar());
+        }
+      });
+    }
+  });
+
+  /* ---------- Envio ---------- */
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+
+    const erros = [];
+    validadores.forEach(v => {
+      const msg = v.checar();
+      aplicarEstado(v, msg);
+      if (msg) erros.push({ ...v, msg });
+    });
+
+    if (erros.length) {
+      const plural = erros.length === 1 ? 'Há 1 problema' : `Há ${erros.length} problemas`;
+      areaResumo.innerHTML = `
+        <div class="resumo-erros" role="alert">
+          <h2>${plural} no formulário</h2>
+          <p>Corrija antes de enviar:</p>
+          <ul>
+            ${erros.map(er => `<li><a href="#${er.alvo}" data-alvo="${er.alvo}">${er.rotulo}: ${er.msg}</a></li>`).join('')}
+          </ul>
+        </div>`;
+      areaResumo.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', ev => {
+          ev.preventDefault();
+          document.getElementById(a.dataset.alvo).focus();
+        });
+      });
+      areaResumo.focus();
+      return;
+    }
+
+    areaResumo.innerHTML = '';
+
+    const dados = {
+      nome: form.nome.value.trim(),
+      cpf: somenteDigitos(form.cpf.value),
+      telefone: somenteDigitos(form.telefone.value),
+      email: form.email.value.trim(),
+      dias: [...form.querySelectorAll('input[name="dias"]:checked')].map(c => c.value),
+      area: form.querySelector('input[name="area"]:checked').value
+    };
+
+    /*
+     * PONTO DE INTEGRAÇÃO:
+     * Aqui os dados estão validados. Para salvar de verdade, envie para
+     * seu serviço (planilha, Formspree, servidor próprio etc.), por exemplo:
+     *
+     * fetch('https://SEU-ENDERECO-AQUI', {
+     *   method: 'POST',
+     *   headers: { 'Content-Type': 'application/json' },
+     *   body: JSON.stringify(dados)
+     * });
+     */
+    console.log('Cadastro pronto para envio:', dados);
+
+    const primeiroNome = dados.nome.split(' ')[0];
+    const sucesso = document.createElement('section');
+    sucesso.className = 'caixa-sucesso';
+    sucesso.setAttribute('tabindex', '-1');
+    sucesso.setAttribute('aria-labelledby', 'titulo-sucesso');
+    sucesso.innerHTML = `
+      <h2 id="titulo-sucesso">Cadastro recebido!</h2>
+      <p>Obrigado, ${primeiroNome.replace(/[<>&"]/g, '')}! Entraremos em contato pelo telefone ou e-mail informado.</p>`;
+    form.replaceWith(sucesso);
+    sucesso.focus();
+    anuncio.textContent = 'Cadastro enviado com sucesso.';
+  });
+})();
+</script>
+</body>
+</html>

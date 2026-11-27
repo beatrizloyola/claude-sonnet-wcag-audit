@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar · Padaria do Bairro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Troque estas cores para ajustar à identidade da sua padaria */
+      --creme: #FBF3E6;
+      --massa: #F3E1C7;
+      --caramelo: #C9783A;
+      --caramelo-escuro: #A65C24;
+      --terracota: #B4462E;
+      --cafe: #4A2C1D;
+      --cafe-suave: #7A5543;
+      --branco: #FFFDF9;
+      --erro: #B3261E;
+      --raio: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', system-ui, sans-serif;
+      color: var(--cafe);
+      background: var(--creme);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(201,120,58,.10) 0 120px, transparent 121px),
+        radial-gradient(circle at 88% 82%, rgba(180,70,46,.08) 0 160px, transparent 161px);
+    }
+
+    .cartao {
+      width: 100%;
+      max-width: 940px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--branco);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px -20px rgba(74,44,29,.35);
+    }
+
+    /* ---------- Lado ilustrado ---------- */
+    .vitrine {
+      background: linear-gradient(160deg, var(--caramelo) 0%, var(--terracota) 100%);
+      color: var(--creme);
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .vitrine::after {
+      /* toldo listrado no topo */
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 18px;
+      background: repeating-linear-gradient(90deg, var(--creme) 0 28px, transparent 28px 56px);
+      opacity: .35;
+    }
+    .marca {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: .2px;
+    }
+    .marca svg { flex-shrink: 0; }
+    .vitrine h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 500;
+      font-size: 2.1rem;
+      line-height: 1.15;
+      margin: 28px 0 12px;
+    }
+    .vitrine p { opacity: .92; line-height: 1.55; max-width: 32ch; }
+    .bolo { margin: 24px auto 0; width: 100%; max-width: 260px; }
+
+    /* ---------- Formulário ---------- */
+    .formulario {
+      padding: 56px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .formulario h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .subtitulo { color: var(--cafe-suave); margin-bottom: 32px; }
+
+    .campo { margin-bottom: 20px; }
+    .campo label {
+      display: block;
+      font-weight: 700;
+      font-size: .92rem;
+      margin-bottom: 8px;
+    }
+    .entrada {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .entrada > svg.icone {
+      position: absolute;
+      left: 14px;
+      color: var(--cafe-suave);
+      pointer-events: none;
+    }
+    .entrada input {
+      width: 100%;
+      font: inherit;
+      color: var(--cafe);
+      background: var(--creme);
+      border: 2px solid var(--massa);
+      border-radius: var(--raio);
+      padding: 14px 16px 14px 46px;
+      transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+    .entrada input::placeholder { color: #B39A88; }
+    .entrada input:focus {
+      outline: none;
+      border-color: var(--caramelo);
+      background: var(--branco);
+      box-shadow: 0 0 0 4px rgba(201,120,58,.18);
+    }
+    .campo.invalido input { border-color: var(--erro); }
+    .mensagem-erro {
+      color: var(--erro);
+      font-size: .85rem;
+      margin-top: 6px;
+      min-height: 1em;
+    }
+
+    .ver-senha {
+      position: absolute;
+      right: 8px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--cafe-suave);
+      padding: 8px;
+      border-radius: 8px;
+      display: flex;
+    }
+    .ver-senha:hover { color: var(--caramelo-escuro); }
+    .ver-senha:focus-visible { outline: 2px solid var(--caramelo); }
+    .entrada input[type="password"],
+    .entrada input#senha { padding-right: 48px; }
+
+    .linha-opcoes {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 4px 0 28px;
+      font-size: .93rem;
+    }
+    .lembrar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .lembrar input {
+      appearance: none;
+      width: 20px; height: 20px;
+      border: 2px solid var(--caramelo);
+      border-radius: 6px;
+      background: var(--branco);
+      display: grid;
+      place-content: center;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .lembrar input::after {
+      content: "";
+      width: 10px; height: 6px;
+      border-left: 2.5px solid var(--branco);
+      border-bottom: 2.5px solid var(--branco);
+      transform: rotate(-45deg) scale(0);
+      margin-top: -2px;
+      transition: transform .15s;
+    }
+    .lembrar input:checked { background: var(--caramelo); }
+    .lembrar input:checked::after { transform: rotate(-45deg) scale(1); }
+    .lembrar input:focus-visible { outline: 3px solid rgba(201,120,58,.4); outline-offset: 2px; }
+
+    a {
+      color: var(--terracota);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+
+    .botao {
+      width: 100%;
+      font: inherit;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--branco);
+      background: var(--terracota);
+      border: none;
+      border-radius: var(--raio);
+      padding: 16px;
+      cursor: pointer;
+      transition: background .2s, transform .1s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .botao:hover { background: #9C3A25; }
+    .botao:active { transform: translateY(1px); }
+    .botao:disabled { opacity: .7; cursor: wait; }
+    .botao:focus-visible { outline: 3px solid var(--caramelo); outline-offset: 3px; }
+
+    .girando {
+      width: 18px; height: 18px;
+      border: 3px solid rgba(255,255,255,.4);
+      border-top-color: var(--branco);
+      border-radius: 50%;
+      animation: girar .8s linear infinite;
+      display: none;
+    }
+    .carregando .girando { display: block; }
+    @keyframes girar { to { transform: rotate(360deg); } }
+
+    .aviso {
+      display: none;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      font-size: .93rem;
+    }
+    .aviso.erro { display: block; background: #FBE7E4; color: var(--erro); }
+    .aviso.sucesso { display: block; background: #EAF4E4; color: #2F6B2A; }
+
+    .cadastro {
+      text-align: center;
+      margin-top: 28px;
+      color: var(--cafe-suave);
+    }
+
+    /* ---------- Celular ---------- */
+    @media (max-width: 780px) {
+      .cartao { grid-template-columns: 1fr; }
+      .vitrine { padding: 36px 28px 28px; }
+      .vitrine h2 { font-size: 1.6rem; margin-top: 18px; }
+      .bolo { max-width: 150px; }
+      .formulario { padding: 36px 28px 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="cartao">
+    <!-- Lado ilustrado -->
+    <section class="vitrine" aria-hidden="false">
+      <div>
+        <div class="marca">
+          <!-- Ícone de trigo -->
+          <svg width="34" height="34" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M16 30V10"/>
+            <path d="M16 14c-3-1-5-4-5-7 3 1 5 4 5 7z" fill="currentColor"/>
+            <path d="M16 14c3-1 5-4 5-7-3 1-5 4-5 7z" fill="currentColor"/>
+            <path d="M16 20c-3-1-5-4-5-7 3 1 5 4 5 7z" fill="currentColor"/>
+            <path d="M16 20c3-1 5-4 5-7-3 1-5 4-5 7z" fill="currentColor"/>
+            <path d="M16 9c-1.5-1.5-1.5-4 0-6 1.5 2 1.5 4.5 0 6z" fill="currentColor"/>
+          </svg>
+          Padaria do Bairro
+        </div>
+        <h2>Seu bolo do jeitinho que você imaginou.</h2>
+        <p>Entre na sua conta para encomendar, acompanhar seus pedidos e repetir os favoritos da família.</p>
+      </div>
+
+      <!-- Ilustração de bolo -->
+      <svg class="bolo" viewBox="0 0 240 200" role="img" aria-label="Ilustração de um bolo com cobertura e cereja">
+        <ellipse cx="120" cy="186" rx="100" ry="10" fill="#4A2C1D" opacity=".18"/>
+        <rect x="30" y="172" width="180" height="10" rx="5" fill="#FBF3E6"/>
+        <!-- camada de baixo -->
+        <rect x="42" y="118" width="156" height="56" rx="10" fill="#F3E1C7"/>
+        <rect x="42" y="140" width="156" height="8" fill="#E9A1A1"/>
+        <!-- camada de cima -->
+        <rect x="62" y="74" width="116" height="48" rx="10" fill="#F3E1C7"/>
+        <rect x="62" y="94" width="116" height="7" fill="#E9A1A1"/>
+        <!-- cobertura escorrendo -->
+        <path d="M60 80c0-8 6-12 14-12h92c8 0 14 4 14 12v6c-6 0-6 10-12 10s-6-8-12-8-6 12-12 12-6-10-12-10-6 8-12 8-6-12-12-12-6 10-12 10-6-8-12-8-6 10-12 10v-18z" fill="#FFFDF9"/>
+        <path d="M40 124c0-6 4-8 10-8h140c6 0 10 2 10 8v4c-6 0-7 10-13 10s-7-9-13-9-7 12-13 12-7-12-13-12-7 9-13 9-7-10-13-10-7 12-13 12-7-12-13-12-7 9-13 9-7-8-13-8v-6z" fill="#FFFDF9"/>
+        <!-- cereja -->
+        <path d="M120 52c2-10 8-16 16-18" stroke="#4A2C1D" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle cx="120" cy="60" r="11" fill="#9C2F1E"/>
+        <circle cx="116" cy="56" r="3" fill="#FFFDF9" opacity=".6"/>
+        <!-- confeitos -->
+        <g fill="#C9783A">
+          <rect x="80" y="104" width="8" height="3" rx="1.5" transform="rotate(25 84 105)"/>
+          <rect x="150" y="108" width="8" height="3" rx="1.5" transform="rotate(-20 154 109)"/>
+          <rect x="100" y="156" width="8" height="3" rx="1.5" transform="rotate(40 104 157)"/>
+          <rect x="164" y="158" width="8" height="3" rx="1.5" transform="rotate(-35 168 159)"/>
+          <rect x="66" y="160" width="8" height="3" rx="1.5" transform="rotate(10 70 161)"/>
+        </g>
+      </svg>
+    </section>
+
+    <!-- Formulário -->
+    <section class="formulario">
+      <h1>Bem-vindo de volta</h1>
+      <p class="subtitulo">Entre com seu e-mail e senha para fazer sua encomenda.</p>
+
+      <div class="aviso" id="aviso" role="alert"></div>
+
+      <form id="form-login" novalidate>
+        <div class="campo" id="campo-email">
+          <label for="email">E-mail</label>
+          <div class="entrada">
+            <svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <input type="email" id="email" name="email" placeholder="voce@exemplo.com" autocomplete="email" required>
+          </div>
+          <p class="mensagem-erro" id="erro-email"></p>
+        </div>
+
+        <div class="campo" id="campo-senha">
+          <label for="senha">Senha</label>
+          <div class="entrada">
+            <svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <input type="password" id="senha" name="senha" placeholder="Sua senha" autocomplete="current-password" required minlength="6">
+            <button type="button" class="ver-senha" id="ver-senha" aria-label="Mostrar senha" aria-pressed="false">
+              <svg id="olho" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <p class="mensagem-erro" id="erro-senha"></p>
+        </div>
+
+        <div class="linha-opcoes">
+          <label class="lembrar">
+            <input type="checkbox" id="lembrar" name="lembrar">
+            Lembrar meu acesso
+          </label>
+          <a href="esqueci-senha.html">Esqueci minha senha</a>
+        </div>
+
+        <button type="submit" class="botao" id="botao-entrar">
+          <span class="girando" aria-hidden="true"></span>
+          <span id="texto-botao">Entrar</span>
+        </button>
+      </form>
+
+      <p class="cadastro">Ainda não tem conta? <a href="cadastro.html">Cadastre-se</a></p>
+    </section>
+  </main>
+
+  <script>
+    // Endereço do seu servidor que valida o login. Ajuste quando o back-end estiver pronto.
+    const URL_LOGIN = '/api/login';
+
+    const form = document.getElementById('form-login');
+    const email = document.getElementById('email');
+    const senha = document.getElementById('senha');
+    const lembrar = document.getElementById('lembrar');
+    const botao = document.getElementById('botao-entrar');
+    const textoBotao = document.getElementById('texto-botao');
+    const aviso = document.getElementById('aviso');
+
+    // "Lembrar meu acesso": guarda só o e-mail neste aparelho (nunca a senha).
+    try {
+      const salvo = localStorage.getItem('padaria_email');
+      if (salvo) { email.value = salvo; lembrar.checked = true; }
+    } catch (e) {}
+
+    // Mostrar/ocultar senha
+    const verSenha = document.getElementById('ver-senha');
+    const olho = document.getElementById('olho');
+    const OLHO_ABERTO = '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>';
+    const OLHO_FECHADO = '<path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-3.2 3.9M6.1 6.1C3.6 7.9 2 12 2 12s4 7 10 7a9.6 9.6 0 0 0 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>';
+    verSenha.addEventListener('click', () => {
+      const mostrando = senha.type === 'text';
+      senha.type = mostrando ? 'password' : 'text';
+      olho.innerHTML = mostrando ? OLHO_ABERTO : OLHO_FECHADO;
+      verSenha.setAttribute('aria-label', mostrando ? 'Mostrar senha' : 'Ocultar senha');
+      verSenha.setAttribute('aria-pressed', String(!mostrando));
+    });
+
+    function marcarErro(campo, msg) {
+      document.getElementById('campo-' + campo).classList.toggle('invalido', !!msg);
+      document.getElementById('erro-' + campo).textContent = msg || '';
+    }
+
+    function validar() {
+      let ok = true;
+      const v = email.value.trim();
+      if (!v) { marcarErro('email', 'Informe seu e-mail.'); ok = false; }
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { marcarErro('email', 'Esse e-mail não parece válido.'); ok = false; }
+      else marcarErro('email', '');
+
+      if (!senha.value) { marcarErro('senha', 'Informe sua senha.'); ok = false; }
+      else if (senha.value.length < 6) { marcarErro('senha', 'A senha tem pelo menos 6 caracteres.'); ok = false; }
+      else marcarErro('senha', '');
+      return ok;
+    }
+
+    email.addEventListener('input', () => marcarErro('email', ''));
+    senha.addEventListener('input', () => marcarErro('senha', ''));
+
+    function mostrarAviso(tipo, msg) {
+      aviso.className = 'aviso ' + tipo;
+      aviso.textContent = msg;
+    }
+
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      aviso.className = 'aviso';
+      if (!validar()) return;
+
+      botao.disabled = true;
+      botao.classList.add('carregando');
+      textoBotao.textContent = 'Entrando...';
+
+      try {
+        if (lembrar.checked) localStorage.setItem('padaria_email', email.value.trim());
+        else localStorage.removeItem('padaria_email');
+      } catch (e) {}
+
+      try {
+        const resp = await fetch(URL_LOGIN, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({
+            email: email.value.trim(),
+            senha: senha.value,
+            lembrar: lembrar.checked // o servidor usa isso para manter a sessão por mais tempo
+          })
+        });
+
+        if (resp.ok) {
+          mostrarAviso('sucesso', 'Tudo certo! Levando você para as encomendas...');
+          setTimeout(() => { window.location.href = 'encomendas.html'; }, 800);
+        } else if (resp.status === 401) {
+          mostrarAviso('erro', 'E-mail ou senha incorretos. Confira e tente de novo.');
+        } else {
+          mostrarAviso('erro', 'Não conseguimos entrar agora. Tente novamente em instantes.');
+        }
+      } catch (e) {
+        mostrarAviso('erro', 'Sem conexão com o servidor. Verifique sua internet e tente de novo.');
+      } finally {
+        botao.disabled = false;
+        botao.classList.remove('carregando');
+        textoBotao.textContent = 'Entrar';
+      }
+    });
+  </script>
+</body>
+</html>
