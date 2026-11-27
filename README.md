@@ -4,6 +4,8 @@ Material de apoio do artigo *Acessibilidade de Interfaces Web Geradas por Inteli
 Prompts de Usuários Não Especialistas: Um Estudo Exploratório com o Claude Sonnet 5.5* (`artigo.tex`), de
 João Euclides Mártires Silva, Beatriz Loyola Gomes de Vasconcelos e Pedro Vitor Chagas Bedor (CESAR School).
 
+Repositório: <https://github.com/beatrizloyola/claude-sonnet-wcag-audit>
+
 24 páginas HTML (`paginas/`), uma por linha de `prompts.csv`. O ID tem o formato `tipo_persona_condicao`
 (ex.: `login_padaria_P1`). Os scripts **só leem** `paginas/`; nada nelas é alterado ou gerado.
 
